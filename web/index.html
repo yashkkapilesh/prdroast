@@ -2,109 +2,132 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Roast my PRD. A deterministic critic for PRDs and specs. Runs entirely in your browser.">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Roast my PRD. A deterministic critic for PRDs and specs that runs entirely in your browser.">
 <title>prdroast: roast my PRD</title>
+<link rel="preload" href="../src/assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 38'%3E%3Cpath d='M14 0C16 8 26 12 26 24C26 32 20 38 13 38C6 38 0 32 0 25C0 18 5 14 7 9C8 14 10 16 12 16C12 10 11 5 14 0Z' fill='%23f97316'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 96'%3E%3Cpath d='M10 30C3 44 4 64 13 78C18 86 27 93 38 94C31 87 29 79 31 68C33 55 38 42 36 31C30 25 16 24 10 30Z' fill='%23C8102E'/%3E%3Cpath d='M8 31C11 23 18 20 23 21C28 20 35 23 38 31C32 28 27 28 23 30C19 28 13 28 8 31Z' fill='%233E9B4F'/%3E%3C/svg%3E">
 <script type="module" src="app.js"></script>
 </head>
 <body>
-<header class="top">
-  <div class="brand">
-    <svg class="flame" viewBox="0 0 26 38" aria-hidden="true"><path d="M14 0C16 8 26 12 26 24C26 32 20 38 13 38C6 38 0 32 0 25C0 18 5 14 7 9C8 14 10 16 12 16C12 10 11 5 14 0Z"/></svg>
-    <div>
-      <h1>prdroast</h1>
-      <p class="tag">Roast my PRD. A rigorous, deterministic critic for AI-generated PRDs and specs.</p>
+<header class="band">
+  <div class="wrap">
+    <div class="top">
+      <span class="mark">prdroast</span>
+      <span class="privacy">Runs in your browser. Nothing is uploaded or stored.</span>
     </div>
+    <h1>Roast my PRD</h1>
+    <p class="lede">Paste a PRD or spec and get a deterministic score on 12 dimensions, a roast, and a fix list with rewrites. Same text, same score.</p>
   </div>
-  <p class="privacy">Runs 100% in your browser. Nothing is uploaded, stored, or sent anywhere.</p>
 </header>
 
-<main>
-  <section class="input panel" aria-label="Your PRD">
-    <div id="drop" class="drop" tabindex="0">
-      <label for="text" class="sr">PRD text</label>
-      <textarea id="text" spellcheck="false" placeholder="Paste a PRD or spec here (Markdown or plain text), or drop .md / .txt files. Drop 2 or more files for battle mode."></textarea>
-      <div class="drop-hint" id="dropHint">Drop to roast</div>
+<main class="wrap">
+  <section class="work" aria-label="Workspace">
+    <div class="input">
+      <div class="input-head">
+        <h2><label for="text">Your PRD</label></h2>
+        <p id="source" class="source" role="status"></p>
+      </div>
+      <div id="drop" class="drop">
+        <textarea id="text" spellcheck="false" autocomplete="off" placeholder="Paste a PRD in Markdown or plain text, or drop a .md or .txt file here. Drop two or more files to start a battle."></textarea>
+        <div class="drop-hint" aria-hidden="true"><span>Drop to roast</span><small>Two or more files start a battle</small></div>
+      </div>
+      <div class="controls">
+        <label class="btn file-btn">Open files<input id="file" type="file" accept=".md,.markdown,.txt,text/markdown,text/plain" multiple></label>
+        <button type="button" class="btn" id="clear">Clear</button>
+        <div class="examples" role="group" aria-label="Examples">
+          <span class="lbl">Examples</span>
+          <button type="button" class="chip" data-example="slop">AI slop</button>
+          <button type="button" class="chip" data-example="mediocre">Mediocre</button>
+          <button type="button" class="chip" data-example="strong">Strong</button>
+          <button type="button" class="chip" id="battleExamples">Battle all three</button>
+        </div>
+      </div>
     </div>
-    <div class="controls">
-      <label class="file-btn">Open files<input id="file" type="file" accept=".md,.markdown,.txt,text/markdown,text/plain" multiple></label>
-      <span class="sep"></span>
-      <span class="muted">Examples:</span>
-      <button type="button" data-example="slop">AI slop</button>
-      <button type="button" data-example="mediocre">Mediocre</button>
-      <button type="button" data-example="strong">Strong</button>
-      <button type="button" id="battleExamples">Battle all 3</button>
-      <span class="sep"></span>
-      <label>Mode
-        <select id="mode"><option value="roast">Roast</option><option value="fix">Fix (constructive)</option></select>
-      </label>
-      <label>Spice
-        <select id="spice"><option value="mild">Mild</option><option value="medium" selected>Medium</option><option value="hot">Hot</option></select>
-      </label>
+
+    <div class="preview">
+      <div class="options">
+        <fieldset class="seg">
+          <legend>Spice</legend>
+          <label><input type="radio" name="spice" value="mild"><span>Mild</span></label>
+          <label><input type="radio" name="spice" value="medium" checked><span>Medium</span></label>
+          <label><input type="radio" name="spice" value="hot"><span>Hot</span></label>
+        </fieldset>
+        <fieldset class="seg">
+          <legend>Mode</legend>
+          <label><input type="radio" name="mode" value="roast" checked><span>Roast</span></label>
+          <label><input type="radio" name="mode" value="fix"><span>Fix</span></label>
+        </fieldset>
+      </div>
+      <p class="hint">Spice and mode change the tone, never the score.</p>
+      <div id="empty" class="empty" hidden>
+        <p class="empty-title">Nothing to roast yet</p>
+        <p>Paste a PRD on the left or drop a Markdown file. The label appears here as you type.</p>
+      </div>
+      <div id="labelView" aria-live="polite">
+        <div class="label-frame"><img id="card" alt="" width="1200" height="630"></div>
+        <div class="actions" role="group" aria-label="Downloads">
+          <button type="button" class="btn primary" id="dlPng">Download PNG</button>
+          <button type="button" class="btn" id="dlSvg">SVG</button>
+          <button type="button" class="btn" id="dlHtml">HTML report</button>
+          <button type="button" class="btn" id="dlJson">JSON</button>
+          <button type="button" class="btn" id="copyBadge">Copy badge</button>
+        </div>
+      </div>
+      <div id="battleView" hidden>
+        <div class="label-frame"><img id="battleCard" alt="" width="1200" height="630"></div>
+        <div class="actions" role="group" aria-label="Battle downloads">
+          <button type="button" class="btn primary" id="dlBattlePng">Download PNG</button>
+          <button type="button" class="btn" id="dlBattleSvg">SVG</button>
+          <button type="button" class="btn" id="dlBattleHtml">HTML report</button>
+          <button type="button" class="btn" id="exitBattle">Back to one PRD</button>
+        </div>
+      </div>
+      <p id="toast" class="toast" role="status"></p>
     </div>
   </section>
 
-  <section id="empty" class="panel empty">
-    <p>Paste a PRD above or load an example. Scoring is instant and deterministic: same text, same score.</p>
-  </section>
-
-  <section id="result" class="result" hidden>
-    <div class="panel card-panel">
-      <img id="card" alt="Roast card" width="1200" height="630">
-      <div class="actions">
-        <button type="button" id="dlSvg">Download SVG</button>
-        <button type="button" id="dlPng">Download PNG</button>
-        <button type="button" id="dlHtml">Download HTML report</button>
-        <button type="button" id="dlJson">Download JSON</button>
-        <button type="button" id="copyBadge">Copy README badge</button>
-        <span id="toast" class="muted" role="status"></span>
+  <section id="result" class="result" aria-label="Report">
+    <div class="facts-col">
+      <div class="facts">
+        <p class="fh">Roast facts</p>
+        <div class="serv"><span id="serving"></span><span id="reading"></span></div>
+        <div class="amt"><b>Score</b><b id="scoreLine"></b></div>
+        <div class="fhead"><span>Dimension</span><span>Of 10</span><span>Lost</span></div>
+        <div id="dims"></div>
       </div>
+      <p class="note">Open a dimension to see every check and what was measured. Points lost are weighted out of 100.</p>
     </div>
-    <div class="grid">
-      <div class="panel" id="roastPanel">
-        <h2 id="roastTitle">Roast</h2>
-        <blockquote id="headline"></blockquote>
-        <ul id="roastLines" class="roast"></ul>
+    <div class="notes-col">
+      <div id="notesBlock">
+        <h2 id="notesTitle">Tasting notes</h2>
+        <ul id="notes" class="notes"></ul>
       </div>
-      <div class="panel">
-        <h2>Scorecard</h2>
-        <table class="dims"><tbody id="dims"></tbody></table>
-      </div>
-    </div>
-    <div class="panel">
-      <h2 id="fixTitle">Top fixes</h2>
+      <h2 id="fixTitle">Fix list</h2>
+      <p id="fixIntro" class="intro"></p>
       <ol id="fixes" class="fixes"></ol>
+      <p id="moreFixes" class="note"></p>
     </div>
-    <div class="panel">
-      <h2>All findings <span id="findCount" class="muted"></span></h2>
-      <table class="findings"><thead><tr><th>Line</th><th>Finding</th><th>Evidence / rewrite</th></tr></thead><tbody id="findings"></tbody></table>
+    <div class="findings-col">
+      <h2>All findings <span id="findCount" class="count"></span></h2>
+      <div class="scroll"><table class="data stack"><thead><tr><th>Line</th><th>Severity</th><th>Finding</th><th>Evidence and rewrite</th></tr></thead><tbody id="findings"></tbody></table></div>
     </div>
   </section>
 
-  <section id="battle" class="result" hidden>
-    <div class="panel card-panel">
-      <img id="battleCard" alt="Battle card" width="1200" height="630">
-      <div class="actions">
-        <button type="button" id="dlBattleSvg">Download SVG</button>
-        <button type="button" id="dlBattlePng">Download PNG</button>
-        <button type="button" id="dlBattleHtml">Download HTML</button>
-        <button type="button" id="exitBattle">Back to single PRD</button>
-      </div>
-    </div>
-    <div class="panel">
-      <h2>Round by round</h2>
-      <p id="battleSummary"></p>
-      <table class="dims"><thead id="battleHead"></thead><tbody id="battleRows"></tbody></table>
-    </div>
+  <section id="battle" class="battle" hidden aria-label="Battle">
+    <h2 id="battleSummary"></h2>
+    <p class="intro">Each round is one rubric dimension. The higher score takes it; equal scores tie.</p>
+    <div class="scroll"><table class="data"><thead id="battleHead"></thead><tbody id="battleRows"></tbody></table></div>
   </section>
 </main>
 
-<footer>
-  <a href="https://github.com/yashkkapilesh/prdroast">github.com/yashkkapilesh/prdroast</a> · MIT · The same engine as <code>npx prdroast</code>. Roasts the document, never the person.
+<footer class="wrap">
+  <div class="lockup"><b>prdroast</b><span>Part of the PM tools family</span><a href="https://github.com/yashkkapilesh/prdroast">github.com/yashkkapilesh/prdroast</a></div>
+  <p class="priv">The same engine as <code>npx prdroast</code>, running locally in this tab. It roasts the document, never the person.</p>
 </footer>
 </body>
 </html>

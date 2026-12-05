@@ -1,39 +1,44 @@
 
-  prdroast · AI-Powered Smart Insights Hub (examples/slop-prd.md)
+  prdroast  AI-Powered Smart Insights Hub
+            examples/slop-prd.md, 414 words, 2 min read
 
-  PRD score: 18/100   F   Start over   414 words · 2 min read · 146 findings
+  18/100  F  Start over                                      burn ■■■■■ 5 of 5
+  Your PRD uses 'seamless' 9 times and defines success as 'Users love it'.
 
-  ROAST (spice: hot)
-  “Your PRD uses 'seamless' 9 times and defines success as 'Users love it'.”
-   › Line 15: a 58-word sentence. That's not a requirement, that's a hostage situation.
-   › Zero non-goals. Scope creep wasn't sneaking in; it got a calendar invite.
-   › No acceptance criteria. 'Done' will be defined as 'merged on a Friday'.
-   › No data. No sources. Just confidence, which is not the same thing.
-   › Start over. Burn it down and begin with one real user problem.
+  Roast (hot)
+    Line 15: a 58-word sentence. That's not a requirement, that's a hostage
+    situation.
+    Zero non-goals. Scope creep wasn't sneaking in; it got a calendar invite.
+    No acceptance criteria. 'Done' will be defined as 'merged on a Friday'.
+    No data. No sources. Just confidence, which is not the same thing.
+    Start over. Burn it down and begin with one real user problem.
 
-  SCORECARD (dimension · score/10 · weight)
-   Problem clarity                    █████░░░░░  5.0  ×10
-   Evidence & sources                 ░░░░░░░░░░  0.0  ×8
-   Target user / persona              █████░░░░░  4.5  ×8
-   Measurable success metrics         ░░░░░░░░░░  0.0  ×12
-   Scope & non-goals                  ██░░░░░░░░  1.5  ×9
-   Requirements testability           ░░░░░░░░░░  0.0  ×12
-   Edge cases & unhappy paths         ░░░░░░░░░░  0.0  ×8
-   Risks, dependencies & assumptions  ░░░░░░░░░░  0.0  ×8
-   Rollout & measurement plan         ███░░░░░░░  3.0  ×7
-   Open questions & decisions         ░░░░░░░░░░  0.0  ×5
-   Readability & length               █████████░  8.5  ×6
-   AI-slop tells                      █░░░░░░░░░  0.5  ×7
+  Dimension                                                /10  Weight  Lost
+  Problem clarity                   ██████████░░░░░░░░░░   5.0      10   5.0
+  Evidence & sources                ░░░░░░░░░░░░░░░░░░░░   0.0       8   8.0
+  Target user / persona             █████████░░░░░░░░░░░   4.5       8   4.4
+  Measurable success metrics        ░░░░░░░░░░░░░░░░░░░░   0.0      12  12.0
+  Scope & non-goals                 ███░░░░░░░░░░░░░░░░░   1.5       9   7.7
+  Requirements testability          ░░░░░░░░░░░░░░░░░░░░   0.0      12  12.0
+  Edge cases & unhappy paths        ░░░░░░░░░░░░░░░░░░░░   0.0       8   8.0
+  Risks, dependencies & assumptions ░░░░░░░░░░░░░░░░░░░░   0.0       8   8.0
+  Rollout & measurement plan        ██████░░░░░░░░░░░░░░   3.0       7   4.9
+  Open questions & decisions        ░░░░░░░░░░░░░░░░░░░░   0.0       5   5.0
+  Readability & length              █████████████████░░░   8.5       6   0.9
+  AI-slop tells                     █░░░░░░░░░░░░░░░░░░░   0.5       7   6.7
 
-  TOP FIXES (prioritised by points recoverable; up to +82 available)
-   1. Vanity / unmeasurable metrics +4.8 [metrics.vanity]
+  Top fixes                                                   up to +82 points
+   1  Vanity / unmeasurable metrics                                       +4.8
       Vanity metric: "Users love it" cannot be measured as written.
-   2. Numeric targets +3.6 [metrics.numeric-targets]
+      metrics.vanity
+   2  Numeric targets                                                     +3.6
       Metric with no number: not a metric, a wish.
-   3. Explicit non-goals +3.6 [scope.non-goals]
+      metrics.numeric-targets
+   3  Explicit non-goals                                                  +3.6
       No non-goals. Everything is implicitly in scope.
-   … 46 more. Run with --mode fix for rewrites.
+      scope.non-goals
 
-  Badge: [![PRD score: 18](https://img.shields.io/badge/PRD%20score-18-red)](https://github.com/yashkkapilesh/prdroast)
-  Share: --card roast.svg · Report: --format html -o report.html · Rubric: prdroast rubric
+  46 more. Run with --mode fix for rewrites.
+
+  Share it   --card roast.svg   --format html -o report.html   --badge
 

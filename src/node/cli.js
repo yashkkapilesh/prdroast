@@ -237,11 +237,11 @@ export async function main(argv, io) {
         io.stdout(`  Try it on your own PRD:  npx prdroast your-prd.md --spice hot\n`);
       } else if (format === 'json') emit(JSON.stringify({ battle: b, reports }, null, 2), opts.out, io);
       else if (format === 'md') emit(renderBattleMarkdown(b), opts.out, io);
-      else if (format === 'html') emit(renderBattleHtml(b), opts.out, io);
+      else if (format === 'html') emit(renderBattleHtml(b, { spice }), opts.out, io);
       else if (format === 'sarif') emit(JSON.stringify(renderSarif(reports), null, 2), opts.out, io);
       else emit(renderBattleTerminal(b, { color }), opts.out, io);
       if (opts.card) {
-        writeFileSync(opts.card, renderBattleCard(b));
+        writeFileSync(opts.card, renderBattleCard(b, { spice }));
         io.stderr(`prdroast: wrote battle card ${opts.card}`);
       }
       return failUnder !== undefined && reports.some((r) => r.score < failUnder) ? 1 : 0;

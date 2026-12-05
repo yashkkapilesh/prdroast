@@ -1,11 +1,15 @@
 // prdroast web app. Imports the exact same engine modules as the CLI.
 // Security: no network calls, no HTML-string injection; every piece of user text goes through textContent.
 import { review, battle } from '../src/index.js';
-import { renderCard, renderBattleCard, renderHtml, renderBattleHtml, scoreColor } from '../src/render/index.js';
+import { renderCard, renderBattleCard, renderHtml, renderBattleHtml } from '../src/render/index.js';
+import { spiceColors, recoverable } from '../src/render/theme.js';
 import { EXAMPLES } from './examples.js';
 
 const MAX_FILE_BYTES = 5 * 1024 * 1024;
+const MAX_FILES = 6;
+const LABELS = { slop: 'AI slop PRD', mediocre: 'Mediocre PRD', strong: 'Strong PRD' };
 const $ = (/** @type {string} */ id) => /** @type {HTMLElement} */ (document.getElementById(id));
+const textArea = /** @type {HTMLTextAreaElement} */ ($('text'));
 
 /**
  * Create an element with text children only.
@@ -27,28 +31,24 @@ function el(tag, attrs = {}, ...children) {
 }
 
 /** @param {number} v 0-10 */
-function bar(v) {
+function meter(v) {
   const i = document.createElement('i');
   i.style.width = `${Math.round(v * 10)}%`;
-  i.style.background = scoreColor(v * 10);
-  return el('div', { class: 'bar' }, i);
+  return el('span', { class: 'meter', 'aria-hidden': 'true' }, i);
 }
 
-/** @type {string[]} */
-let blobUrls = [];
-function freeBlobs() {
-  for (const u of blobUrls) URL.revokeObjectURL(u);
-  blobUrls = [];
-}
-
+/** @type {Record<string, string>} */
+const blobUrls = {};
 /**
- * @param {string} content
- * @param {string} type
+ * Point an image at fresh SVG markup, freeing the previous object URL for that slot.
+ * @param {string} slot
+ * @param {HTMLImageElement} img
+ * @param {string} svg
  */
-function blobUrl(content, type) {
-  const u = URL.createObjectURL(new Blob([content], { type }));
-  blobUrls.push(u);
-  return u;
+function setSvg(slot, img, svg) {
+  if (blobUrls[slot]) URL.revokeObjectURL(blobUrls[slot]);
+  blobUrls[slot] = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+  img.src = blobUrls[slot];
 }
 
 /**
@@ -63,10 +63,11 @@ function download(blob, name) {
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(u), 2000);
+  toast(`Saved ${name}.`);
 }
 
 /**
- * Rasterise an SVG string to PNG via canvas (no network).
+ * Rasterise an SVG string to a 2400x1260 PNG via canvas (no network).
  * @param {string} svg
  * @param {string} name
  */
@@ -75,25 +76,28 @@ function downloadPng(svg, name) {
   const u = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
   img.onload = () => {
     const canvas = document.createElement('canvas');
-    canvas.width = 1200 * 2;
-    canvas.height = 630 * 2;
+    canvas.width = 2400;
+    canvas.height = 1260;
     const ctx = /** @type {CanvasRenderingContext2D} */ (canvas.getContext('2d'));
     ctx.scale(2, 2);
     ctx.drawImage(img, 0, 0, 1200, 630);
     URL.revokeObjectURL(u);
-    canvas.toBlob((b) => b && download(b, name), 'image/png');
+    canvas.toBlob((b) => (b ? download(b, name) : toast('This browser could not make a PNG. Try the SVG instead.')), 'image/png');
   };
-  img.onerror = () => URL.revokeObjectURL(u);
+  img.onerror = () => {
+    URL.revokeObjectURL(u);
+    toast('This browser could not make a PNG. Try the SVG instead.');
+  };
   img.src = u;
 }
 
+let toastTimer = 0;
 /** @param {string} msg */
 function toast(msg) {
   const t = $('toast');
   t.textContent = msg;
-  setTimeout(() => {
-    if (t.textContent === msg) t.textContent = '';
-  }, 2500);
+  clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => (t.textContent = ''), 4000);
 }
 
 /** @param {string} s */
@@ -101,81 +105,151 @@ function slug(s) {
   return (s || 'prd').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'prd';
 }
 
+/** @param {string} name */
+function radio(name) {
+  return /** @type {HTMLInputElement|null} */ (document.querySelector(`input[name="${name}"]:checked`))?.value ?? '';
+}
+
+function options() {
+  return {
+    mode: /** @type {'roast'|'fix'} */ (radio('mode') === 'fix' ? 'fix' : 'roast'),
+    spice: /** @type {'mild'|'medium'|'hot'} */ (['mild', 'medium', 'hot'].includes(radio('spice')) ? radio('spice') : 'medium'),
+  };
+}
+
+/** Recolour the band to the current spice. */
+function paintSpice() {
+  const c = spiceColors(options().spice);
+  const root = document.documentElement.style;
+  root.setProperty('--field', c.field);
+  root.setProperty('--on', c.ink);
+  root.setProperty('--on-soft', c.soft);
+}
+
 /** @type {import('../src/index.js').Report|null} */
 let current = null;
 /** @type {{svg: string, html: string}|null} */
 let currentBattle = null;
+/** @type {{name: string, text: string}[]|null} */
+let lastBattle = null;
+/** @type {{kind: 'example'|'file'|'pasted', name: string, key?: string}} */
+let source = { kind: 'pasted', name: 'pasted.md' };
 
-function options() {
-  return {
-    mode: /** @type {'roast'|'fix'} */ (/** @type {HTMLSelectElement} */ ($('mode')).value),
-    spice: /** @type {'mild'|'medium'|'hot'} */ (/** @type {HTMLSelectElement} */ ($('spice')).value),
-  };
+/** Describe where the text came from, in one small line. */
+function showSource() {
+  const s = $('source');
+  s.replaceChildren();
+  if (lastBattle) s.append(el('b', {}, 'Battle: '), `${lastBattle.length} documents. Edit the text to go back to one.`);
+  else if (source.kind === 'example') s.append(el('b', {}, 'Example: '), `${LABELS[/** @type {keyof typeof LABELS} */ (source.key)] ?? source.name}. Paste or drop your own to replace it.`);
+  else if (source.kind === 'file') s.append(el('b', {}, 'File: '), source.name);
+  else s.append(textArea.value.trim() ? 'Your text. Scored as you type.' : '');
+  document.querySelectorAll('[data-example]').forEach((b) => b.setAttribute('aria-pressed', String(!lastBattle && source.kind === 'example' && /** @type {HTMLElement} */ (b).dataset.example === source.key)));
+  $('battleExamples').setAttribute('aria-pressed', String(Boolean(lastBattle)));
+}
+
+/**
+ * Show one of the preview states.
+ * @param {'empty'|'label'|'battle'} which
+ */
+function view(which) {
+  $('empty').hidden = which !== 'empty';
+  $('labelView').hidden = which !== 'label';
+  $('battleView').hidden = which !== 'battle';
+  $('result').hidden = which !== 'label';
+  $('battle').hidden = which !== 'battle';
+}
+
+/**
+ * @param {{score: number, weight: number}} d
+ * @param {number} total
+ */
+function lost(d, total) {
+  return ((10 - d.score) * d.weight * 10) / (total || 1);
 }
 
 /** Render a single-document report. */
 function renderSingle() {
-  const text = /** @type {HTMLTextAreaElement} */ ($('text')).value;
-  $('battle').hidden = true;
+  paintSpice();
+  lastBattle = null;
+  showSource();
+  const text = textArea.value;
   if (!text.trim()) {
-    $('result').hidden = true;
-    $('empty').hidden = false;
     current = null;
+    view('empty');
     return;
   }
   const { mode, spice } = options();
-  const r = review(text, { name: currentName, mode, spice });
+  const r = review(text, { name: source.name, mode, spice });
   current = r;
-  freeBlobs();
-  $('empty').hidden = true;
-  $('result').hidden = false;
+  view('label');
 
-  /** @type {HTMLImageElement} */ ($('card')).src = blobUrl(renderCard(r), 'image/svg+xml');
-  /** @type {HTMLImageElement} */ ($('card')).alt = `Roast card: ${r.score}/100, ${r.grade}. ${r.roast.headline}`;
+  const card = /** @type {HTMLImageElement} */ ($('card'));
+  setSvg('card', card, renderCard(r));
+  card.alt = `Roast label: ${r.score} out of 100, grade ${r.grade}, ${r.verdict}. ${mode === 'roast' ? r.roast.headline : ''}`;
 
-  $('roastTitle').textContent = mode === 'roast' ? `Roast (spice: ${r.roast.spice})` : 'Verdict';
-  $('headline').textContent = mode === 'roast' ? `“${r.roast.headline}”` : `${r.score}/100 · ${r.grade} · ${r.verdict}`;
-  const lines = $('roastLines');
-  lines.replaceChildren();
-  if (mode === 'roast') {
-    for (const l of r.roast.lines) if (l !== r.roast.headline) lines.append(el('li', {}, l));
-    lines.append(el('li', { class: 'closer' }, r.roast.closer));
-  } else {
-    lines.append(el('li', {}, `${r.fixes.length} fixes, ${r.findings.length} findings. Fixes are ordered by the points they can recover.`));
-  }
-
-  const dims = $('dims');
-  dims.replaceChildren(
-    ...r.dimensions.map((d) => el('tr', {}, el('td', {}, d.name), el('td', {}, bar(d.score)), el('td', { class: 'num' }, d.score.toFixed(1)), el('td', { class: 'num muted' }, `×${d.weight}`))),
-    el('tr', {}, el('td', {}, el('strong', {}, 'Overall')), el('td', {}), el('td', { class: 'num' }, el('strong', {}, `${r.score}/100`)), el('td', { class: 'num muted' }, r.grade))
+  // Roast facts: one expandable row per dimension.
+  const total = r.dimensions.reduce((a, d) => a + d.weight, 0);
+  $('serving').textContent = `Serving size 1 PRD (${r.stats.words} words)`;
+  $('reading').textContent = `${r.stats.readingMinutes} min read`;
+  $('scoreLine').textContent = `${r.score}/100`;
+  $('dims').replaceChildren(
+    ...r.dimensions.map((d) => {
+      const l = lost(d, total);
+      return el(
+        'details',
+        { class: 'dim' },
+        el('summary', {}, el('span', { class: 'dn' }, d.name), meter(d.score), el('span', { class: 'num' }, d.score.toFixed(1)), el('span', { class: 'num' }, l > 0.05 ? `−${l.toFixed(1)}` : '0')),
+        el('ul', { class: 'checks' }, ...d.checks.map((c) => el('li', {}, el('span', {}, c.label), el('span', { class: 'num' }, `${c.earned}/${c.points}${c.ignored ? ' ignored' : ''}`), c.detail ? el('span', { class: 'cd' }, c.detail) : null)))
+      );
+    })
   );
 
-  $('fixTitle').textContent = mode === 'fix' ? 'Fix list (prioritised, with rewrites)' : 'Top fixes';
-  const fixes = $('fixes');
-  const shown = mode === 'fix' ? r.fixes : r.fixes.slice(0, 5);
-  fixes.replaceChildren(
+  // Tasting notes (roast) or the verdict line (fix).
+  $('notesBlock').hidden = mode !== 'roast';
+  $('notes').replaceChildren(...r.roast.lines.filter((l) => l !== r.roast.headline).map((l) => el('li', {}, l)), el('li', { class: 'closer' }, r.roast.closer));
+
+  const rec = recoverable(r);
+  $('fixTitle').textContent = mode === 'fix' ? 'Fix list, with rewrites' : 'Top fixes';
+  $('fixIntro').textContent = r.fixes.length ? `Ordered by the points each fix can recover. Up to +${rec} points are available.` : '';
+  const shown = mode === 'fix' ? r.fixes : r.fixes.slice(0, 6);
+  $('fixes').replaceChildren(
     ...shown.map((f) => {
       const occ = mode === 'fix' ? f.occurrences.slice(0, 4) : f.occurrences.slice(0, 1);
       return el(
         'li',
         {},
-        el('strong', {}, f.title), ' ', el('span', { class: 'gain' }, `+${f.impact}`), ' ', el('span', { class: 'rule' }, f.ruleId),
-        el('div', {}, f.why),
-        el('div', { class: 'muted' }, `Fix: ${f.fix}`),
-        occ.length
-          ? el('ul', {}, ...occ.map((o) => el('li', {}, el('span', { class: 'ln' }, `L${o.line}`), ' ', el('span', { class: 'ev' }, `“${o.evidence ?? ''}”`), o.rewrite ? el('div', { class: 'rw' }, `→ ${o.rewrite}`) : null)))
-          : mode === 'fix' && f.example
-            ? el('div', { class: 'rw' }, `e.g. ${f.example.replace(/\n/g, ' / ')}`)
-            : null
+        el('span', { class: 'rank' }, String(f.rank)),
+        el('span', { class: 'ft' }, f.title),
+        el('span', { class: 'pts' }, `+${f.impact}`),
+        el(
+          'div',
+          { class: 'fb' },
+          el('p', {}, f.why),
+          el('p', {}, el('b', {}, 'Fix: '), f.fix),
+          el('span', { class: 'rid' }, f.ruleId),
+          occ.length
+            ? el('ul', { class: 'occ' }, ...occ.map((o) => el('li', {}, el('span', { class: 'ln' }, `L${o.line}`), el('span', { class: 'ev' }, `“${o.evidence ?? ''}”`, o.rewrite ? el('span', { class: 'rw' }, `→ ${o.rewrite}`) : null))))
+            : mode === 'fix' && f.example
+              ? el('p', { class: 'note' }, `Example: ${f.example.replace(/\n/g, ' / ')}`)
+              : null
+        )
       );
     })
   );
-  if (!shown.length) fixes.replaceChildren(el('li', {}, 'Nothing to fix. Annoying, honestly.'));
+  if (!shown.length) $('fixes').replaceChildren(el('li', {}, el('span', {}), el('span', { class: 'ft' }, 'Nothing to fix. Annoying, honestly.'), el('span', {})));
+  $('moreFixes').textContent = r.fixes.length > shown.length ? `${r.fixes.length - shown.length} more in Fix mode, with rewrites for each line.` : '';
 
-  $('findCount').textContent = `(${r.findings.length})`;
+  $('findCount').textContent = String(r.findings.length);
   $('findings').replaceChildren(
     ...r.findings.slice(0, 300).map((f) =>
-      el('tr', {}, el('td', { class: 'ln' }, f.line === null ? 'doc' : `L${f.line}`), el('td', {}, f.message, el('div', { class: 'rule' }, f.ruleId)), el('td', {}, el('span', { class: 'ev' }, f.evidence ?? ''), f.rewrite ? el('div', { class: 'rw' }, `→ ${f.rewrite}`) : null))
+      el(
+        'tr',
+        {},
+        el('td', { class: 'ln' }, f.line === null ? 'doc' : `L${f.line}`),
+        el('td', { class: `sev sev-${f.severity}` }, f.severity),
+        el('td', { class: 'wide' }, f.message, el('br'), el('span', { class: 'rid' }, f.ruleId)),
+        el('td', { class: 'wide' }, f.evidence ? el('span', { class: 'ev' }, f.evidence) : null, f.rewrite ? el('span', { class: 'rw' }, `→ ${f.rewrite}`) : null)
+      )
     )
   );
 }
@@ -185,32 +259,32 @@ function renderSingle() {
  * @param {{name: string, text: string}[]} docs
  */
 function renderBattle(docs) {
+  paintSpice();
   const { mode, spice } = options();
   const reports = docs.map((d) => review(d.text, { name: d.name, mode, spice }));
   const b = battle(reports);
-  freeBlobs();
-  const svg = renderBattleCard(b);
-  currentBattle = { svg, html: renderBattleHtml(b) };
-  $('empty').hidden = true;
-  $('result').hidden = true;
-  $('battle').hidden = false;
-  /** @type {HTMLImageElement} */ ($('battleCard')).src = blobUrl(svg, 'image/svg+xml');
+  lastBattle = docs;
+  showSource();
+  const svg = renderBattleCard(b, { spice });
+  currentBattle = { svg, html: renderBattleHtml(b, { spice }) };
+  view('battle');
+  const img = /** @type {HTMLImageElement} */ ($('battleCard'));
+  setSvg('battle', img, svg);
+  img.alt = `Battle label: ${b.summary}`;
   $('battleSummary').textContent = b.summary;
   const letters = b.contenders.map((_, j) => String.fromCharCode(65 + j));
-  $('battleHead').replaceChildren(el('tr', {}, el('th', {}, 'Dimension'), ...b.contenders.map((c, j) => el('th', { class: 'num' }, `${letters[j]}: ${c.title.slice(0, 28)}`)), el('th', {}, 'Winner')));
+  $('battleHead').replaceChildren(el('tr', {}, el('th', {}, 'Dimension'), ...b.contenders.map((c, j) => el('th', { class: 'num', title: c.title }, letters[j])), el('th', {}, 'Winner')));
   $('battleRows').replaceChildren(
-    ...b.rows.map((row) => el('tr', {}, el('td', {}, row.name), ...row.scores.map((s, j) => el('td', { class: `num${row.winner === j ? ' win' : ''}` }, s.toFixed(1))), el('td', {}, row.winner === null ? 'tie' : letters[row.winner]))),
-    el('tr', {}, el('td', {}, el('strong', {}, 'Overall')), ...b.contenders.map((c, j) => el('td', { class: `num${b.winner === j ? ' win' : ''}` }, String(c.score))), el('td', {}, b.winner === null ? 'tie' : letters[b.winner]))
+    ...b.rows.map((row) => el('tr', {}, el('td', {}, row.name), ...row.scores.map((s, j) => el('td', { class: `num${row.winner === j ? ' w' : ''}` }, s.toFixed(1))), el('td', {}, row.winner === null ? 'Tie' : letters[row.winner]))),
+    el('tr', {}, el('td', {}, el('b', {}, 'Overall')), ...b.contenders.map((c, j) => el('td', { class: `num${b.winner === j ? ' w' : ''}` }, String(c.score))), el('td', {}, el('b', {}, b.winner === null ? 'Tie' : letters[b.winner]))),
+    ...b.contenders.map((c, j) => el('tr', {}, el('td', { colspan: String(b.contenders.length + 2), class: 'rid' }, `${letters[j]}: ${c.title} (${c.file})`)))
   );
 }
 
-let currentName = 'pasted.md';
-/** @type {{name: string, text: string}[]|null} */
-let lastBattle = null;
 let timer = 0;
 function schedule() {
   clearTimeout(timer);
-  timer = window.setTimeout(renderSingle, 200);
+  timer = window.setTimeout(renderSingle, 150);
 }
 
 /**
@@ -218,45 +292,63 @@ function schedule() {
  * @param {FileList|File[]} list
  */
 async function loadFiles(list) {
-  const files = [...list].filter((f) => f.size <= MAX_FILE_BYTES).slice(0, 6);
-  if (!files.length) return;
+  const all = [...list];
+  const tooBig = all.filter((f) => f.size > MAX_FILE_BYTES);
+  const files = all.filter((f) => f.size <= MAX_FILE_BYTES && (/\.(md|markdown|txt)$/i.test(f.name) || /^text\//.test(f.type))).slice(0, MAX_FILES);
+  if (!files.length) {
+    toastOrSource(tooBig.length ? 'That file is over 5 MB. Try a smaller PRD.' : 'Only Markdown and plain-text files can be roasted.');
+    return;
+  }
   const docs = await Promise.all(files.map(async (f) => ({ name: f.name, text: await f.text() })));
   if (docs.length === 1) {
-    currentName = docs[0].name;
-    /** @type {HTMLTextAreaElement} */ ($('text')).value = docs[0].text;
+    source = { kind: 'file', name: docs[0].name };
+    textArea.value = docs[0].text;
     renderSingle();
   } else {
-    lastBattle = docs;
+    textArea.value = docs[0].text;
+    source = { kind: 'file', name: docs[0].name };
     renderBattle(docs);
   }
+  if (tooBig.length || all.length > files.length) toastOrSource(`Skipped ${all.length - files.length} file(s): too large, not text, or more than ${MAX_FILES}.`);
 }
 
-// Wiring
-$('text').addEventListener('input', () => {
-  currentName = 'pasted.md';
-  schedule();
-});
-for (const id of ['mode', 'spice']) $(id).addEventListener('change', () => (!$('battle').hidden && lastBattle ? renderBattle(lastBattle) : renderSingle()));
+/** @param {string} msg */
+function toastOrSource(msg) {
+  const s = $('source');
+  s.replaceChildren(el('b', {}, 'Note: '), msg);
+}
 
-document.querySelectorAll('[data-example]').forEach((b) =>
-  b.addEventListener('click', () => {
-    const key = /** @type {keyof typeof EXAMPLES} */ (/** @type {HTMLElement} */ (b).dataset.example);
-    currentName = `examples/${key}-prd.md`;
-    /** @type {HTMLTextAreaElement} */ ($('text')).value = EXAMPLES[key];
-    renderSingle();
-  })
-);
-$('battleExamples').addEventListener('click', () => {
-  lastBattle = [
+/** @param {keyof typeof EXAMPLES} key */
+function loadExample(key) {
+  source = { kind: 'example', name: `examples/${key}-prd.md`, key };
+  textArea.value = EXAMPLES[key];
+  renderSingle();
+}
+
+function battleExamples() {
+  textArea.value = EXAMPLES.slop;
+  source = { kind: 'example', name: 'examples/slop-prd.md', key: 'slop' };
+  renderBattle([
     { name: 'examples/slop-prd.md', text: EXAMPLES.slop },
     { name: 'examples/mediocre-prd.md', text: EXAMPLES.mediocre },
     { name: 'examples/strong-prd.md', text: EXAMPLES.strong },
-  ];
-  renderBattle(lastBattle);
+  ]);
+}
+
+// Wiring
+textArea.addEventListener('input', () => {
+  source = { kind: 'pasted', name: 'pasted.md' };
+  schedule();
 });
-$('exitBattle').addEventListener('click', () => {
-  lastBattle = null;
+document.querySelectorAll('input[name="mode"], input[name="spice"]').forEach((i) => i.addEventListener('change', () => (lastBattle ? renderBattle(lastBattle) : renderSingle())));
+document.querySelectorAll('[data-example]').forEach((b) => b.addEventListener('click', () => loadExample(/** @type {keyof typeof EXAMPLES} */ (/** @type {HTMLElement} */ (b).dataset.example))));
+$('battleExamples').addEventListener('click', battleExamples);
+$('exitBattle').addEventListener('click', renderSingle);
+$('clear').addEventListener('click', () => {
+  textArea.value = '';
+  source = { kind: 'pasted', name: 'pasted.md' };
   renderSingle();
+  textArea.focus();
 });
 $('file').addEventListener('change', (e) => {
   const input = /** @type {HTMLInputElement} */ (e.target);
@@ -264,13 +356,20 @@ $('file').addEventListener('change', (e) => {
 });
 
 const drop = $('drop');
-drop.addEventListener('dragover', (e) => {
+let depth = 0;
+drop.addEventListener('dragenter', (e) => {
   e.preventDefault();
+  depth++;
   drop.classList.add('over');
 });
-drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+drop.addEventListener('dragover', (e) => e.preventDefault());
+drop.addEventListener('dragleave', () => {
+  depth = Math.max(0, depth - 1);
+  if (!depth) drop.classList.remove('over');
+});
 drop.addEventListener('drop', (e) => {
   e.preventDefault();
+  depth = 0;
   drop.classList.remove('over');
   const files = e.dataTransfer?.files;
   if (files && files.length) loadFiles(files);
@@ -284,7 +383,7 @@ $('copyBadge').addEventListener('click', async () => {
   if (!current) return;
   try {
     await navigator.clipboard.writeText(current.badge.markdown);
-    toast('Badge Markdown copied.');
+    toast('Badge Markdown copied. Paste it into your README.');
   } catch {
     toast(current.badge.markdown);
   }
@@ -293,9 +392,9 @@ $('dlBattleSvg').addEventListener('click', () => currentBattle && download(new B
 $('dlBattlePng').addEventListener('click', () => currentBattle && downloadPng(currentBattle.svg, 'prdroast-battle.png'));
 $('dlBattleHtml').addEventListener('click', () => currentBattle && download(new Blob([currentBattle.html], { type: 'text/html' }), 'prdroast-battle.html'));
 
+// Start in a working state: an example is loaded (and marked as one).
 // Deep links: #example=slop|mediocre|strong|battle (bundled text, no network).
 const deep = /^#example=(slop|mediocre|strong|battle)$/.exec(location.hash);
-if (deep) {
-  if (deep[1] === 'battle') /** @type {HTMLButtonElement} */ ($('battleExamples')).click();
-  else /** @type {HTMLButtonElement} */ (document.querySelector(`[data-example="${deep[1]}"]`)).click();
-}
+const start = deep ? deep[1] : 'slop';
+if (start === 'battle') battleExamples();
+else loadExample(/** @type {keyof typeof EXAMPLES} */ (start));

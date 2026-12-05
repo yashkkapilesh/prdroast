@@ -1,26 +1,32 @@
-// Shareable 1200x630 SVG cards (roast card and battle card).
-// Self-contained: no external fonts, images or scripts. All text is escaped.
+// Shareable 1200x630 SVG cards: the roast card (a hot-sauce label) and the battle card
+// (labels side by side). Self-contained: embedded font, no external resources, no scripts.
+// Every user-derived string is escaped and measured/truncated to fit.
 import { esc, truncate } from './escape.js';
+import {
+  INK, INK2, PAPER, SANS, TOOL, REPO, FAMILY,
+  spiceColors, burnLevel, ingredients, chiliMeter, chiliMeterWidth,
+  textWidth, ellipsize, fitText, fontFaceCss,
+} from './theme.js';
 
 const W = 1200;
 const H = 630;
-const FONT = "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
-const MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace";
+const M = 64;
+const BAND_INK = '#111111';
+const BAND_SOFT = '#B3B3B3';
 
 /**
- * Colour for a 0-100 score.
+ * Colour for a 0-100 score (semantic, used for small data marks only).
  * @param {number} score
  */
 export function scoreColor(score) {
-  if (score >= 90) return '#22c55e';
-  if (score >= 75) return '#84cc16';
-  if (score >= 60) return '#eab308';
-  if (score >= 40) return '#f97316';
-  return '#ef4444';
+  if (score >= 75) return '#1F9D55';
+  if (score >= 60) return '#B26A00';
+  return '#D7261E';
 }
 
 /**
- * Greedy word wrap by approximate character budget.
+ * Greedy word wrap by approximate character budget (kept for API compatibility;
+ * the cards themselves use measured wrapping from theme.js).
  * @param {string} text
  * @param {number} maxChars
  * @param {number} maxLines
@@ -50,150 +56,162 @@ export function wrap(text, maxChars, maxLines) {
   return lines;
 }
 
-/** Shared background, gradients and frame. */
-function frame(accent) {
-  return `<defs>
-  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#1c0f0a"/>
-    <stop offset="0.6" stop-color="#140c0a"/>
-    <stop offset="1" stop-color="#2a0f06"/>
-  </linearGradient>
-  <linearGradient id="flame" x1="0" y1="1" x2="0" y2="0">
-    <stop offset="0" stop-color="#ef4444"/>
-    <stop offset="0.5" stop-color="#f97316"/>
-    <stop offset="1" stop-color="#facc15"/>
-  </linearGradient>
-</defs>
-<rect width="${W}" height="${H}" fill="url(#bg)"/>
-<rect x="0" y="0" width="${W}" height="8" fill="url(#flame)"/>
-<rect x="24" y="32" width="${W - 48}" height="${H - 64}" rx="28" fill="none" stroke="${accent}" stroke-opacity="0.25" stroke-width="2"/>`;
+/**
+ * The footer lockup, identical across the family: tool name in 700, family line, repo.
+ * @param {number} x
+ * @param {number} y baseline
+ * @param {string} color
+ * @param {string} strong colour for the tool name
+ */
+function lockup(x, y, color, strong) {
+  const gap = 18;
+  const a = textWidth(TOOL, 20, 700);
+  const b = textWidth(FAMILY, 20, 400);
+  return `<text x="${x}" y="${y}" font-size="20" fill="${color}"><tspan font-weight="700" fill="${strong}">${TOOL}</tspan><tspan x="${(x + a + gap).toFixed(1)}">${FAMILY}</tspan><tspan x="${(x + a + b + gap * 2).toFixed(1)}">${REPO}</tspan></text>`;
 }
 
-/** Small flame glyph drawn with paths (no emoji fonts needed). */
-function flame(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M14 0C16 8 26 12 26 24C26 32 20 38 13 38C6 38 0 32 0 25C0 18 5 14 7 9C8 14 10 16 12 16C12 10 11 5 14 0Z" fill="url(#flame)"/></g>`;
+/** Opening tag, title and the embedded font. */
+function open(label, title) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">
+<title>${esc(title)}</title>
+<style>${fontFaceCss()}text{font-family:${SANS.replace(/"/g, "'")}}</style>`;
 }
 
 /**
- * Roast card for a single report.
+ * The finding shown as a card headline for a report.
+ * @param {import('../index.js').Report} r
+ */
+export function cardHeadline(r) {
+  if (r.mode === 'fix') {
+    const top = r.fixes[0];
+    return top ? `${r.fixes.length} fixes. Start with ${top.title.toLowerCase()} (+${top.impact} points).` : 'Nothing to fix. Ship it.';
+  }
+  return r.roast.headline;
+}
+
+/**
+ * Roast card for a single report: a hot-sauce label. The field colour follows the spice,
+ * the chili meter shows the burn the document earned (from its score).
  * @param {import('../index.js').Report} r
  * @returns {string} SVG markup
  */
 export function renderCard(r) {
-  const color = scoreColor(r.score);
-  const cx = 250;
-  const cy = 300;
-  const rad = 140;
-  const circ = 2 * Math.PI * rad;
-  const dash = ((Math.max(0, Math.min(100, r.score)) / 100) * circ).toFixed(1);
-  const title = wrap(r.title, 38, 2);
-  const headline = wrap(`“${r.roast.headline}”`, 40, 4);
-  const spice = r.roast.spice;
-  const headY = 92 + title.length * 38 + 30;
-  // Fill the space under the headline with more roast lines while they fit above the bars.
-  let y = headY + (headline.length - 1) * 40 + 44;
-  const extraLines = [];
-  for (const line of [...r.roast.lines.filter((l) => l !== r.roast.headline), r.roast.closer]) {
-    const wrapped = wrap(line, 62, 2);
-    if (y + (wrapped.length - 1) * 26 > 362) break;
-    wrapped.forEach((w, i) => extraLines.push(`<text x="${i === 0 ? 540 : 562}" y="${y + i * 26}" font-size="20" fill="#d6c7bd">${i === 0 ? '<tspan fill="#f97316" font-weight="800">›</tspan> ' : ''}${esc(w)}</text>`));
-    y += wrapped.length * 26 + 10;
-  }
-  const extras = extraLines.join('\n');
-  const fileLabel = r.file.replace(/\\/g, '/').split('/').slice(-2).join('/');
+  const c = spiceColors(r.roast.spice);
+  const burn = burnLevel(r.score);
+  const bandTop = 318;
 
-  const bars = r.dimensions
-    .map((d, i) => {
-      const col = i < 6 ? 0 : 1;
-      const row = i % 6;
-      const x = 540 + col * 310;
-      const y = 400 + row * 31;
-      const bw = 150;
-      const fillW = Math.round((d.score / 10) * bw);
-      return `<text x="${x}" y="${y + 12}" font-size="15" fill="#d6c7bd">${esc(d.short)}</text>
-<rect x="${x + 100}" y="${y}" width="${bw}" height="14" rx="7" fill="#ffffff" fill-opacity="0.08"/>
-<rect x="${x + 100}" y="${y}" width="${fillW}" height="14" rx="7" fill="${scoreColor(d.score * 10)}"/>
-<text x="${x + 262}" y="${y + 12}" font-size="15" fill="#f5ede6" font-family="${MONO}">${d.score.toFixed(1)}</text>`;
-    })
+  // Top row: wordmark left, document title right.
+  const markW = textWidth(TOOL, 30, 900);
+  const titleMax = W - M * 2 - markW - 48;
+  const title = ellipsize(r.title, titleMax, 22, 700);
+
+  // Headline: the finding, two lines max, 56 down to 38px.
+  const fit = fitText(cardHeadline(r), { maxWidth: W - M * 2, maxSize: 56, minSize: 38, maxLines: 2, weight: 800 });
+  const lh = Math.round(fit.size * 1.08);
+  const headTop = 134;
+  const headLines = fit.lines
+    .map((l, i) => `<text x="${M}" y="${headTop + fit.size * 0.78 + i * lh}" font-size="${fit.size}" font-weight="800" letter-spacing="-0.01em" fill="${c.ink}">${esc(l)}</text>`)
     .join('\n');
+  const ingr = ellipsize(ingredients(r), W - M * 2, 20, 400);
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(`PRD score ${r.score} of 100, grade ${r.grade}. ${r.roast.headline}`)}">
-<title>${esc(`prdroast: ${r.title} scored ${r.score}/100 (${r.grade})`)}</title>
-${frame(color)}
-<g font-family="${FONT}">
-${flame(64, 62, 0.8)}
-<text x="98" y="88" font-size="22" font-weight="800" letter-spacing="4" fill="#f97316">PRD ROAST</text>
-<text x="98" y="112" font-size="15" fill="#a8968b" letter-spacing="1">spice: ${esc(spice)}</text>
-<circle cx="${cx}" cy="${cy}" r="${rad}" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="22"/>
-<circle cx="${cx}" cy="${cy}" r="${rad}" fill="none" stroke="${color}" stroke-width="22" stroke-linecap="round" stroke-dasharray="${dash} ${circ.toFixed(1)}" transform="rotate(-90 ${cx} ${cy})"/>
-<text x="${cx}" y="${cy + 30}" text-anchor="middle" font-size="112" font-weight="900" fill="#fff7ed">${r.score}</text>
-<text x="${cx}" y="${cy + 72}" text-anchor="middle" font-size="22" fill="#a8968b">/ 100</text>
-<rect x="${cx - 120}" y="482" width="240" height="56" rx="28" fill="${color}"/>
-<text x="${cx}" y="519" text-anchor="middle" font-size="26" font-weight="800" fill="#1c0f0a">${esc(r.grade)} · ${esc(r.verdict)}</text>
-${title.map((t, i) => `<text x="540" y="${92 + i * 38}" font-size="32" font-weight="800" fill="#fff7ed">${esc(t)}</text>`).join('\n')}
-${headline.map((t, i) => `<text x="540" y="${headY + i * 40}" font-size="30" font-style="italic" fill="#fdba74">${esc(t)}</text>`).join('\n')}
-${extras}
-${bars}
-<text x="64" y="588" font-size="15" fill="#7c6a60" font-family="${MONO}">${esc(truncate(fileLabel, 48))}</text>
-<text x="${W - 64}" y="588" text-anchor="end" font-size="15" fill="#7c6a60">prdroast · deterministic PRD critic · github.com/yashkkapilesh/prdroast</text>
-</g>
+  // Band: score, chili meter, grade seal.
+  const scoreTxt = String(r.score);
+  const scoreW = textWidth(scoreTxt, 160, 900);
+  const outOfW = textWidth('/100', 40, 700);
+  const scoreBase = 494;
+  const leftEnd = M + scoreW + outOfW;
+  const sealR = 62;
+  const sealCx = W - M - sealR;
+  const verdictW = textWidth(r.verdict, 22, 700);
+  const sealLeft = Math.min(sealCx - sealR, sealCx - verdictW / 2);
+  const meterH = 84;
+  const meterW = chiliMeterWidth(meterH);
+  const midX = Math.round((leftEnd + sealLeft) / 2 - meterW / 2);
+  const variety = `${c.name} roast`;
+
+  return `${open(`PRD score ${r.score} of 100, grade ${r.grade}, burn level ${burn} of 5. ${cardHeadline(r)}`, `${TOOL}: ${r.title} scored ${r.score}/100 (${r.grade})`)}
+<rect width="${W}" height="${H}" fill="${c.field}"/>
+<text x="${M}" y="100" font-size="30" font-weight="900" letter-spacing="-0.02em" fill="${c.ink}">${TOOL}</text>
+<text x="${W - M}" y="99" text-anchor="end" font-size="22" font-weight="700" fill="${c.ink}">${esc(title)}</text>
+${headLines}
+<text x="${M}" y="${bandTop - 26}" font-size="20" fill="${c.soft}">${esc(ingr)}</text>
+<rect x="0" y="${bandTop}" width="${W}" height="${H - bandTop}" fill="${BAND_INK}"/>
+<text x="${M - 6}" y="${scoreBase}" font-size="160" font-weight="900" letter-spacing="-0.03em" fill="${PAPER}">${scoreTxt}</text>
+<text x="${(M - 6 + scoreW - 160 * 0.03 * scoreTxt.length + 8).toFixed(1)}" y="${scoreBase}" font-size="40" font-weight="700" fill="${BAND_SOFT}">/100</text>
+<text x="${midX}" y="${bandTop + 62}" font-size="24" font-weight="800" fill="${PAPER}">${esc(variety)}</text>
+${chiliMeter(burn, { x: midX, y: bandTop + 82, h: meterH, empty: 'rgba(255,255,255,0.42)' })}
+<text x="${midX}" y="${bandTop + 82 + meterH + 36}" font-size="20" fill="${BAND_SOFT}">Burn level ${burn} of 5</text>
+<circle cx="${sealCx}" cy="${bandTop + 108}" r="${sealR}" fill="none" stroke="${PAPER}" stroke-width="3"/>
+<circle cx="${sealCx}" cy="${bandTop + 108}" r="${sealR - 9}" fill="none" stroke="${PAPER}" stroke-opacity="0.45" stroke-width="1.5"/>
+<text x="${sealCx}" y="${bandTop + 108 + 22}" text-anchor="middle" font-size="${r.grade.length > 1 ? 54 : 64}" font-weight="900" fill="${PAPER}">${esc(r.grade)}</text>
+<text x="${sealCx}" y="${bandTop + 108 + sealR + 36}" text-anchor="middle" font-size="22" font-weight="700" fill="${PAPER}">${esc(r.verdict)}</text>
+${lockup(M, H - M + 2, BAND_SOFT, PAPER)}
 </svg>
 `;
 }
 
 /**
- * Battle card comparing 2-4 contenders.
+ * Battle card: one label per contender (up to 4), side by side on black, winner tabbed.
  * @param {import('../battle.js').Battle} b
+ * @param {{spice?: string}} [opts]
  * @returns {string} SVG markup
  */
-export function renderBattleCard(b) {
+export function renderBattleCard(b, opts = {}) {
+  const c = spiceColors(opts.spice ?? 'medium');
   const shown = b.contenders.slice(0, 4);
   const n = shown.length;
-  const labelW = 230;
-  const colW = (W - 120 - labelW) / n;
-  const x0 = 60 + labelW;
-  const winnerColor = '#facc15';
-
-  const heads = shown
-    .map((c, j) => {
-      const cx = x0 + colW * j + colW / 2;
-      const isW = b.winner === j;
-      const t = wrap(c.title, Math.max(12, Math.floor(colW / 12)), 2);
-      return `${isW ? `<rect x="${(x0 + colW * j + 8).toFixed(1)}" y="64" width="${(colW - 16).toFixed(1)}" height="148" rx="18" fill="${winnerColor}" fill-opacity="0.10" stroke="${winnerColor}" stroke-opacity="0.6"/>` : ''}
-<text x="${cx.toFixed(1)}" y="138" text-anchor="middle" font-size="64" font-weight="900" fill="${scoreColor(c.score)}">${c.score}</text>
-<text x="${cx.toFixed(1)}" y="164" text-anchor="middle" font-size="18" font-weight="700" fill="#d6c7bd">${esc(c.grade)} · ${c.wins} win${c.wins === 1 ? '' : 's'}${isW ? ' · WINNER' : ''}</text>
-${t.map((line, i) => `<text x="${cx.toFixed(1)}" y="${186 + i * 20}" text-anchor="middle" font-size="16" fill="#fff7ed">${esc(line)}</text>`).join('\n')}`;
-    })
+  const gap = 24;
+  const top = 214;
+  const bottom = 534;
+  const lw = (W - M * 2 - gap * (n - 1)) / n;
+  const lhgt = bottom - top;
+  const bandH = 104;
+  const fit = fitText(b.summary, { maxWidth: W - M * 2, maxSize: 52, minSize: 36, maxLines: 2, weight: 800 });
+  const lh = Math.round(fit.size * 1.08);
+  const head = fit.lines
+    .map((l, i) => `<text x="${M}" y="${72 + fit.size * 0.78 + i * lh}" font-size="${fit.size}" font-weight="800" letter-spacing="-0.01em" fill="${INK}">${esc(l)}</text>`)
     .join('\n');
+  const rounds = b.rows.length;
 
-  const rows = b.rows
-    .map((row, i) => {
-      const y = 240 + i * 28;
-      const cells = shown
-        .map((c, j) => {
-          const cx = x0 + colW * j + colW / 2;
-          const s = row.scores[j];
-          const win = row.winner === j;
-          return `${win ? `<rect x="${(cx - 34).toFixed(1)}" y="${y - 17}" width="68" height="23" rx="11" fill="${winnerColor}" fill-opacity="0.18"/>` : ''}<text x="${cx.toFixed(1)}" y="${y}" text-anchor="middle" font-size="17" font-family="${MONO}" font-weight="${win ? 800 : 400}" fill="${win ? winnerColor : '#d6c7bd'}">${s.toFixed(1)}</text>`;
-        })
+  const labels = shown
+    .map((ct, j) => {
+      const x = M + j * (lw + gap);
+      const pad = n >= 4 ? 18 : 24;
+      const inner = lw - pad * 2;
+      const letter = String.fromCharCode(65 + j);
+      const t = fitText(ct.title, { maxWidth: inner, maxSize: 22, minSize: 18, maxLines: 2, weight: 700 });
+      const titleLines = t.lines.map((l, i) => `<text x="${(x + pad).toFixed(1)}" y="${top + 38 + i * Math.round(t.size * 1.2)}" font-size="${t.size}" font-weight="700" fill="${c.ink}">${esc(l)}</text>`).join('');
+      const scoreSize = n >= 4 ? 88 : 104;
+      const sw = textWidth(String(ct.score), scoreSize, 900);
+      const burn = burnLevel(ct.score);
+      const meterH = n >= 4 ? 34 : 40;
+      const bandY = bottom - bandH;
+      const won = b.rows.map((row) => row.winner === j);
+      const tickW = Math.min(10, (inner - 96 - 11 * 3) / 12);
+      const ticks = won
+        .map((w, i) => `<rect x="${(x + pad + i * (tickW + 3)).toFixed(1)}" y="${bandY + bandH - 30}" width="${tickW.toFixed(1)}" height="12" fill="${w ? PAPER : 'none'}" stroke="${PAPER}" stroke-opacity="${w ? 1 : 0.4}" stroke-width="1.2"/>`)
         .join('');
-      return `<text x="64" y="${y}" font-size="17" fill="#d6c7bd">${esc(row.name)}</text>${cells}`;
+      const winner = b.winner === j;
+      return `<rect x="${x.toFixed(1)}" y="${top}" width="${lw.toFixed(1)}" height="${lhgt}" fill="${c.field}"/>
+${winner ? `<rect x="${x.toFixed(1)}" y="${top - 34}" width="96" height="34" fill="${INK}"/><text x="${(x + 48).toFixed(1)}" y="${top - 11}" text-anchor="middle" font-size="18" font-weight="800" fill="${PAPER}">Winner</text>` : ''}
+<text x="${(x + lw - pad).toFixed(1)}" y="${top + 38}" text-anchor="end" font-size="18" font-weight="700" fill="${c.soft}">${letter}</text>
+${titleLines}
+<text x="${(x + pad - 4).toFixed(1)}" y="${top + 82 + scoreSize * 0.74}" font-size="${scoreSize}" font-weight="900" letter-spacing="-0.03em" fill="${c.ink}">${ct.score}</text>
+<text x="${(x + pad - 4 + sw - scoreSize * 0.03 * String(ct.score).length + 6).toFixed(1)}" y="${top + 82 + scoreSize * 0.74}" font-size="24" font-weight="700" fill="${c.soft}">/100</text>
+<rect x="${x.toFixed(1)}" y="${bandY}" width="${lw.toFixed(1)}" height="${bandH}" fill="${INK}"/>
+${chiliMeter(burn, { x: x + pad, y: bandY + 14, h: meterH, empty: 'rgba(255,255,255,0.42)' })}
+<text x="${(x + lw - pad).toFixed(1)}" y="${bandY + 44}" text-anchor="end" font-size="18" font-weight="700" fill="${PAPER}">${esc(ct.grade)}</text>
+${ticks}
+<text x="${(x + lw - pad).toFixed(1)}" y="${bandY + bandH - 19}" text-anchor="end" font-size="16" fill="${BAND_SOFT}">won ${ct.wins} of ${rounds}</text>`;
     })
     .join('\n');
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(`PRD battle: ${b.summary}`)}">
-<title>${esc(`prdroast battle: ${b.summary}`)}</title>
-${frame('#f97316')}
-<g font-family="${FONT}">
-${flame(64, 62, 0.8)}
-<text x="98" y="88" font-size="22" font-weight="800" letter-spacing="4" fill="#f97316">PRD BATTLE</text>
-<text x="98" y="114" font-size="15" fill="#a8968b">${n} contenders · 12 rounds</text>
-${heads}
-<line x1="60" y1="218" x2="${W - 60}" y2="218" stroke="#ffffff" stroke-opacity="0.12"/>
-${rows}
-<text x="64" y="${H - 42}" font-size="16" font-weight="700" fill="#fdba74">${esc(truncate(b.summary, 110))}</text>
-<text x="${W - 64}" y="${H - 42}" text-anchor="end" font-size="14" fill="#7c6a60">prdroast battle</text>
-</g>
+  return `${open(`PRD battle: ${b.summary}`, `${TOOL} battle: ${b.summary}`)}
+<rect width="${W}" height="${H}" fill="${PAPER}"/>
+<text x="${M}" y="66" font-size="20" font-weight="700" fill="${INK2}">${TOOL} battle, ${n} contenders, ${rounds} rounds${b.contenders.length > n ? ` (first ${n} shown)` : ''}</text>
+${head}
+${labels}
+${lockup(M, H - M + 30, INK2, INK)}
 </svg>
 `;
 }

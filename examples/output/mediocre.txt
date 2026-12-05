@@ -1,38 +1,42 @@
 
-  prdroast · Saved Searches (examples/mediocre-prd.md)
+  prdroast  Saved Searches
+            examples/mediocre-prd.md, 531 words, 2 min read
 
-  PRD score: 52/100   F   Rework   531 words · 2 min read · 33 findings
+  52/100  F  Rework                                          burn ■■■■□ 4 of 5
+  No non-goals. Everything is in scope, which means nothing is.
 
-  ROAST (spice: medium)
-  “No non-goals. Everything is in scope, which means nothing is.”
-   › No acceptance criteria. QA will be testing against vibes.
-   › Zero data, zero sources. The evidence section is a leap of faith.
-   › Happy path only. Hope nobody's Wi-Fi ever drops.
-   › Rework it. In its current form this is a draft wearing a PRD template.
+  Roast (medium)
+    No acceptance criteria. QA will be testing against vibes.
+    Zero data, zero sources. The evidence section is a leap of faith.
+    Happy path only. Hope nobody's Wi-Fi ever drops.
+    Rework it. In its current form this is a draft wearing a PRD template.
 
-  SCORECARD (dimension · score/10 · weight)
-   Problem clarity                    ██████████ 10.0  ×10
-   Evidence & sources                 ██░░░░░░░░  1.5  ×8
-   Target user / persona              ██████████ 10.0  ×8
-   Measurable success metrics         ████░░░░░░  3.5  ×12
-   Scope & non-goals                  ███░░░░░░░  3.0  ×9
-   Requirements testability           ░░░░░░░░░░  0.0  ×12
-   Edge cases & unhappy paths         █░░░░░░░░░  1.0  ×8
-   Risks, dependencies & assumptions  █████░░░░░  5.0  ×8
-   Rollout & measurement plan         ██████░░░░  6.0  ×7
-   Open questions & decisions         ███████░░░  7.0  ×5
-   Readability & length               ██████████ 10.0  ×6
-   AI-slop tells                      ██████████ 10.0  ×7
+  Dimension                                                /10  Weight  Lost
+  Problem clarity                   ████████████████████  10.0      10     0
+  Evidence & sources                ███░░░░░░░░░░░░░░░░░   1.5       8   6.8
+  Target user / persona             ████████████████████  10.0       8     0
+  Measurable success metrics        ███████░░░░░░░░░░░░░   3.5      12   7.8
+  Scope & non-goals                 ██████░░░░░░░░░░░░░░   3.0       9   6.3
+  Requirements testability          ░░░░░░░░░░░░░░░░░░░░   0.0      12  12.0
+  Edge cases & unhappy paths        ██░░░░░░░░░░░░░░░░░░   1.0       8   7.2
+  Risks, dependencies & assumptions ██████████░░░░░░░░░░   5.0       8   4.0
+  Rollout & measurement plan        ████████████░░░░░░░░   6.0       7   2.8
+  Open questions & decisions        ██████████████░░░░░░   7.0       5   1.5
+  Readability & length              ████████████████████  10.0       6     0
+  AI-slop tells                     ████████████████████  10.0       7     0
 
-  TOP FIXES (prioritised by points recoverable; up to +48 available)
-   1. Explicit non-goals +3.6 [scope.non-goals]
+  Top fixes                                                   up to +48 points
+   1  Explicit non-goals                                                  +3.6
       No non-goals. Everything is implicitly in scope.
-   2. Acceptance criteria +3.6 [testability.acceptance-criteria]
+      scope.non-goals
+   2  Acceptance criteria                                                 +3.6
       No acceptance criteria and no Given/When/Then scenarios.
-   3. Measurable requirements +3 [testability.measurable]
+      testability.acceptance-criteria
+   3  Measurable requirements                                               +3
       Requirement has no condition, observable outcome, or number.
-   … 23 more. Run with --mode fix for rewrites.
+      testability.measurable
 
-  Badge: [![PRD score: 52](https://img.shields.io/badge/PRD%20score-52-orange)](https://github.com/yashkkapilesh/prdroast)
-  Share: --card roast.svg · Report: --format html -o report.html · Rubric: prdroast rubric
+  23 more. Run with --mode fix for rewrites.
+
+  Share it   --card roast.svg   --format html -o report.html   --badge
 
