@@ -127,8 +127,8 @@ table.stack td.wide{grid-column:1 / -1}
 }
 @media print{.band,.strip,.label{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
-</head>
-<body>
+<style>.report-index{position:sticky;top:0;z-index:20;background:var(--sheet,var(--paper,var(--ground,#fff)));color:var(--ink,#18251e);border-bottom:1px solid var(--rule,#dce2da);padding:12px max(5vw,16px);font:400 14px/1.45 var(--sans,system-ui,sans-serif)}h2[id]{scroll-margin-top:110px}.report-index summary{cursor:pointer;font-size:13px;min-height:36px;align-items:center}.report-index-links{display:flex;gap:8px 24px;flex-wrap:wrap;padding:5px 0}.report-index-links a{text-decoration:none;border-bottom:1px solid transparent;padding:7px 0;min-height:34px}.report-index-links a:hover{border-color:currentColor}.report-index a:focus-visible,.report-skip:focus-visible{outline:2px solid currentColor;outline-offset:4px}.report-skip{position:fixed;top:-100px;left:16px;z-index:100;background:white;color:#15261c;padding:14px 18px}.report-skip:focus{top:12px}@media(min-width:800px){.report-index summary{display:none}.report-index:not([open]) .report-index-links{display:flex}}@media(max-width:799px){.report-index-links{max-height:190px;overflow:auto;display:grid;grid-template-columns:1fr 1fr;gap:4px 20px}.report-index summary{display:flex}.report-index a{overflow-wrap:anywhere}}@media print{.report-index,.report-skip{display:none!important}thead{display:table-header-group}tr,figure{break-inside:avoid}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}</style></head>
+<body><a class="report-skip" href="#report-section-1">Skip to results</a><details class="report-index" open><summary>On this page</summary><nav class="report-index-links" aria-label="Report sections"><a href="#report-section-1">Tasting notes</a><a href="#report-section-2">What to fix first</a><a href="#report-section-3">Fix list</a><a href="#report-section-4">All findings</a><a href="#report-section-5">Check by check</a><a href="#report-section-6">Share card</a><a href="#report-section-7">README badge</a></nav></details>
 <header class="band"><div class="wrap">
 <div class="top"><span class="mark">prdroast</span><span class="file">examples/slop-prd.md</span></div>
 <h1>Your PRD uses &#39;seamless&#39; 9 times and defines success as &#39;Users love it&#39;.</h1>
@@ -146,7 +146,7 @@ table.stack td.wide{grid-column:1 / -1}
 <p class="fh">Roast facts</p>
 <div class="serv"><span>Serving size 1 PRD (414 words)</span><span>2 min read</span></div>
 <div class="amt"><b>Score</b><b>18/100</b></div>
-<table><thead><tr><th>Dimension</th><th></th><th>Of 10</th><th>Lost</th></tr></thead><tbody>
+<table><thead><tr><th scope="col">Dimension</th><th scope="col"></th><th scope="col">Of 10</th><th scope="col">Lost</th></tr></thead><tbody>
 <tr><td class="d">Problem clarity</td><td class="b"><span class="meter"><i style="width:50%"></i></span></td><td class="n">5.0</td><td class="n">−5.0</td></tr>
 <tr><td class="d">Evidence &amp; sources</td><td class="b"><span class="meter"><i style="width:0%"></i></span></td><td class="n">0.0</td><td class="n">−8.0</td></tr>
 <tr><td class="d">Target user / persona</td><td class="b"><span class="meter"><i style="width:45%"></i></span></td><td class="n">4.5</td><td class="n">−4.4</td></tr>
@@ -160,10 +160,10 @@ table.stack td.wide{grid-column:1 / -1}
 <tr><td class="d">Readability &amp; length</td><td class="b"><span class="meter"><i style="width:85%"></i></span></td><td class="n">8.5</td><td class="n">−0.9</td></tr>
 <tr><td class="d">AI-slop tells</td><td class="b"><span class="meter"><i style="width:5%"></i></span></td><td class="n">0.5</td><td class="n">−6.7</td></tr>
 </tbody></table></div>
-<p class="note">Each dimension is the sum of explicit checks. Points lost are weighted out of 100.</p></div><div class="notes"><h2>Tasting notes</h2><ul><li>Line 15: a 58-word sentence. That&#39;s not a requirement, that&#39;s a hostage situation.</li><li>Zero non-goals. Scope creep wasn&#39;t sneaking in; it got a calendar invite.</li><li>No acceptance criteria. &#39;Done&#39; will be defined as &#39;merged on a Friday&#39;.</li><li>No data. No sources. Just confidence, which is not the same thing.</li><li class="closer">Start over. Burn it down and begin with one real user problem.</li></ul>
+<p class="note">Each dimension is the sum of explicit checks. Points lost are weighted out of 100.</p></div><div class="notes"><h2 id="report-section-1">Tasting notes</h2><ul><li>Line 15: a 58-word sentence. That&#39;s not a requirement, that&#39;s a hostage situation.</li><li>Zero non-goals. Scope creep wasn&#39;t sneaking in; it got a calendar invite.</li><li>No acceptance criteria. &#39;Done&#39; will be defined as &#39;merged on a Friday&#39;.</li><li>No data. No sources. Just confidence, which is not the same thing.</li><li class="closer">Start over. Burn it down and begin with one real user problem.</li></ul>
 <p class="note">Hot spice. The roast is about the document, never the author.</p>
-<h2 style="margin-top:40px">What to fix first</h2><ol><li><span class="gain">+4.8</span>Vanity / unmeasurable metrics</li><li><span class="gain">+3.6</span>Numeric targets</li><li><span class="gain">+3.6</span>Explicit non-goals</li></ol></div></section>
-<section><h2>Fix list</h2>
+<h2 style="margin-top:40px" id="report-section-2">What to fix first</h2><ol><li><span class="gain">+4.8</span>Vanity / unmeasurable metrics</li><li><span class="gain">+3.6</span>Numeric targets</li><li><span class="gain">+3.6</span>Explicit non-goals</li></ol></div></section>
+<section><h2 id="report-section-3">Fix list</h2>
 <p class="intro">Ordered by the points each fix can recover. Up to +82 points are available.</p>
 <ol class="fixes"><li><span class="rank">1</span><span class="ft">Vanity / unmeasurable metrics</span><span class="pts">+4.8</span>
 <div class="fb"><p>Vanity metric: &quot;Users love it&quot; cannot be measured as written.</p><p><b>Fix:</b> Rewrite each vanity phrase as metric + baseline + target + timeframe.</p><span class="rid">metrics.vanity</span>
@@ -322,9 +322,9 @@ Then 3 rows are flagged and 0 invoices are created for them</code></p></div></li
 <li><span class="rank">49</span><span class="ft">Sentence length</span><span class="pts">+0.3</span>
 <div class="fb"><p>58-word sentence.</p><p><b>Fix:</b> Keep sentences under ~20 words. One claim per sentence.</p><span class="rid">readability.sentence-length</span>
 <ul class="occ"><li><span class="ln">L15</span><span class="ev">“By fostering synergy between human intuition and machine intelligence, we will elevate the user experience to the next level and create a tr…”<span class="rw">→ By fostering synergy between human intuition and machine intelligence, we will elevate the user experience to the next level and create a truly delightful, frictionless. Transformative experience that users love — one that will potentially become a cornerstone of our comprehensive platform strategy and, arguably, a key differentiator in the ever-evolving competitive landscape that we operate in today.</span></span></li></ul></div></li></ol></section>
-<section><h2>All findings</h2>
+<section><h2 id="report-section-4">All findings</h2>
 <p class="intro">146 findings, each with its line and the rule that raised it.</p>
-<div class="scroll"><table class="data stack"><thead><tr><th>Line</th><th>Severity</th><th>Finding</th><th>Evidence and rewrite</th></tr></thead><tbody>
+<div class="scroll"><table class="data stack"><thead><tr><th scope="col">Line</th><th scope="col">Severity</th><th scope="col">Finding</th><th scope="col">Evidence and rewrite</th></tr></thead><tbody>
 <tr><td class="ln">doc</td><td class="sev sev-warning">warning</td><td class="wide">No empty, loading, or first-run states specified.<br><span class="rid">edge.empty-loading</span></td><td class="wide"></td></tr>
 <tr><td class="ln">doc</td><td class="sev sev-warning">warning</td><td class="wide">No numeric limits (max size, max items, rate limits).<br><span class="rid">edge.limits</span></td><td class="wide"></td></tr>
 <tr><td class="ln">doc</td><td class="sev sev-error">error</td><td class="wide">No Edge Cases / Error Handling section. Happy path only.<br><span class="rid">edge.section</span></td><td class="wide"></td></tr>
@@ -472,9 +472,9 @@ Then 3 rows are flagged and 0 invoices are created for them</code></p></div></li
 <tr><td class="ln">L47</td><td class="sev sev-warning">warning</td><td class="wide">Cliche: &quot;In conclusion&quot;. PRDs do not need essay endings.<br><span class="rid">slop.phrases</span></td><td class="wide"><span class="ev">In conclusion, the Smart Insights Hub is a testament to our commitment to innovation. Additionally, it will streamline workflows. Furthermor…</span><span class="rw">→ the Smart Insights Hub is a testament to our commitment to innovation.</span></td></tr>
 <tr><td class="ln">L47</td><td class="sev sev-warning">warning</td><td class="wide">Cliche: &quot;a testament to&quot;. Delete.<br><span class="rid">slop.phrases</span></td><td class="wide"><span class="ev">In conclusion, the Smart Insights Hub is a testament to our commitment to innovation. Additionally, it will streamline workflows. Furthermor…</span><span class="rw">→ In conclusion, the Smart Insights Hub is our commitment to innovation.</span></td></tr>
 </tbody></table></div></section>
-<section><h2>Check by check</h2>
+<section><h2 id="report-section-5">Check by check</h2>
 <details><summary>Problem clarity<span>5.0 of 10</span></summary>
-<div class="scroll"><table class="data"><thead><tr><th>Check</th><th class="num">Points</th><th>Measured</th></tr></thead><tbody>
+<div class="scroll"><table class="data"><thead><tr><th scope="col">Check</th><th class="num" scope="col">Points</th><th scope="col">Measured</th></tr></thead><tbody>
 <tr><td>Problem section<br><span class="rid">problem.section</span></td><td class="num">3/3</td><td>&quot;Problem Statement&quot; section, 57 words</td></tr>
 <tr><td>Names who has the problem<br><span class="rid">problem.who</span></td><td class="num">1/2</td><td>only generic &quot;users&quot;/&quot;customers&quot;</td></tr>
 <tr><td>Quantifies the cost<br><span class="rid">problem.quantified</span></td><td class="num">0/2</td><td></td></tr>
@@ -482,21 +482,21 @@ Then 3 rows are flagged and 0 invoices are created for them</code></p></div></li
 <tr><td>Describes current state<br><span class="rid">problem.current-state</span></td><td class="num">1/1</td><td></td></tr>
 </tbody></table></div></details>
 <details><summary>Evidence &amp; sources<span>0.0 of 10</span></summary>
-<div class="scroll"><table class="data"><thead><tr><th>Check</th><th class="num">Points</th><th>Measured</th></tr></thead><tbody>
+<div class="scroll"><table class="data"><thead><tr><th scope="col">Check</th><th class="num" scope="col">Points</th><th scope="col">Measured</th></tr></thead><tbody>
 <tr><td>Quantitative data points<br><span class="rid">evidence.data-points</span></td><td class="num">0/4</td><td>0 data points</td></tr>
 <tr><td>Cited sources<br><span class="rid">evidence.sources</span></td><td class="num">0/3</td><td>0 lines cite a source</td></tr>
 <tr><td>User research<br><span class="rid">evidence.research</span></td><td class="num">0/3</td><td>0 research methods</td></tr>
 <tr><td>Unsupported claims<br><span class="rid">evidence.unsupported-claims</span></td><td class="num">-3/-3</td><td></td></tr>
 </tbody></table></div></details>
 <details><summary>Target user / persona<span>4.5 of 10</span></summary>
-<div class="scroll"><table class="data"><thead><tr><th>Check</th><th class="num">Points</th><th>Measured</th></tr></thead><tbody>
+<div class="scroll"><table class="data"><thead><tr><th scope="col">Check</th><th class="num" scope="col">Points</th><th scope="col">Measured</th></tr></thead><tbody>
 <tr><td>User / persona section<br><span class="rid">persona.section</span></td><td class="num">3/3</td><td>&quot;Target Users&quot;</td></tr>
 <tr><td>Specific segment<br><span class="rid">persona.specific</span></td><td class="num">1.5/3</td><td></td></tr>
 <tr><td>Job to be done<br><span class="rid">persona.jtbd</span></td><td class="num">0/2</td><td></td></tr>
 <tr><td>Not &quot;everyone&quot;<br><span class="rid">persona.not-everyone</span></td><td class="num">0/2</td><td></td></tr>
 </tbody></table></div></details>
 <details><summary>Measurable success metrics<span>0.0 of 10</span></summary>
-<div class="scroll"><table class="data"><thead><tr><th>Check</th><th class="num">Points</th><th>Measured</th></tr></thead><tbody>
+<div class="scroll"><table class="data"><thead><tr><th scope="col">Check</th><th class="num" scope="col">Points</th><th scope="col">Measured</th></tr></thead><tbody>
 <tr><td>Success metrics section<br><span class="rid">metrics.section</span></td><td class="num">2/2</td><td>&quot;Success Metrics&quot;</td></tr>
 <tr><td>Numeric targets<br><span class="rid">metrics.numeric-targets</span></td><td class="num">0/3</td><td>0 numeric metric lines</td></tr>
 <tr><td>Baselines<br><span class="rid">metrics.baseline</span></td><td class="num">0/2</td><td></td></tr>
@@ -505,7 +505,7 @@ Then 3 rows are flagged and 0 invoices are created for them</code></p></div></li
 <tr><td>Vanity / unmeasurable metrics<br><span class="rid">metrics.vanity</span></td><td class="num">-4/-4</td><td></td></tr>
 </tbody></table></div></details>
 <details><summary>Scope &amp; non-goals<span>1.5 of 10</span></summary>
-<div class="scroll"><table class="data"><thead><tr><th>Check</th><th class="num">Points</th><th>Measured</th></tr></thead><tbody>
+<div class="scroll"><table class="data"><thead><tr><th scope="col">Check</th><th class="num" scope="col">Points</th><th scope="col">Measured</th></tr></thead><tbody>
 <tr><td>Scope / solution section<br><span class="rid">scope.in-scope</span></td><td class="num">3/3</td><td>&quot;Features&quot;</td></tr>
 <tr><td>Explicit non-goals<br><span class="rid">scope.non-goals</span></td><td class="num">0/4</td><td></td></tr>
 <tr><td>Phasing<br><span class="rid">scope.phasing</span></td><td class="num">0/2</td><td></td></tr>
@@ -513,7 +513,7 @@ Then 3 rows are flagged and 0 invoices are created for them</code></p></div></li
 <tr><td>Unbounded scope words<br><span class="rid">scope.unbounded</span></td><td class="num">-1.5/-2</td><td></td></tr>
 </tbody></table></div></details>
 <details><summary>Requirements testability<span>0.0 of 10</span></summary>
-<div class="scroll"><table class="data"><thead><tr><th>Check</th><th class="num">Points</th><th>Measured</th></tr></thead><tbody>
+<div class="scroll"><table class="data"><thead><tr><th scope="col">Check</th><th class="num" scope="col">Points</th><th scope="col">Measured</th></tr></thead><tbody>
 <tr><td>Requirements section<br><span class="rid">testability.section</span></td><td class="num">1/1</td><td>&quot;Features&quot;</td></tr>
 <tr><td>Acceptance criteria<br><span class="rid">testability.acceptance-criteria</span></td><td class="num">0/3</td><td>0 Given/When/Then, 0 AC items</td></tr>
 <tr><td>Requirement IDs<br><span class="rid">testability.ids</span></td><td class="num">0/1</td><td></td></tr>
@@ -523,28 +523,28 @@ Then 3 rows are flagged and 0 invoices are created for them</code></p></div></li
 <tr><td>Weak modal verbs<br><span class="rid">testability.weak-modals</span></td><td class="num">-1/-2</td><td></td></tr>
 </tbody></table></div></details>
 <details><summary>Edge cases &amp; unhappy paths<span>0.0 of 10</span></summary>
-<div class="scroll"><table class="data"><thead><tr><th>Check</th><th class="num">Points</th><th>Measured</th></tr></thead><tbody>
+<div class="scroll"><table class="data"><thead><tr><th scope="col">Check</th><th class="num" scope="col">Points</th><th scope="col">Measured</th></tr></thead><tbody>
 <tr><td>Edge case section<br><span class="rid">edge.section</span></td><td class="num">0/3</td><td></td></tr>
 <tr><td>Unhappy-path coverage<br><span class="rid">edge.unhappy-paths</span></td><td class="num">0/3</td><td>no failure modes mentioned</td></tr>
 <tr><td>Empty / loading / first-run states<br><span class="rid">edge.empty-loading</span></td><td class="num">0/2</td><td></td></tr>
 <tr><td>Numeric limits<br><span class="rid">edge.limits</span></td><td class="num">0/2</td><td></td></tr>
 </tbody></table></div></details>
 <details><summary>Risks, dependencies &amp; assumptions<span>0.0 of 10</span></summary>
-<div class="scroll"><table class="data"><thead><tr><th>Check</th><th class="num">Points</th><th>Measured</th></tr></thead><tbody>
+<div class="scroll"><table class="data"><thead><tr><th scope="col">Check</th><th class="num" scope="col">Points</th><th scope="col">Measured</th></tr></thead><tbody>
 <tr><td>Risks section<br><span class="rid">risks.section</span></td><td class="num">0/3</td><td></td></tr>
 <tr><td>Mitigations<br><span class="rid">risks.mitigation</span></td><td class="num">0/3</td><td></td></tr>
 <tr><td>Dependencies<br><span class="rid">risks.dependencies</span></td><td class="num">0/2</td><td></td></tr>
 <tr><td>Assumptions<br><span class="rid">risks.assumptions</span></td><td class="num">0/2</td><td></td></tr>
 </tbody></table></div></details>
 <details><summary>Rollout &amp; measurement plan<span>3.0 of 10</span></summary>
-<div class="scroll"><table class="data"><thead><tr><th>Check</th><th class="num">Points</th><th>Measured</th></tr></thead><tbody>
+<div class="scroll"><table class="data"><thead><tr><th scope="col">Check</th><th class="num" scope="col">Points</th><th scope="col">Measured</th></tr></thead><tbody>
 <tr><td>Rollout section<br><span class="rid">rollout.section</span></td><td class="num">3/3</td><td>&quot;Timeline&quot;</td></tr>
 <tr><td>Staged rollout<br><span class="rid">rollout.staged</span></td><td class="num">0/3</td><td>big-bang launch</td></tr>
 <tr><td>Post-launch measurement<br><span class="rid">rollout.measurement</span></td><td class="num">0/2</td><td></td></tr>
 <tr><td>Dates &amp; owners<br><span class="rid">rollout.dates-owners</span></td><td class="num">0/2</td><td></td></tr>
 </tbody></table></div></details>
 <details><summary>Open questions &amp; decisions<span>0.0 of 10</span></summary>
-<div class="scroll"><table class="data"><thead><tr><th>Check</th><th class="num">Points</th><th>Measured</th></tr></thead><tbody>
+<div class="scroll"><table class="data"><thead><tr><th scope="col">Check</th><th class="num" scope="col">Points</th><th scope="col">Measured</th></tr></thead><tbody>
 <tr><td>Open questions section<br><span class="rid">questions.section</span></td><td class="num">0/4</td><td></td></tr>
 <tr><td>Listed questions<br><span class="rid">questions.items</span></td><td class="num">0/3</td><td></td></tr>
 <tr><td>Owners or due dates<br><span class="rid">questions.owners</span></td><td class="num">0/2</td><td></td></tr>
@@ -552,7 +552,7 @@ Then 3 rows are flagged and 0 invoices are created for them</code></p></div></li
 <tr><td>Dangling TBDs<br><span class="rid">questions.dangling-tbd</span></td><td class="num">-3/-3</td><td></td></tr>
 </tbody></table></div></details>
 <details><summary>Readability &amp; length<span>8.5 of 10</span></summary>
-<div class="scroll"><table class="data"><thead><tr><th>Check</th><th class="num">Points</th><th>Measured</th></tr></thead><tbody>
+<div class="scroll"><table class="data"><thead><tr><th scope="col">Check</th><th class="num" scope="col">Points</th><th scope="col">Measured</th></tr></thead><tbody>
 <tr><td>Length<br><span class="rid">readability.length</span></td><td class="num">1/2</td><td>414 words</td></tr>
 <tr><td>Sentence length<br><span class="rid">readability.sentence-length</span></td><td class="num">2.5/3</td><td>avg 13 words/sentence, 1 over 35</td></tr>
 <tr><td>Walls of text<br><span class="rid">readability.wall-of-text</span></td><td class="num">2/2</td><td></td></tr>
@@ -560,7 +560,7 @@ Then 3 rows are flagged and 0 invoices are created for them</code></p></div></li
 <tr><td>Lists or tables<br><span class="rid">readability.skimmable</span></td><td class="num">1/1</td><td></td></tr>
 </tbody></table></div></details>
 <details><summary>AI-slop tells<span>0.5 of 10</span></summary>
-<div class="scroll"><table class="data"><thead><tr><th>Check</th><th class="num">Points</th><th>Measured</th></tr></thead><tbody>
+<div class="scroll"><table class="data"><thead><tr><th scope="col">Check</th><th class="num" scope="col">Points</th><th scope="col">Measured</th></tr></thead><tbody>
 <tr><td>Buzzword density<br><span class="rid">slop.buzzwords</span></td><td class="num">0/4</td><td>46 buzzwords, 111.1/1k words</td></tr>
 <tr><td>Cliche phrases<br><span class="rid">slop.phrases</span></td><td class="num">0/2</td><td></td></tr>
 <tr><td>Em-dash density<br><span class="rid">slop.em-dash</span></td><td class="num">0/1</td><td>5 em dashes, 12.1/1k words</td></tr>
@@ -569,7 +569,7 @@ Then 3 rows are flagged and 0 invoices are created for them</code></p></div></li
 <tr><td>Filler openers<br><span class="rid">slop.filler-openers</span></td><td class="num">0/1</td><td></td></tr>
 </tbody></table></div></details></section>
 
-<section><h2>Share card</h2><div class="card"><svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="PRD score 18 of 100, grade F, burn level 5 of 5. Your PRD uses &#39;seamless&#39; 9 times and defines success as &#39;Users love it&#39;.">
+<section><h2 id="report-section-6">Share card</h2><div class="card"><svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="PRD score 18 of 100, grade F, burn level 5 of 5. Your PRD uses &#39;seamless&#39; 9 times and defines success as &#39;Users love it&#39;.">
 <title>prdroast: AI-Powered Smart Insights Hub scored 18/100 (F)</title>
 
 <rect width="1200" height="630" fill="#7A0A12"/>
@@ -591,7 +591,7 @@ Then 3 rows are flagged and 0 invoices are created for them</code></p></div></li
 <text x="64" y="568" font-size="20" fill="#B3B3B3"><tspan font-weight="700" fill="#FFFFFF">prdroast</tspan><tspan x="168.0">Part of the PM tools family</tspan><tspan x="430.1">github.com/yashkkapilesh/prdroast</tspan></text>
 </svg>
 </div></section>
-<section><h2>README badge</h2><code class="badge">[![PRD score: 18](https://img.shields.io/badge/PRD%20score-18-red)](https://github.com/yashkkapilesh/prdroast)</code></section>
+<section><h2 id="report-section-7">README badge</h2><code class="badge">[![PRD score: 18](https://img.shields.io/badge/PRD%20score-18-red)](https://github.com/yashkkapilesh/prdroast)</code></section>
 </main>
 <footer class="wrap"><div class="lockup"><b>prdroast</b><span>Part of the PM tools family</span><span>github.com/yashkkapilesh/prdroast</span></div>
 <p class="priv">Generated locally by a deterministic critic: the same document always gets the same score. Nothing in this report was sent anywhere.</p></footer>
