@@ -42,7 +42,8 @@ export function createWebServer(root) {
     if (path.endsWith('/')) path += 'index.html';
     if (path.includes('\0') || !ALLOWED_PREFIXES.some((p) => path.startsWith(p))) return send(404, 'Not found');
     const file = resolve(base, `.${path}`);
-    if (!file.startsWith(base + sep)) return send(404, 'Not found');
+    // Check the resolved path, not the raw one, so `/src/..%2fpackage.json` cannot escape the allowed folders.
+    if (!ALLOWED_PREFIXES.some((p) => file.startsWith(resolve(base, `.${p}`) + sep))) return send(404, 'Not found');
     const type = TYPES[extname(file).toLowerCase()];
     if (!type) return send(404, 'Not found');
     try {
