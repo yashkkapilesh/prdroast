@@ -1,0 +1,3037 @@
+{
+  "tool": "prdroast",
+  "version": "0.1.0",
+  "mode": "roast",
+  "file": "examples/slop-prd.md",
+  "title": "AI-Powered Smart Insights Hub",
+  "score": 18,
+  "grade": "F",
+  "verdict": "Start over",
+  "stats": {
+    "words": 414,
+    "sentences": 30,
+    "avgSentenceWords": 13,
+    "headings": 9,
+    "readingMinutes": 2,
+    "lines": 48,
+    "truncated": false
+  },
+  "dimensions": [
+    {
+      "id": "problem",
+      "name": "Problem clarity",
+      "short": "Problem",
+      "weight": 10,
+      "score": 5,
+      "checks": [
+        {
+          "id": "problem.section",
+          "label": "Problem section",
+          "points": 3,
+          "earned": 3,
+          "detail": "\"Problem Statement\" section, 57 words"
+        },
+        {
+          "id": "problem.who",
+          "label": "Names who has the problem",
+          "points": 2,
+          "earned": 1,
+          "detail": "only generic \"users\"/\"customers\""
+        },
+        {
+          "id": "problem.quantified",
+          "label": "Quantifies the cost",
+          "points": 2,
+          "earned": 0
+        },
+        {
+          "id": "problem.not-solution",
+          "label": "Problem before solution",
+          "points": 2,
+          "earned": 0
+        },
+        {
+          "id": "problem.current-state",
+          "label": "Describes current state",
+          "points": 1,
+          "earned": 1
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "name": "Evidence & sources",
+      "short": "Evidence",
+      "weight": 8,
+      "score": 0,
+      "checks": [
+        {
+          "id": "evidence.data-points",
+          "label": "Quantitative data points",
+          "points": 4,
+          "earned": 0,
+          "detail": "0 data points",
+          "data": {
+            "count": 0
+          }
+        },
+        {
+          "id": "evidence.sources",
+          "label": "Cited sources",
+          "points": 3,
+          "earned": 0,
+          "detail": "0 lines cite a source"
+        },
+        {
+          "id": "evidence.research",
+          "label": "User research",
+          "points": 3,
+          "earned": 0,
+          "detail": "0 research methods"
+        },
+        {
+          "id": "evidence.unsupported-claims",
+          "label": "Unsupported claims",
+          "points": -3,
+          "earned": -3,
+          "data": {
+            "count": 7
+          }
+        }
+      ]
+    },
+    {
+      "id": "persona",
+      "name": "Target user / persona",
+      "short": "Persona",
+      "weight": 8,
+      "score": 4.5,
+      "checks": [
+        {
+          "id": "persona.section",
+          "label": "User / persona section",
+          "points": 3,
+          "earned": 3,
+          "detail": "\"Target Users\""
+        },
+        {
+          "id": "persona.specific",
+          "label": "Specific segment",
+          "points": 3,
+          "earned": 1.5
+        },
+        {
+          "id": "persona.jtbd",
+          "label": "Job to be done",
+          "points": 2,
+          "earned": 0
+        },
+        {
+          "id": "persona.not-everyone",
+          "label": "Not \"everyone\"",
+          "points": 2,
+          "earned": 0,
+          "data": {
+            "count": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "metrics",
+      "name": "Measurable success metrics",
+      "short": "Metrics",
+      "weight": 12,
+      "score": 0,
+      "checks": [
+        {
+          "id": "metrics.section",
+          "label": "Success metrics section",
+          "points": 2,
+          "earned": 2,
+          "detail": "\"Success Metrics\""
+        },
+        {
+          "id": "metrics.numeric-targets",
+          "label": "Numeric targets",
+          "points": 3,
+          "earned": 0,
+          "detail": "0 numeric metric lines"
+        },
+        {
+          "id": "metrics.baseline",
+          "label": "Baselines",
+          "points": 2,
+          "earned": 0
+        },
+        {
+          "id": "metrics.timeframe",
+          "label": "Timeframes",
+          "points": 2,
+          "earned": 0
+        },
+        {
+          "id": "metrics.guardrail",
+          "label": "Guardrail metric",
+          "points": 1,
+          "earned": 0
+        },
+        {
+          "id": "metrics.vanity",
+          "label": "Vanity / unmeasurable metrics",
+          "points": -4,
+          "earned": -4,
+          "data": {
+            "count": 6,
+            "first": "Users love it"
+          }
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "name": "Scope & non-goals",
+      "short": "Scope",
+      "weight": 9,
+      "score": 1.5,
+      "checks": [
+        {
+          "id": "scope.in-scope",
+          "label": "Scope / solution section",
+          "points": 3,
+          "earned": 3,
+          "detail": "\"Features\""
+        },
+        {
+          "id": "scope.non-goals",
+          "label": "Explicit non-goals",
+          "points": 4,
+          "earned": 0
+        },
+        {
+          "id": "scope.phasing",
+          "label": "Phasing",
+          "points": 2,
+          "earned": 0
+        },
+        {
+          "id": "scope.explicit-cut",
+          "label": "Something was cut",
+          "points": 1,
+          "earned": 0
+        },
+        {
+          "id": "scope.unbounded",
+          "label": "Unbounded scope words",
+          "points": -2,
+          "earned": -1.5,
+          "data": {
+            "count": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "testability",
+      "name": "Requirements testability",
+      "short": "Testable",
+      "weight": 12,
+      "score": 0,
+      "checks": [
+        {
+          "id": "testability.section",
+          "label": "Requirements section",
+          "points": 1,
+          "earned": 1,
+          "detail": "\"Features\""
+        },
+        {
+          "id": "testability.acceptance-criteria",
+          "label": "Acceptance criteria",
+          "points": 3,
+          "earned": 0,
+          "detail": "0 Given/When/Then, 0 AC items"
+        },
+        {
+          "id": "testability.ids",
+          "label": "Requirement IDs",
+          "points": 1,
+          "earned": 0
+        },
+        {
+          "id": "testability.measurable",
+          "label": "Measurable requirements",
+          "points": 3,
+          "earned": 0,
+          "detail": "0/8 requirement lines are measurable",
+          "data": {
+            "measurable": 0,
+            "total": 8
+          }
+        },
+        {
+          "id": "testability.nfr",
+          "label": "Non-functional requirements",
+          "points": 2,
+          "earned": 0
+        },
+        {
+          "id": "testability.vague-adjectives",
+          "label": "Vague adjectives in requirements",
+          "points": -3,
+          "earned": -3,
+          "data": {
+            "count": 15
+          }
+        },
+        {
+          "id": "testability.weak-modals",
+          "label": "Weak modal verbs",
+          "points": -2,
+          "earned": -1,
+          "data": {
+            "count": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "edge",
+      "name": "Edge cases & unhappy paths",
+      "short": "Edge cases",
+      "weight": 8,
+      "score": 0,
+      "checks": [
+        {
+          "id": "edge.section",
+          "label": "Edge case section",
+          "points": 3,
+          "earned": 0
+        },
+        {
+          "id": "edge.unhappy-paths",
+          "label": "Unhappy-path coverage",
+          "points": 3,
+          "earned": 0,
+          "detail": "no failure modes mentioned",
+          "data": {
+            "found": []
+          }
+        },
+        {
+          "id": "edge.empty-loading",
+          "label": "Empty / loading / first-run states",
+          "points": 2,
+          "earned": 0
+        },
+        {
+          "id": "edge.limits",
+          "label": "Numeric limits",
+          "points": 2,
+          "earned": 0
+        }
+      ]
+    },
+    {
+      "id": "risks",
+      "name": "Risks, dependencies & assumptions",
+      "short": "Risks",
+      "weight": 8,
+      "score": 0,
+      "checks": [
+        {
+          "id": "risks.section",
+          "label": "Risks section",
+          "points": 3,
+          "earned": 0
+        },
+        {
+          "id": "risks.mitigation",
+          "label": "Mitigations",
+          "points": 3,
+          "earned": 0
+        },
+        {
+          "id": "risks.dependencies",
+          "label": "Dependencies",
+          "points": 2,
+          "earned": 0
+        },
+        {
+          "id": "risks.assumptions",
+          "label": "Assumptions",
+          "points": 2,
+          "earned": 0
+        }
+      ]
+    },
+    {
+      "id": "rollout",
+      "name": "Rollout & measurement plan",
+      "short": "Rollout",
+      "weight": 7,
+      "score": 3,
+      "checks": [
+        {
+          "id": "rollout.section",
+          "label": "Rollout section",
+          "points": 3,
+          "earned": 3,
+          "detail": "\"Timeline\""
+        },
+        {
+          "id": "rollout.staged",
+          "label": "Staged rollout",
+          "points": 3,
+          "earned": 0,
+          "detail": "big-bang launch"
+        },
+        {
+          "id": "rollout.measurement",
+          "label": "Post-launch measurement",
+          "points": 2,
+          "earned": 0
+        },
+        {
+          "id": "rollout.dates-owners",
+          "label": "Dates & owners",
+          "points": 2,
+          "earned": 0
+        }
+      ]
+    },
+    {
+      "id": "questions",
+      "name": "Open questions & decisions",
+      "short": "Questions",
+      "weight": 5,
+      "score": 0,
+      "checks": [
+        {
+          "id": "questions.section",
+          "label": "Open questions section",
+          "points": 4,
+          "earned": 0
+        },
+        {
+          "id": "questions.items",
+          "label": "Listed questions",
+          "points": 3,
+          "earned": 0
+        },
+        {
+          "id": "questions.owners",
+          "label": "Owners or due dates",
+          "points": 2,
+          "earned": 0
+        },
+        {
+          "id": "questions.decision-log",
+          "label": "Decisions & alternatives",
+          "points": 1,
+          "earned": 0
+        },
+        {
+          "id": "questions.dangling-tbd",
+          "label": "Dangling TBDs",
+          "points": -3,
+          "earned": -3,
+          "data": {
+            "count": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "readability",
+      "name": "Readability & length",
+      "short": "Readable",
+      "weight": 6,
+      "score": 8.5,
+      "checks": [
+        {
+          "id": "readability.length",
+          "label": "Length",
+          "points": 2,
+          "earned": 1,
+          "detail": "414 words"
+        },
+        {
+          "id": "readability.sentence-length",
+          "label": "Sentence length",
+          "points": 3,
+          "earned": 2.5,
+          "detail": "avg 13 words/sentence, 1 over 35",
+          "data": {
+            "avg": 13,
+            "long": 1,
+            "longest": {
+              "words": 58,
+              "line": 15
+            }
+          }
+        },
+        {
+          "id": "readability.wall-of-text",
+          "label": "Walls of text",
+          "points": 2,
+          "earned": 2,
+          "data": {
+            "count": 0
+          }
+        },
+        {
+          "id": "readability.structure",
+          "label": "Headings",
+          "points": 2,
+          "earned": 2,
+          "detail": "9 headings"
+        },
+        {
+          "id": "readability.skimmable",
+          "label": "Lists or tables",
+          "points": 1,
+          "earned": 1
+        }
+      ]
+    },
+    {
+      "id": "slop",
+      "name": "AI-slop tells",
+      "short": "Slop-free",
+      "weight": 7,
+      "score": 0.5,
+      "checks": [
+        {
+          "id": "slop.buzzwords",
+          "label": "Buzzword density",
+          "points": 4,
+          "earned": 0,
+          "detail": "46 buzzwords, 111.1/1k words",
+          "data": {
+            "count": 46,
+            "density": 111.1,
+            "top": [
+              {
+                "term": "seamless",
+                "count": 9,
+                "line": 5
+              },
+              {
+                "term": "empower",
+                "count": 2,
+                "line": 5
+              },
+              {
+                "term": "intuitive",
+                "count": 2,
+                "line": 5
+              },
+              {
+                "term": "landscape",
+                "count": 2,
+                "line": 5
+              },
+              {
+                "term": "robust",
+                "count": 2,
+                "line": 5
+              },
+              {
+                "term": "unlock",
+                "count": 2,
+                "line": 5
+              },
+              {
+                "term": "game-changer",
+                "count": 2,
+                "line": 7
+              },
+              {
+                "term": "holistic",
+                "count": 2,
+                "line": 7
+              },
+              {
+                "term": "leverage",
+                "count": 2,
+                "line": 7
+              },
+              {
+                "term": "foster",
+                "count": 2,
+                "line": 15
+              },
+              {
+                "term": "cutting-edge",
+                "count": 1,
+                "line": 5
+              },
+              {
+                "term": "data-driven",
+                "count": 1,
+                "line": 5
+              },
+              {
+                "term": "revolutionize",
+                "count": 1,
+                "line": 5
+              },
+              {
+                "term": "unparalleled",
+                "count": 1,
+                "line": 5
+              },
+              {
+                "term": "actionable insights",
+                "count": 1,
+                "line": 7
+              },
+              {
+                "term": "ecosystem",
+                "count": 1,
+                "line": 7
+              },
+              {
+                "term": "journey",
+                "count": 1,
+                "line": 7
+              },
+              {
+                "term": "paradigm",
+                "count": 1,
+                "line": 7
+              },
+              {
+                "term": "state-of-the-art",
+                "count": 1,
+                "line": 7
+              },
+              {
+                "term": "comprehensive",
+                "count": 1,
+                "line": 15
+              },
+              {
+                "term": "delightful",
+                "count": 1,
+                "line": 15
+              },
+              {
+                "term": "elevate",
+                "count": 1,
+                "line": 15
+              },
+              {
+                "term": "frictionless",
+                "count": 1,
+                "line": 15
+              },
+              {
+                "term": "harness",
+                "count": 1,
+                "line": 15
+              },
+              {
+                "term": "synergy",
+                "count": 1,
+                "line": 15
+              },
+              {
+                "term": "transformative",
+                "count": 1,
+                "line": 15
+              },
+              {
+                "term": "effortless",
+                "count": 1,
+                "line": 23
+              },
+              {
+                "term": "move the needle",
+                "count": 1,
+                "line": 47
+              },
+              {
+                "term": "streamline",
+                "count": 1,
+                "line": 47
+              }
+            ]
+          }
+        },
+        {
+          "id": "slop.phrases",
+          "label": "Cliche phrases",
+          "points": 2,
+          "earned": 0,
+          "data": {
+            "count": 8
+          }
+        },
+        {
+          "id": "slop.em-dash",
+          "label": "Em-dash density",
+          "points": 1,
+          "earned": 0,
+          "detail": "5 em dashes, 12.1/1k words",
+          "data": {
+            "count": 5,
+            "density": 12.1
+          }
+        },
+        {
+          "id": "slop.triplets",
+          "label": "Triplet lists",
+          "points": 1,
+          "earned": 0,
+          "detail": "5 triplets",
+          "data": {
+            "count": 5,
+            "density": 12.1
+          }
+        },
+        {
+          "id": "slop.hedging",
+          "label": "Hedging",
+          "points": 1,
+          "earned": 0.5,
+          "detail": "2 hedges",
+          "data": {
+            "count": 2,
+            "density": 4.8
+          }
+        },
+        {
+          "id": "slop.filler-openers",
+          "label": "Filler openers",
+          "points": 1,
+          "earned": 0,
+          "data": {
+            "count": 4
+          }
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "ruleId": "edge.empty-loading",
+      "message": "No empty, loading, or first-run states specified.",
+      "line": null,
+      "evidence": null,
+      "dimension": "edge",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "edge.limits",
+      "message": "No numeric limits (max size, max items, rate limits).",
+      "line": null,
+      "evidence": null,
+      "dimension": "edge",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "edge.section",
+      "message": "No Edge Cases / Error Handling section. Happy path only.",
+      "line": null,
+      "evidence": null,
+      "dimension": "edge",
+      "severity": "error"
+    },
+    {
+      "ruleId": "edge.unhappy-paths",
+      "message": "No failure modes considered: no errors, timeouts, permissions, or invalid input.",
+      "line": null,
+      "evidence": null,
+      "dimension": "edge",
+      "severity": "error"
+    },
+    {
+      "ruleId": "evidence.data-points",
+      "message": "Only 0 quantitative data points in the whole document.",
+      "line": null,
+      "evidence": null,
+      "dimension": "evidence",
+      "severity": "error"
+    },
+    {
+      "ruleId": "evidence.research",
+      "message": "No user research referenced: no interviews, surveys, tickets, or tests.",
+      "line": null,
+      "evidence": null,
+      "dimension": "evidence",
+      "severity": "error"
+    },
+    {
+      "ruleId": "evidence.sources",
+      "message": "No sources cited: no links, dashboards, or sample sizes.",
+      "line": null,
+      "evidence": null,
+      "dimension": "evidence",
+      "severity": "error"
+    },
+    {
+      "ruleId": "metrics.baseline",
+      "message": "No baselines: targets have nothing to be compared to.",
+      "line": null,
+      "evidence": null,
+      "dimension": "metrics",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "metrics.guardrail",
+      "message": "No guardrail metric.",
+      "line": null,
+      "evidence": null,
+      "dimension": "metrics",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "metrics.timeframe",
+      "message": "Metrics have no timeframe: \"eventually\" is not a date.",
+      "line": null,
+      "evidence": null,
+      "dimension": "metrics",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "persona.jtbd",
+      "message": "The user's job / goal is never stated.",
+      "line": null,
+      "evidence": null,
+      "dimension": "persona",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "problem.quantified",
+      "message": "The problem has no numbers: no cost, frequency, or size of pain.",
+      "line": null,
+      "evidence": null,
+      "dimension": "problem",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "questions.decision-log",
+      "message": "No decisions or alternatives recorded.",
+      "line": null,
+      "evidence": null,
+      "dimension": "questions",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "questions.section",
+      "message": "No Open Questions section. Either everything is decided, or nothing is tracked.",
+      "line": null,
+      "evidence": null,
+      "dimension": "questions",
+      "severity": "error"
+    },
+    {
+      "ruleId": "readability.length",
+      "message": "Only 414 words: too short to specify a feature.",
+      "line": null,
+      "evidence": null,
+      "dimension": "readability",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "risks.assumptions",
+      "message": "No assumptions stated. Every PRD has them; this one hides them.",
+      "line": null,
+      "evidence": null,
+      "dimension": "risks",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "risks.dependencies",
+      "message": "No dependencies named: no teams, services, or vendors.",
+      "line": null,
+      "evidence": null,
+      "dimension": "risks",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "risks.mitigation",
+      "message": "No mitigations or fallbacks anywhere.",
+      "line": null,
+      "evidence": null,
+      "dimension": "risks",
+      "severity": "error"
+    },
+    {
+      "ruleId": "risks.section",
+      "message": "No Risks / Assumptions / Dependencies section.",
+      "line": null,
+      "evidence": null,
+      "dimension": "risks",
+      "severity": "error"
+    },
+    {
+      "ruleId": "rollout.dates-owners",
+      "message": "No dates or owners on the plan.",
+      "line": null,
+      "evidence": null,
+      "dimension": "rollout",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "rollout.measurement",
+      "message": "No instrumentation or post-launch readout plan.",
+      "line": null,
+      "evidence": null,
+      "dimension": "rollout",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "rollout.staged",
+      "message": "Big-bang launch: no flag, beta, or staged ramp.",
+      "line": null,
+      "evidence": null,
+      "dimension": "rollout",
+      "severity": "error"
+    },
+    {
+      "ruleId": "scope.explicit-cut",
+      "message": "Nothing is shown as cut or deferred.",
+      "line": null,
+      "evidence": null,
+      "dimension": "scope",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "scope.non-goals",
+      "message": "No non-goals. Everything is implicitly in scope.",
+      "line": null,
+      "evidence": null,
+      "dimension": "scope",
+      "severity": "error"
+    },
+    {
+      "ruleId": "scope.phasing",
+      "message": "No phasing: no MVP, v1/v2, or fast-follow split.",
+      "line": null,
+      "evidence": null,
+      "dimension": "scope",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "testability.acceptance-criteria",
+      "message": "No acceptance criteria and no Given/When/Then scenarios.",
+      "line": null,
+      "evidence": null,
+      "dimension": "testability",
+      "severity": "error"
+    },
+    {
+      "ruleId": "testability.ids",
+      "message": "Requirements have no IDs to reference in tickets and tests.",
+      "line": null,
+      "evidence": null,
+      "dimension": "testability",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "testability.nfr",
+      "message": "No non-functional requirements (performance, availability, accessibility, security).",
+      "line": null,
+      "evidence": null,
+      "dimension": "testability",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "slop.buzzwords",
+      "message": "Buzzword \"seamless\": Name the friction you remove and measure it.",
+      "line": 5,
+      "evidence": "…'s fast-paced digital landscape, teams need a seamless, robust, and intuitive way to unlock the full potential of their data. The Smart Insi…",
+      "rewrite": "In today's fast-paced digital landscape, teams need a [in N steps / under N seconds], robust, and intuitive way to unlock the full potential of their data.",
+      "term": "seamless",
+      "dimension": "slop",
+      "severity": "error"
+    },
+    {
+      "ruleId": "slop.buzzwords",
+      "message": "Buzzword \"robust\": Say which failure it survives and how fast it recovers.",
+      "line": 5,
+      "evidence": "…ced digital landscape, teams need a seamless, robust, and intuitive way to unlock the full potential of their data. The Smart Insights Hub i…",
+      "rewrite": "In today's fast-paced digital landscape, teams need a seamless, [recovers from X within N s], and intuitive way to unlock the full potential of their data.",
+      "term": "robust",
+      "dimension": "slop",
+      "severity": "error"
+    },
+    {
+      "ruleId": "slop.buzzwords",
+      "message": "Buzzword \"empowering\": Say what the user can now do that they could not before.",
+      "line": 5,
+      "evidence": "…tionize how users interact with information — empowering them to make data-driven decisions with unprecedented speed, clarity, and confidenc…",
+      "rewrite": "The Smart Insights Hub is a cutting-edge, AI-powered solution that will revolutionize how users interact with information — enabling them to make data-driven decisions with unprecedented speed, clarity, and confidence.",
+      "term": "empower",
+      "dimension": "slop",
+      "severity": "error"
+    },
+    {
+      "ruleId": "slop.buzzwords",
+      "message": "Buzzword \"unlock\": Name the specific capability.",
+      "line": 5,
+      "evidence": "…need a seamless, robust, and intuitive way to unlock the full potential of their data. The Smart Insights Hub is a cutting-edge, AI-powered…",
+      "rewrite": "In today's fast-paced digital landscape, teams need a seamless, robust, and intuitive way to enable the full potential of their data.",
+      "term": "unlock",
+      "dimension": "slop",
+      "severity": "error"
+    },
+    {
+      "ruleId": "slop.buzzwords",
+      "message": "Buzzword \"cutting-edge\": Name the technique; nobody can test \"cutting-edge\".",
+      "line": 5,
+      "evidence": "…al of their data. The Smart Insights Hub is a cutting-edge, AI-powered solution that will revolutionize how users interact with information…",
+      "rewrite": "The Smart Insights Hub is a [name the technique], AI-powered solution that will revolutionize how users interact with information — empowering them to make data-driven decisions with unprecedented speed, clarity, and confidence.",
+      "term": "cutting-edge",
+      "dimension": "slop",
+      "severity": "error"
+    },
+    {
+      "ruleId": "slop.buzzwords",
+      "message": "Buzzword \"revolutionize\": Describe the change in numbers.",
+      "line": 5,
+      "evidence": "…a cutting-edge, AI-powered solution that will revolutionize how users interact with information — empowering them to make data-driven decisi…",
+      "rewrite": "The Smart Insights Hub is a cutting-edge, AI-powered solution that will change how users interact with information — empowering them to make data-driven decisions with unprecedented speed, clarity, and confidence.",
+      "term": "revolutionize",
+      "dimension": "slop",
+      "severity": "error"
+    },
+    {
+      "ruleId": "slop.buzzwords",
+      "message": "Buzzword \"intuitive\": Make it a usability-test threshold.",
+      "line": 5,
+      "evidence": "…landscape, teams need a seamless, robust, and intuitive way to unlock the full potential of their data. The Smart Insights Hub is a cutting-…",
+      "rewrite": "In today's fast-paced digital landscape, teams need a seamless, robust, and [N% finish unaided] way to unlock the full potential of their data.",
+      "term": "intuitive",
+      "dimension": "slop",
+      "severity": "error"
+    },
+    {
+      "ruleId": "slop.buzzwords",
+      "message": "Buzzword \"digital landscape\": Model filler.",
+      "line": 5,
+      "evidence": "In today's fast-paced digital landscape, teams need a seamless, robust, and intuitive way to unlock the full potential of their data. The Sm…",
+      "rewrite": "In today's fast-paced market, teams need a seamless, robust, and intuitive way to unlock the full potential of their data.",
+      "term": "landscape",
+      "dimension": "slop",
+      "severity": "error"
+    },
+    {
+      "ruleId": "slop.buzzwords",
+      "message": "Buzzword \"unprecedented\": Compare to something specific.",
+      "line": 5,
+      "evidence": "…onize how users interact with information — empowering them to make data-driven decisions with unprecedented speed, clarity, and confidence.",
+      "rewrite": "The Smart Insights Hub is a cutting-edge, AI-powered solution that will revolutionize how users interact with information — empowering them to make data-driven decisions with [compare to X] speed, clarity, and confidence.",
+      "term": "unparalleled",
+      "dimension": "slop",
+      "severity": "error"
+    },
+    {
+      "ruleId": "slop.buzzwords",
+      "message": "Buzzword \"data-driven\": Name the data.",
+      "line": 5,
+      "evidence": "…onize how users interact with information — empowering them to make data-driven decisions with unprecedented speed, clarity, and confidence.",
+      "rewrite": "The Smart Insights Hub is a cutting-edge, AI-powered solution that will revolutionize how users interact with information — empowering them to make [name the data source] decisions with unprecedented speed, clarity, and confidence.",
+      "term": "data-driven",
+      "dimension": "slop",
+      "severity": "error"
+    },
+    {
+      "ruleId": "slop.em-dash",
+      "message": "Em dash.",
+      "line": 5,
+      "evidence": "…lutionize how users interact with information — empowering them to make data-driven decisions with unprecedented speed, clarity, and confide…",
+      "rewrite": "In today's fast-paced digital landscape, teams need a seamless, robust, and intuitive way to unlock the full potential of their data. The Smart Insights Hub is a cutting-edge, AI-powered solution that will revolutionize how users interact with information. Empowering them to make data-driven decisions with unprecedented speed, clarity, and confidence.",
+      "dimension": "slop",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "slop.phrases",
+      "message": "Cliche: \"In today's fast-paced\". Delete the throat-clearing opener.",
+      "line": 5,
+      "evidence": "In today's fast-paced digital landscape, teams need a seamless, robust, and intuitive way to unlock the full potential of their data. The Sm…",
+      "rewrite": "digital landscape, teams need a seamless, robust, and intuitive way to unlock the full potential of their data.",
+      "term": "In today's fast-paced",
+      "dimension": "slop",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "slop.phrases",
+      "message": "Cliche: \"unlock the full potential\". State the outcome.",
+      "line": 5,
+      "evidence": "…need a seamless, robust, and intuitive way to unlock the full potential of their data. The Smart Insights Hub is a cutting-edge, AI-powered…",
+      "rewrite": "In today's fast-paced digital landscape, teams need a seamless, robust, and intuitive way to [state the outcome] of their data.",
+      "term": "unlock the full potential",
+      "dimension": "slop",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "slop.triplets",
+      "message": "Triplet: \"seamless, robust, and intuitive\".",
+      "line": 5,
+      "evidence": "…'s fast-paced digital landscape, teams need a seamless, robust, and intuitive way to unlock the full potential of their data. The Smart Insi…",
+      "rewrite": "Keep the one adjective you can measure, and give it a number.",
+      "dimension": "slop",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "slop.triplets",
+      "message": "Triplet: \"speed, clarity, and confidence\".",
+      "line": 5,
+      "evidence": "…onize how users interact with information — empowering them to make data-driven decisions with unprecedented speed, clarity, and confidence.",
+      "rewrite": "Keep the one adjective you can measure, and give it a number.",
+      "dimension": "slop",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "slop.buzzwords",
+      "message": "Buzzword \"seamlessly\": Name the friction you remove and measure it.",
+      "line": 7,
+      "evidence": "…chine learning to deliver actionable insights seamlessly across the entire user journey. It's important to note that this initiative represe…",
+      "rewrite": "This game-changing feature will leverage state-of-the-art machine learning to deliver actionable insights [in N steps / under N seconds] across the entire user journey.",
+      "term": "seamless",
+      "dimension": "slop",
+      "severity": "error"
+    },
+    {
+      "ruleId": "slop.buzzwords",
+      "message": "Buzzword \"leverage\": \"Use\" is shorter and means the same thing.",
+      "line": 7,
+      "evidence": "This game-changing feature will leverage state-of-the-art machine learning to deliver actionable insights seamlessly across the entire user…",
+      "rewrite": "This game-changing feature will use state-of-the-art machine learning to deliver actionable insights seamlessly across the entire user journey.",
+      "term": "leverage",
+      "dimension": "slop",
+      "severity": "error"
+    },
+    {
+      "ruleId": "slop.buzzwords",
+      "message": "Buzzword \"holistic\": List the parts instead of gesturing at the whole.",
+      "line": 7,
+      "evidence": "…ant to note that this initiative represents a paradigm shift in how we think about analytics — not just a feature, but a holistic ecosystem.",
+      "rewrite": "It's important to note that this initiative represents a paradigm shift in how we think about analytics — not just a feature, but a [list the parts covered] ecosystem.",
+      "term": "holistic",
+      "dimension": "slop",
+      "severity": "error"
+    },
+    {
+      "ruleId": "slop.buzzwords",
+      "message": "Buzzword \"game-changing\": State the before and after.",
+      "line": 7,
+      "evidence": "This game-changing feature will leverage state-of-the-art machine learning to deliver actionable insights seamlessly across the entire user…",
+      "rewrite": "This [state the measurable change] feature will leverage state-of-the-art machine learning to deliver actionable insights seamlessly across the entire user journey.",
+      "term": "game-changer",
+      "dimension": "slop",
+      "severity": "error"
+    },
+    {
+      "ruleId": "slop.buzzwords",
+      "message": "Buzzword \"state-of-the-art\": Name the technique.",
+      "line": 7,
+      "evidence": "This game-changing feature will leverage state-of-the-art machine learning to deliver actionable insights seamlessly across the entire user…",
+      "rewrite": "This game-changing feature will leverage [name the technique] machine learning to deliver actionable insights seamlessly across the entire user journey.",
+      "term": "state-of-the-art",
+      "dimension": "slop",
+      "severity": "error"
+    },
+    {
+      "ruleId": "slop.buzzwords",
+      "message": "Buzzword \"paradigm shift\": Say \"approach\".",
+      "line": 7,
+      "evidence": "…ant to note that this initiative represents a paradigm shift in how we think about analytics — not just a feature, but a holistic ecosystem.",
+      "rewrite": "It's important to note that this initiative represents a approach in how we think about analytics — not just a feature, but a holistic ecosystem.",
+      "term": "paradigm",
+      "dimension": "slop",
+      "severity": "error"
+    },
+    {
+      "ruleId": "slop.buzzwords",
+      "message": "Buzzword \"ecosystem\": Name the systems involved.",
+      "line": 7,
+      "evidence": "…ant to note that this initiative represents a paradigm shift in how we think about analytics — not just a feature, but a holistic ecosystem.",
+      "rewrite": "It's important to note that this initiative represents a paradigm shift in how we think about analytics — not just a feature, but a holistic [name the systems].",
+      "term": "ecosystem",
+      "dimension": "slop",
+      "severity": "error"
+    },
+    {
+      "ruleId": "slop.buzzwords",
+      "message": "Buzzword \"actionable insights\": Name the decision the insight informs.",
+      "line": 7,
+      "evidence": "…state-of-the-art machine learning to deliver actionable insights seamlessly across the entire user journey. It's important to note that thi…",
+      "rewrite": "This game-changing feature will leverage state-of-the-art machine learning to deliver [name the decision it informs] seamlessly across the entire user journey.",
+      "term": "actionable insights",
+      "dimension": "slop",
+      "severity": "error"
+    },
+    {
+      "ruleId": "slop.buzzwords",
+      "message": "Buzzword \"user journey\": Name the steps.",
+      "line": 7,
+      "evidence": "…ionable insights seamlessly across the entire user journey. It's important to note that this initiative represents a paradigm shift in how w…",
+      "rewrite": "This game-changing feature will leverage state-of-the-art machine learning to deliver actionable insights seamlessly across the entire [name the steps].",
+      "term": "journey",
+      "dimension": "slop",
+      "severity": "error"
+    },
+    {
+      "ruleId": "slop.em-dash",
+      "message": "Em dash.",
+      "line": 7,
+      "evidence": "…ant to note that this initiative represents a paradigm shift in how we think about analytics — not just a feature, but a holistic ecosystem.",
+      "rewrite": "This game-changing feature will leverage state-of-the-art machine learning to deliver actionable insights seamlessly across the entire user journey. It's important to note that this initiative represents a paradigm shift in how we think about analytics. Not just a feature, but a holistic ecosystem.",
+      "dimension": "slop",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "slop.phrases",
+      "message": "Cliche: \"It's important to note\". Just say the thing.",
+      "line": 7,
+      "evidence": "…ts seamlessly across the entire user journey. It's important to note that this initiative represents a paradigm shift in how we think about…",
+      "rewrite": "that this initiative represents a paradigm shift in how we think about analytics — not just a feature, but a holistic ecosystem.",
+      "term": "It's important to note",
+      "dimension": "slop",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "evidence.unsupported-claims",
+      "message": "Unsupported claim: \"Users want\" with no data or source.",
+      "line": 11,
+      "evidence": "…workflows and seamlessly connects every team. Users want smarter tools. Everyone knows that the market demands AI. Studies show that teams t…",
+      "rewrite": "Replace \"Users want\" with the evidence (count, quote, link) or move it to Assumptions.",
+      "dimension": "evidence",
+      "severity": "error"
+    },
+    {
+      "ruleId": "evidence.unsupported-claims",
+      "message": "Unsupported claim: \"customers are asking for\" with no data or source.",
+      "line": 11,
+      "evidence": "…that teams that leverage AI are more productive, and it is clear that our customers are asking for this — obviously, the time to act is now.",
+      "rewrite": "Replace \"customers are asking for\" with the evidence (count, quote, link) or move it to Assumptions.",
+      "dimension": "evidence",
+      "severity": "error"
+    },
+    {
+      "ruleId": "evidence.unsupported-claims",
+      "message": "Unsupported claim: \"Studies show\" with no data or source.",
+      "line": 11,
+      "evidence": "…s. Everyone knows that the market demands AI. Studies show that teams that leverage AI are more productive, and it is clear that our custome…",
+      "rewrite": "Replace \"Studies show\" with the evidence (count, quote, link) or move it to Assumptions.",
+      "dimension": "evidence",
+      "severity": "error"
+    },
+    {
+      "ruleId": "evidence.unsupported-claims",
+      "message": "Unsupported claim: \"it is clear that\" with no data or source.",
+      "line": 11,
+      "evidence": "…that teams that leverage AI are more productive, and it is clear that our customers are asking for this — obviously, the time to act is now.",
+      "rewrite": "Replace \"it is clear that\" with the evidence (count, quote, link) or move it to Assumptions.",
+      "dimension": "evidence",
+      "severity": "error"
+    },
+    {
+      "ruleId": "evidence.unsupported-claims",
+      "message": "Unsupported claim: \"Everyone knows\" with no data or source.",
+      "line": 11,
+      "evidence": "…onnects every team. Users want smarter tools. Everyone knows that the market demands AI. Studies show that teams that leverage AI are more p…",
+      "rewrite": "Replace \"Everyone knows\" with the evidence (count, quote, link) or move it to Assumptions.",
+      "dimension": "evidence",
+      "severity": "error"
+    },
+    {
+      "ruleId": "evidence.unsupported-claims",
+      "message": "Unsupported claim: \"obviously\" with no data or source.",
+      "line": 11,
+      "evidence": "…that teams that leverage AI are more productive, and it is clear that our customers are asking for this — obviously, the time to act is now.",
+      "rewrite": "Replace \"obviously\" with the evidence (count, quote, link) or move it to Assumptions.",
+      "dimension": "evidence",
+      "severity": "error"
+    },
+    {
+      "ruleId": "evidence.unsupported-claims",
+      "message": "Unsupported claim: \"market demands\" with no data or source.",
+      "line": 11,
+      "evidence": "…s want smarter tools. Everyone knows that the market demands AI. Studies show that teams that leverage AI are more productive, and it is cle…",
+      "rewrite": "Replace \"market demands\" with the evidence (count, quote, link) or move it to Assumptions.",
+      "dimension": "evidence",
+      "severity": "error"
+    },
+    {
+      "ruleId": "persona.not-everyone",
+      "message": "Target audience is \"Everyone\".",
+      "line": 11,
+      "evidence": "…onnects every team. Users want smarter tools. Everyone knows that the market demands AI. Studies show that teams that leverage AI are more p…",
+      "rewrite": "Replace \"Everyone\" with a named segment, e.g. \"admins at 50-500 seat accounts\".",
+      "dimension": "persona",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "problem.not-solution",
+      "message": "The problem statement opens with the solution.",
+      "line": 11,
+      "evidence": "We will build an intelligent insights layer that seamlessly integrates with existing workflows and seamlessly connects every team.",
+      "rewrite": "Start with the pain: \"[Role] cannot [job] because [cause], costing [number].\"",
+      "dimension": "problem",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "problem.who",
+      "message": "The problem only mentions generic \"team\". Which users?",
+      "line": 11,
+      "evidence": "…sting workflows and seamlessly connects every team. Users want smarter tools. Everyone knows that the market demands AI. Studies show that t…",
+      "dimension": "problem",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "slop.buzzwords",
+      "message": "Buzzword \"seamlessly\": Name the friction you remove and measure it.",
+      "line": 11,
+      "evidence": "…will build an intelligent insights layer that seamlessly integrates with existing workflows and seamlessly connects every team. Users want s…",
+      "rewrite": "We will build an intelligent insights layer that [in N steps / under N seconds] integrates with existing workflows and [in N steps / under N seconds] connects every team.",
+      "term": "seamless",
+      "dimension": "slop",
+      "severity": "error"
+    },
+    {
+      "ruleId": "slop.buzzwords",
+      "message": "Buzzword \"seamlessly\": Name the friction you remove and measure it.",
+      "line": 11,
+      "evidence": "…lessly integrates with existing workflows and seamlessly connects every team. Users want smarter tools. Everyone knows that the market deman…",
+      "rewrite": "We will build an intelligent insights layer that [in N steps / under N seconds] integrates with existing workflows and [in N steps / under N seconds] connects every team.",
+      "term": "seamless",
+      "dimension": "slop",
+      "severity": "error"
+    },
+    {
+      "ruleId": "slop.buzzwords",
+      "message": "Buzzword \"leverage\": \"Use\" is shorter and means the same thing.",
+      "line": 11,
+      "evidence": "…rket demands AI. Studies show that teams that leverage AI are more productive, and it is clear that our customers are asking for this — obvi…",
+      "rewrite": "Studies show that teams that use AI are more productive, and it is clear that our customers are asking for this — obviously, the time to act is now.",
+      "term": "leverage",
+      "dimension": "slop",
+      "severity": "error"
+    },
+    {
+      "ruleId": "slop.em-dash",
+      "message": "Em dash.",
+      "line": 11,
+      "evidence": "…that teams that leverage AI are more productive, and it is clear that our customers are asking for this — obviously, the time to act is now.",
+      "rewrite": "We will build an intelligent insights layer that seamlessly integrates with existing workflows and seamlessly connects every team. Users want smarter tools. Everyone knows that the market demands AI. Studies show that teams that leverage AI are more productive, and it is clear that our customers are asking for this. Obviously, the time to act is now.",
+      "dimension": "slop",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "persona.not-everyone",
+      "message": "Target audience is \"every user\".",
+      "line": 15,
+      "evidence": "Our vision is to empower every user to harness the power of AI. By fostering synergy between human intuition and machine intelligence, we wi…",
+      "rewrite": "Replace \"every user\" with a named segment, e.g. \"admins at 50-500 seat accounts\".",
+      "dimension": "persona",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "readability.sentence-length",
+      "message": "58-word sentence.",
+      "line": 15,
+      "evidence": "By fostering synergy between human intuition and machine intelligence, we will elevate the user experience to the next level and create a tr…",
+      "rewrite": "By fostering synergy between human intuition and machine intelligence, we will elevate the user experience to the next level and create a truly delightful, frictionless. Transformative experience that users love — one that will potentially become a cornerstone of our comprehensive platform strategy and, arguably, a key differentiator in the ever-evolving competitive landscape that we operate in today.",
+      "words": 58,
+      "dimension": "readability",
+      "severity": "note"
+    },
+    {
+      "ruleId": "slop.buzzwords",
+      "message": "Buzzword \"empower\": Say what the user can now do that they could not before.",
+      "line": 15,
+      "evidence": "Our vision is to empower every user to harness the power of AI. By fostering synergy between human intuition and machine intelligence, we wi…",
+      "rewrite": "Our vision is to enable every user to harness the power of AI.",
+      "term": "empower",
+      "dimension": "slop",
+      "severity": "error"
+    },
+    {
+      "ruleId": "slop.buzzwords",
+      "message": "Buzzword \"synergy\": Name what is actually shared.",
+      "line": 15,
+      "evidence": "…user to harness the power of AI. By fostering synergy between human intuition and machine intelligence, we will elevate the user experience…",
+      "rewrite": "By fostering [name the shared step or data] between human intuition and machine intelligence, we will elevate the user experience to the next level and create a truly delightful, frictionless, and transformative experience that users love — one that will potentially become a cornerstone of our comprehensive platform strategy and, arguably, a key differentiator in the ever-evolving competitive landscape that we operate in today.",
+      "term": "synergy",
+      "dimension": "slop",
+      "severity": "error"
+    },
+    {
+      "ruleId": "slop.buzzwords",
+      "message": "Buzzword \"elevate\": Which metric, by how much?",
+      "line": 15,
+      "evidence": "…n intuition and machine intelligence, we will elevate the user experience to the next level and create a truly delightful, frictionless, and…",
+      "rewrite": "By fostering synergy between human intuition and machine intelligence, we will improve the user experience to the next level and create a truly delightful, frictionless, and transformative experience that users love — one that will potentially become a cornerstone of our comprehensive platform strategy and, arguably, a key differentiator in the ever-evolving competitive landscape that we operate in today.",
+      "term": "elevate",
+      "dimension": "slop",
+      "severity": "error"
+    },
+    {
+      "ruleId": "slop.buzzwords",
+      "message": "Buzzword \"transformative\": State the before and after.",
+      "line": 15,
+      "evidence": "…create a truly delightful, frictionless, and transformative experience that users love — one that will potentially become a cornerstone of…",
+      "rewrite": "By fostering synergy between human intuition and machine intelligence, we will elevate the user experience to the next level and create a truly delightful, frictionless, and [state the before/after] experience that users love — one that will potentially become a cornerstone of our comprehensive platform strategy and, arguably, a key differentiator in the ever-evolving competitive landscape that we operate in today.",
+      "term": "transformative",
+      "dimension": "slop",
+      "severity": "error"
+    },
+    {
+      "ruleId": "slop.buzzwords",
+      "message": "Buzzword \"frictionless\": Count the steps.",
+      "line": 15,
+      "evidence": "…the next level and create a truly delightful, frictionless, and transformative experience that users love — one that will potentially become…",
+      "rewrite": "By fostering synergy between human intuition and machine intelligence, we will elevate the user experience to the next level and create a truly delightful, [in N steps], and transformative experience that users love — one that will potentially become a cornerstone of our comprehensive platform strategy and, arguably, a key differentiator in the ever-evolving competitive landscape that we operate in today.",
+      "term": "frictionless",
+      "dimension": "slop",
+      "severity": "error"
+    },
+    {
+      "ruleId": "slop.buzzwords",
+      "message": "Buzzword \"delightful\": Delight is a feeling; measure satisfaction instead.",
+      "line": 15,
+      "evidence": "…perience to the next level and create a truly delightful, frictionless, and transformative experience that users love — one that will potent…",
+      "rewrite": "By fostering synergy between human intuition and machine intelligence, we will elevate the user experience to the next level and create a truly [CSAT >= N], frictionless, and transformative experience that users love — one that will potentially become a cornerstone of our comprehensive platform strategy and, arguably, a key differentiator in the ever-evolving competitive landscape that we operate in today.",
+      "term": "delightful",
+      "dimension": "slop",
+      "severity": "error"
+    },
+    {
+      "ruleId": "slop.buzzwords",
+      "message": "Buzzword \"harness\": \"Use\" works.",
+      "line": 15,
+      "evidence": "Our vision is to empower every user to harness the power of AI. By fostering synergy between human intuition and machine intelligence, we wi…",
+      "rewrite": "Our vision is to empower every user to use the power of AI.",
+      "term": "harness",
+      "dimension": "slop",
+      "severity": "error"
+    },
+    {
+      "ruleId": "slop.buzzwords",
+      "message": "Buzzword \"comprehensive\": List what is covered.",
+      "line": 15,
+      "evidence": "…will potentially become a cornerstone of our comprehensive platform strategy and, arguably, a key differentiator in the ever-evolving compe…",
+      "rewrite": "By fostering synergy between human intuition and machine intelligence, we will elevate the user experience to the next level and create a truly delightful, frictionless, and transformative experience that users love — one that will potentially become a cornerstone of our [list what is covered] platform strategy and, arguably, a key differentiator in the ever-evolving competitive landscape that we operate in today.",
+      "term": "comprehensive",
+      "dimension": "slop",
+      "severity": "error"
+    },
+    {
+      "ruleId": "slop.buzzwords",
+      "message": "Buzzword \"fostering\": Plainer verb.",
+      "line": 15,
+      "evidence": "…wer every user to harness the power of AI. By fostering synergy between human intuition and machine intelligence, we will elevate the user e…",
+      "rewrite": "By encouraging synergy between human intuition and machine intelligence, we will elevate the user experience to the next level and create a truly delightful, frictionless, and transformative experience that users love — one that will potentially become a cornerstone of our comprehensive platform strategy and, arguably, a key differentiator in the ever-evolving competitive landscape that we operate in today.",
+      "term": "foster",
+      "dimension": "slop",
+      "severity": "error"
+    },
+    {
+      "ruleId": "slop.buzzwords",
+      "message": "Buzzword \"competitive landscape\": Model filler.",
+      "line": 15,
+      "evidence": "…our comprehensive platform strategy and, arguably, a key differentiator in the ever-evolving competitive landscape that we operate in today.",
+      "rewrite": "By fostering synergy between human intuition and machine intelligence, we will elevate the user experience to the next level and create a truly delightful, frictionless, and transformative experience that users love — one that will potentially become a cornerstone of our comprehensive platform strategy and, arguably, a key differentiator in the ever-evolving market that we operate in today.",
+      "term": "landscape",
+      "dimension": "slop",
+      "severity": "error"
+    },
+    {
+      "ruleId": "slop.em-dash",
+      "message": "Em dash.",
+      "line": 15,
+      "evidence": "…and transformative experience that users love — one that will potentially become a cornerstone of our comprehensive platform strategy and, a…",
+      "rewrite": "Our vision is to empower every user to harness the power of AI. By fostering synergy between human intuition and machine intelligence, we will elevate the user experience to the next level and create a truly delightful, frictionless, and transformative experience that users love. One that will potentially become a cornerstone of our comprehensive platform strategy and, arguably, a key differentiator in the ever-evolving competitive landscape that we operate in today.",
+      "dimension": "slop",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "slop.hedging",
+      "message": "Hedge: \"potentially\". Commit or remove.",
+      "line": 15,
+      "evidence": "…ve experience that users love — one that will potentially become a cornerstone of our comprehensive platform strategy and, arguably, a key d…",
+      "rewrite": "By fostering synergy between human intuition and machine intelligence, we will elevate the user experience to the next level and create a truly delightful, frictionless, and transformative experience that users love — one that will become a cornerstone of our comprehensive platform strategy and, arguably, a key differentiator in the ever-evolving competitive landscape that we operate in today.",
+      "term": "potentially",
+      "dimension": "slop",
+      "severity": "note"
+    },
+    {
+      "ruleId": "slop.hedging",
+      "message": "Hedge: \"arguably\". Make the argument instead.",
+      "line": 15,
+      "evidence": "…e of our comprehensive platform strategy and, arguably, a key differentiator in the ever-evolving competitive landscape that we operate in t…",
+      "rewrite": "By fostering synergy between human intuition and machine intelligence, we will elevate the user experience to the next level and create a truly delightful, frictionless, and transformative experience that users love — one that will potentially become a cornerstone of our comprehensive platform strategy and, a key differentiator in the ever-evolving competitive landscape that we operate in today.",
+      "term": "arguably",
+      "dimension": "slop",
+      "severity": "note"
+    },
+    {
+      "ruleId": "slop.phrases",
+      "message": "Cliche: \"ever-evolving\". Delete.",
+      "line": 15,
+      "evidence": "…our comprehensive platform strategy and, arguably, a key differentiator in the ever-evolving competitive landscape that we operate in today.",
+      "rewrite": "By fostering synergy between human intuition and machine intelligence, we will elevate the user experience to the next level and create a truly delightful, frictionless, and transformative experience that users love — one that will potentially become a cornerstone of our comprehensive platform strategy and, arguably, a key differentiator in the competitive landscape that we operate in today.",
+      "term": "ever-evolving",
+      "dimension": "slop",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "slop.phrases",
+      "message": "Cliche: \"to the next level\". Which level? Give a number.",
+      "line": 15,
+      "evidence": "…lligence, we will elevate the user experience to the next level and create a truly delightful, frictionless, and transformative experience t…",
+      "rewrite": "By fostering synergy between human intuition and machine intelligence, we will elevate the user experience [state the target] and create a truly delightful, frictionless, and transformative experience that users love — one that will potentially become a cornerstone of our comprehensive platform strategy and, arguably, a key differentiator in the ever-evolving competitive landscape that we operate in today.",
+      "term": "to the next level",
+      "dimension": "slop",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "slop.triplets",
+      "message": "Triplet: \"delightful, frictionless, and transformative\".",
+      "line": 15,
+      "evidence": "…perience to the next level and create a truly delightful, frictionless, and transformative experience that users love — one that will potent…",
+      "rewrite": "Keep the one adjective you can measure, and give it a number.",
+      "dimension": "slop",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "persona.not-everyone",
+      "message": "Target audience is \"All users\".",
+      "line": 19,
+      "evidence": "All users. The Smart Insights Hub is designed for everyone, from beginners to power users, across all industries and company sizes.",
+      "rewrite": "Replace \"All users\" with a named segment, e.g. \"admins at 50-500 seat accounts\".",
+      "dimension": "persona",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "persona.not-everyone",
+      "message": "Target audience is \"everyone\".",
+      "line": 19,
+      "evidence": "All users. The Smart Insights Hub is designed for everyone, from beginners to power users, across all industries and company sizes.",
+      "rewrite": "Replace \"everyone\" with a named segment, e.g. \"admins at 50-500 seat accounts\".",
+      "dimension": "persona",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "persona.specific",
+      "message": "A role is named but never qualified (size, plan, context, count).",
+      "line": 19,
+      "evidence": "All users. The Smart Insights Hub is designed for everyone, from beginners to power users, across all industries and company sizes.",
+      "dimension": "persona",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "slop.buzzwords",
+      "message": "Buzzword \"Seamless\": Name the friction you remove and measure it.",
+      "line": 23,
+      "evidence": "Seamless AI-powered dashboards that surface insights effortlessly",
+      "rewrite": "[in N steps / under N seconds] AI-powered dashboards that surface insights effortlessly",
+      "term": "seamless",
+      "dimension": "slop",
+      "severity": "error"
+    },
+    {
+      "ruleId": "slop.buzzwords",
+      "message": "Buzzword \"effortlessly\": Count the steps.",
+      "line": 23,
+      "evidence": "Seamless AI-powered dashboards that surface insights effortlessly",
+      "rewrite": "Seamless AI-powered dashboards that surface insights [in N steps]",
+      "term": "effortless",
+      "dimension": "slop",
+      "severity": "error"
+    },
+    {
+      "ruleId": "testability.measurable",
+      "message": "Requirement has no condition, observable outcome, or number.",
+      "line": 23,
+      "evidence": "Seamless AI-powered dashboards that surface insights effortlessly",
+      "rewrite": "When [condition], seamless AI-powered dashboards that surface insights effortlessly [measurable threshold, e.g. within 2 s / 100% of items].",
+      "dimension": "testability",
+      "severity": "error"
+    },
+    {
+      "ruleId": "testability.vague-adjectives",
+      "message": "Untestable adjective \"effortlessly\" in a requirement.",
+      "line": 23,
+      "evidence": "Seamless AI-powered dashboards that surface insights effortlessly",
+      "rewrite": "Seamless AI-powered dashboards that surface insights [N]% of first-time users finish unaided",
+      "term": "effortlessly",
+      "dimension": "testability",
+      "severity": "error"
+    },
+    {
+      "ruleId": "testability.vague-adjectives",
+      "message": "Untestable adjective \"Seamless\" in a requirement.",
+      "line": 23,
+      "evidence": "Seamless AI-powered dashboards that surface insights effortlessly",
+      "rewrite": "[in N steps] AI-powered dashboards that surface insights effortlessly",
+      "term": "Seamless",
+      "dimension": "testability",
+      "severity": "error"
+    },
+    {
+      "ruleId": "scope.unbounded",
+      "message": "Open-ended scope: \"etc.\".",
+      "line": 24,
+      "evidence": "Robust natural language querying, etc.",
+      "rewrite": "Replace \"etc.\" with the complete list, and move the rest to Non-goals.",
+      "dimension": "scope",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "slop.buzzwords",
+      "message": "Buzzword \"Robust\": Say which failure it survives and how fast it recovers.",
+      "line": 24,
+      "evidence": "Robust natural language querying, etc.",
+      "rewrite": "[recovers from X within N s] natural language querying, etc.",
+      "term": "robust",
+      "dimension": "slop",
+      "severity": "error"
+    },
+    {
+      "ruleId": "testability.measurable",
+      "message": "Requirement has no condition, observable outcome, or number.",
+      "line": 24,
+      "evidence": "Robust natural language querying, etc.",
+      "rewrite": "When [condition], robust natural language querying, etc [measurable threshold, e.g. within 2 s / 100% of items].",
+      "dimension": "testability",
+      "severity": "error"
+    },
+    {
+      "ruleId": "testability.vague-adjectives",
+      "message": "Untestable adjective \"Robust\" in a requirement.",
+      "line": 24,
+      "evidence": "Robust natural language querying, etc.",
+      "rewrite": "99.9% monthly availability natural language querying, etc.",
+      "term": "Robust",
+      "dimension": "testability",
+      "severity": "error"
+    },
+    {
+      "ruleId": "slop.buzzwords",
+      "message": "Buzzword \"Intuitive\": Make it a usability-test threshold.",
+      "line": 25,
+      "evidence": "Intuitive, user-friendly, and beautiful visualizations",
+      "rewrite": "[N% finish unaided], user-friendly, and beautiful visualizations",
+      "term": "intuitive",
+      "dimension": "slop",
+      "severity": "error"
+    },
+    {
+      "ruleId": "slop.triplets",
+      "message": "Triplet: \"Intuitive, user-friendly, and beautiful\".",
+      "line": 25,
+      "evidence": "Intuitive, user-friendly, and beautiful visualizations",
+      "rewrite": "Keep the one adjective you can measure, and give it a number.",
+      "dimension": "slop",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "testability.measurable",
+      "message": "Requirement has no condition, observable outcome, or number.",
+      "line": 25,
+      "evidence": "Intuitive, user-friendly, and beautiful visualizations",
+      "rewrite": "When [condition], intuitive, user-friendly, and beautiful visualizations [measurable threshold, e.g. within 2 s / 100% of items].",
+      "dimension": "testability",
+      "severity": "error"
+    },
+    {
+      "ruleId": "testability.vague-adjectives",
+      "message": "Untestable adjective \"Intuitive\" in a requirement.",
+      "line": 25,
+      "evidence": "Intuitive, user-friendly, and beautiful visualizations",
+      "rewrite": "[N]% task success in a 5-user usability test, [N]% task success in a 5-user usability test, and beautiful visualizations",
+      "term": "Intuitive",
+      "dimension": "testability",
+      "severity": "error"
+    },
+    {
+      "ruleId": "testability.vague-adjectives",
+      "message": "Untestable adjective \"user-friendly\" in a requirement.",
+      "line": 25,
+      "evidence": "Intuitive, user-friendly, and beautiful visualizations",
+      "rewrite": "[N]% task success in a 5-user usability test, [N]% task success in a 5-user usability test, and beautiful visualizations",
+      "term": "user-friendly",
+      "dimension": "testability",
+      "severity": "error"
+    },
+    {
+      "ruleId": "testability.vague-adjectives",
+      "message": "Untestable adjective \"beautiful\" in a requirement.",
+      "line": 25,
+      "evidence": "Intuitive, user-friendly, and beautiful visualizations",
+      "rewrite": "Intuitive, user-friendly, and [matches design spec X] visualizations",
+      "term": "beautiful",
+      "dimension": "testability",
+      "severity": "error"
+    },
+    {
+      "ruleId": "slop.buzzwords",
+      "message": "Buzzword \"seamlessly\": Name the friction you remove and measure it.",
+      "line": 26,
+      "evidence": "Smart alerts that are fast, reliable, and scalable, delivered seamlessly",
+      "rewrite": "Smart alerts that are fast, reliable, and scalable, delivered [in N steps / under N seconds]",
+      "term": "seamless",
+      "dimension": "slop",
+      "severity": "error"
+    },
+    {
+      "ruleId": "slop.triplets",
+      "message": "Triplet: \"fast, reliable, and scalable\".",
+      "line": 26,
+      "evidence": "Smart alerts that are fast, reliable, and scalable, delivered seamlessly",
+      "rewrite": "Keep the one adjective you can measure, and give it a number.",
+      "dimension": "slop",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "testability.vague-adjectives",
+      "message": "Untestable adjective \"fast\" in a requirement.",
+      "line": 26,
+      "evidence": "Smart alerts that are fast, reliable, and scalable, delivered seamlessly",
+      "rewrite": "Smart alerts that are p95 < [N] ms, reliable, and scalable, delivered seamlessly",
+      "term": "fast",
+      "dimension": "testability",
+      "severity": "error"
+    },
+    {
+      "ruleId": "testability.vague-adjectives",
+      "message": "Untestable adjective \"scalable\" in a requirement.",
+      "line": 26,
+      "evidence": "Smart alerts that are fast, reliable, and scalable, delivered seamlessly",
+      "rewrite": "Smart alerts that are fast, reliable, and handles [N] [units] with p95 < [N] ms, delivered seamlessly",
+      "term": "scalable",
+      "dimension": "testability",
+      "severity": "error"
+    },
+    {
+      "ruleId": "testability.vague-adjectives",
+      "message": "Untestable adjective \"reliable\" in a requirement.",
+      "line": 26,
+      "evidence": "Smart alerts that are fast, reliable, and scalable, delivered seamlessly",
+      "rewrite": "Smart alerts that are fast, 99.9% monthly availability, and scalable, delivered seamlessly",
+      "term": "reliable",
+      "dimension": "testability",
+      "severity": "error"
+    },
+    {
+      "ruleId": "testability.vague-adjectives",
+      "message": "Untestable adjective \"seamlessly\" in a requirement.",
+      "line": 26,
+      "evidence": "Smart alerts that are fast, reliable, and scalable, delivered seamlessly",
+      "rewrite": "Smart alerts that are fast, reliable, and scalable, delivered [in N steps]",
+      "term": "seamlessly",
+      "dimension": "testability",
+      "severity": "error"
+    },
+    {
+      "ruleId": "slop.buzzwords",
+      "message": "Buzzword \"Seamless\": Name the friction you remove and measure it.",
+      "line": 27,
+      "evidence": "Seamless onboarding so users can get started in a seamless way",
+      "rewrite": "[in N steps / under N seconds] onboarding so users can get started in a [in N steps / under N seconds] way",
+      "term": "seamless",
+      "dimension": "slop",
+      "severity": "error"
+    },
+    {
+      "ruleId": "slop.buzzwords",
+      "message": "Buzzword \"seamless\": Name the friction you remove and measure it.",
+      "line": 27,
+      "evidence": "Seamless onboarding so users can get started in a seamless way",
+      "rewrite": "[in N steps / under N seconds] onboarding so users can get started in a [in N steps / under N seconds] way",
+      "term": "seamless",
+      "dimension": "slop",
+      "severity": "error"
+    },
+    {
+      "ruleId": "testability.vague-adjectives",
+      "message": "Untestable adjective \"Seamless\" in a requirement.",
+      "line": 27,
+      "evidence": "Seamless onboarding so users can get started in a seamless way",
+      "rewrite": "[in N steps] onboarding so users can get started in a [in N steps] way",
+      "term": "Seamless",
+      "dimension": "testability",
+      "severity": "error"
+    },
+    {
+      "ruleId": "testability.vague-adjectives",
+      "message": "Untestable adjective \"seamless\" in a requirement.",
+      "line": 27,
+      "evidence": "Seamless onboarding so users can get started in a seamless way",
+      "rewrite": "[in N steps] onboarding so users can get started in a [in N steps] way",
+      "term": "seamless",
+      "dimension": "testability",
+      "severity": "error"
+    },
+    {
+      "ruleId": "scope.unbounded",
+      "message": "Open-ended scope: \"various\".",
+      "line": 28,
+      "evidence": "Holistic reporting across various data sources and more",
+      "rewrite": "Replace \"various\" with the complete list, and move the rest to Non-goals.",
+      "dimension": "scope",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "scope.unbounded",
+      "message": "Open-ended scope: \"and more\".",
+      "line": 28,
+      "evidence": "Holistic reporting across various data sources and more",
+      "rewrite": "Replace \"and more\" with the complete list, and move the rest to Non-goals.",
+      "dimension": "scope",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "slop.buzzwords",
+      "message": "Buzzword \"Holistic\": List the parts instead of gesturing at the whole.",
+      "line": 28,
+      "evidence": "Holistic reporting across various data sources and more",
+      "rewrite": "[list the parts covered] reporting across various data sources and more",
+      "term": "holistic",
+      "dimension": "slop",
+      "severity": "error"
+    },
+    {
+      "ruleId": "testability.vague-adjectives",
+      "message": "Untestable adjective \"fast\" in a requirement.",
+      "line": 29,
+      "evidence": "The system should be fast and easy to use",
+      "rewrite": "The system should be p95 < [N] ms and easy to use",
+      "term": "fast",
+      "dimension": "testability",
+      "severity": "error"
+    },
+    {
+      "ruleId": "testability.vague-adjectives",
+      "message": "Untestable adjective \"easy\" in a requirement.",
+      "line": 29,
+      "evidence": "The system should be fast and easy to use",
+      "rewrite": "The system should be fast and [N]% of first-time users finish unaided to use",
+      "term": "easy",
+      "dimension": "testability",
+      "severity": "error"
+    },
+    {
+      "ruleId": "testability.weak-modals",
+      "message": "Weak modal \"should\" makes the obligation ambiguous.",
+      "line": 29,
+      "evidence": "The system should be fast and easy to use",
+      "rewrite": "The system shall be fast and easy to use",
+      "dimension": "testability",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "testability.vague-adjectives",
+      "message": "Untestable adjective \"appropriate\" in a requirement.",
+      "line": 30,
+      "evidence": "Insights should be accurate and appropriate for each user",
+      "rewrite": "Insights should be accurate and [state the rule] for each user",
+      "term": "appropriate",
+      "dimension": "testability",
+      "severity": "error"
+    },
+    {
+      "ruleId": "testability.weak-modals",
+      "message": "Weak modal \"should\" makes the obligation ambiguous.",
+      "line": 30,
+      "evidence": "Insights should be accurate and appropriate for each user",
+      "rewrite": "Insights shall be accurate and appropriate for each user",
+      "dimension": "testability",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "metrics.numeric-targets",
+      "message": "Metric with no number: not a metric, a wish.",
+      "line": 34,
+      "evidence": "Users love it",
+      "rewrite": "[Metric name]: [baseline] -> [target] by [date], measured in [source].",
+      "dimension": "metrics",
+      "severity": "error"
+    },
+    {
+      "ruleId": "metrics.vanity",
+      "message": "Vanity metric: \"Users love it\" cannot be measured as written.",
+      "line": 34,
+      "evidence": "Users love it",
+      "rewrite": "CSAT >= 4.5/5 (baseline 3.9) from >= 200 in-app responses within 30 days of GA",
+      "term": "Users love it",
+      "dimension": "metrics",
+      "severity": "error"
+    },
+    {
+      "ruleId": "slop.buzzwords",
+      "message": "Buzzword \"Seamless\": Name the friction you remove and measure it.",
+      "line": 35,
+      "evidence": "Seamless adoption across teams",
+      "rewrite": "[in N steps / under N seconds] adoption across teams",
+      "term": "seamless",
+      "dimension": "slop",
+      "severity": "error"
+    },
+    {
+      "ruleId": "metrics.vanity",
+      "message": "Vanity metric: \"Increase engagement\" cannot be measured as written.",
+      "line": 36,
+      "evidence": "Increase engagement",
+      "rewrite": "weekly active users of [feature] rise from [baseline]% to [target]% of active accounts within 60 days of launch",
+      "term": "Increase engagement",
+      "dimension": "metrics",
+      "severity": "error"
+    },
+    {
+      "ruleId": "metrics.vanity",
+      "message": "Vanity metric: \"Improve the user experience\" cannot be measured as written.",
+      "line": 37,
+      "evidence": "Improve the user experience",
+      "rewrite": "task completion time for [task] drops from [baseline] s to [target] s (median, n >= 500 sessions) by [date]",
+      "term": "Improve the user experience",
+      "dimension": "metrics",
+      "severity": "error"
+    },
+    {
+      "ruleId": "metrics.vanity",
+      "message": "Vanity metric: \"Drive adoption\" cannot be measured as written.",
+      "line": 38,
+      "evidence": "Drive adoption across the organization",
+      "rewrite": "[target]% of eligible accounts use [feature] at least once within 30 days (baseline: 0%)",
+      "term": "Drive adoption",
+      "dimension": "metrics",
+      "severity": "error"
+    },
+    {
+      "ruleId": "metrics.vanity",
+      "message": "Vanity metric: \"Positive feedback\" cannot be measured as written.",
+      "line": 39,
+      "evidence": "Positive feedback from stakeholders",
+      "rewrite": ">= [N]% of survey respondents rate it 4 or 5 out of 5 (n >= [n])",
+      "term": "Positive feedback",
+      "dimension": "metrics",
+      "severity": "error"
+    },
+    {
+      "ruleId": "questions.dangling-tbd",
+      "message": "Untracked \"TBD\".",
+      "line": 43,
+      "evidence": "Launch: TBD. Pricing: TBD. Data sources: TBD.",
+      "rewrite": "Move to Open Questions: \"[question]? Owner: @name, decide by [date].\"",
+      "dimension": "questions",
+      "severity": "error"
+    },
+    {
+      "ruleId": "questions.dangling-tbd",
+      "message": "Untracked \"TBD\".",
+      "line": 43,
+      "evidence": "Launch: TBD. Pricing: TBD. Data sources: TBD.",
+      "rewrite": "Move to Open Questions: \"[question]? Owner: @name, decide by [date].\"",
+      "dimension": "questions",
+      "severity": "error"
+    },
+    {
+      "ruleId": "questions.dangling-tbd",
+      "message": "Untracked \"TBD\".",
+      "line": 43,
+      "evidence": "Launch: TBD. Pricing: TBD. Data sources: TBD.",
+      "rewrite": "Move to Open Questions: \"[question]? Owner: @name, decide by [date].\"",
+      "dimension": "questions",
+      "severity": "error"
+    },
+    {
+      "ruleId": "metrics.vanity",
+      "message": "Vanity metric: \"delight our users\" cannot be measured as written.",
+      "line": 47,
+      "evidence": "…Ultimately, this is a game-changer that will delight our users and move the needle for the business — and at the end of the day, that is wh…",
+      "rewrite": "CSAT >= 4.5/5 (baseline [x]) measured 30 days after launch",
+      "term": "delight our users",
+      "dimension": "metrics",
+      "severity": "error"
+    },
+    {
+      "ruleId": "slop.buzzwords",
+      "message": "Buzzword \"unlock\": Name the specific capability.",
+      "line": 47,
+      "evidence": "…ll streamline workflows. Furthermore, it will unlock new revenue streams. Moreover, it will foster a culture of curiosity. Ultimately, this…",
+      "rewrite": "Furthermore, it will enable new revenue streams.",
+      "term": "unlock",
+      "dimension": "slop",
+      "severity": "error"
+    },
+    {
+      "ruleId": "slop.buzzwords",
+      "message": "Buzzword \"game-changer\": State the before and after.",
+      "line": 47,
+      "evidence": "…a culture of curiosity. Ultimately, this is a game-changer that will delight our users and move the needle for the business — and at the end…",
+      "rewrite": "Ultimately, this is a [state the measurable change] that will delight our users and move the needle for the business — and at the end of the day, that is what matters most.",
+      "term": "game-changer",
+      "dimension": "slop",
+      "severity": "error"
+    },
+    {
+      "ruleId": "slop.buzzwords",
+      "message": "Buzzword \"streamline\": Count the steps you remove.",
+      "line": 47,
+      "evidence": "…mmitment to innovation. Additionally, it will streamline workflows. Furthermore, it will unlock new revenue streams. Moreover, it will foste…",
+      "rewrite": "Additionally, it will remove [N steps] from workflows.",
+      "term": "streamline",
+      "dimension": "slop",
+      "severity": "error"
+    },
+    {
+      "ruleId": "slop.buzzwords",
+      "message": "Buzzword \"foster\": Plainer verb.",
+      "line": 47,
+      "evidence": "…unlock new revenue streams. Moreover, it will foster a culture of curiosity. Ultimately, this is a game-changer that will delight our users…",
+      "rewrite": "Moreover, it will encourage a culture of curiosity.",
+      "term": "foster",
+      "dimension": "slop",
+      "severity": "error"
+    },
+    {
+      "ruleId": "slop.buzzwords",
+      "message": "Buzzword \"move the needle\": Corporate idiom; state the target.",
+      "line": 47,
+      "evidence": "…s is a game-changer that will delight our users and move the needle for the business — and at the end of the day, that is what matters most.",
+      "rewrite": "Ultimately, this is a game-changer that will delight our users and [state the target] for the business — and at the end of the day, that is what matters most.",
+      "term": "move the needle",
+      "dimension": "slop",
+      "severity": "error"
+    },
+    {
+      "ruleId": "slop.em-dash",
+      "message": "Em dash.",
+      "line": 47,
+      "evidence": "…s is a game-changer that will delight our users and move the needle for the business — and at the end of the day, that is what matters most.",
+      "rewrite": "In conclusion, the Smart Insights Hub is a testament to our commitment to innovation. Additionally, it will streamline workflows. Furthermore, it will unlock new revenue streams. Moreover, it will foster a culture of curiosity. Ultimately, this is a game-changer that will delight our users and move the needle for the business. And at the end of the day, that is what matters most.",
+      "dimension": "slop",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "slop.filler-openers",
+      "message": "Filler opener \"Additionally\".",
+      "line": 47,
+      "evidence": "Additionally, it will streamline workflows.",
+      "rewrite": "It will streamline workflows.",
+      "dimension": "slop",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "slop.filler-openers",
+      "message": "Filler opener \"Furthermore\".",
+      "line": 47,
+      "evidence": "Furthermore, it will unlock new revenue streams.",
+      "rewrite": "It will unlock new revenue streams.",
+      "dimension": "slop",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "slop.filler-openers",
+      "message": "Filler opener \"Moreover\".",
+      "line": 47,
+      "evidence": "Moreover, it will foster a culture of curiosity.",
+      "rewrite": "It will foster a culture of curiosity.",
+      "dimension": "slop",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "slop.filler-openers",
+      "message": "Filler opener \"Ultimately\".",
+      "line": 47,
+      "evidence": "Ultimately, this is a game-changer that will delight our users and move the needle for the business — and at the end of the day, that is wha…",
+      "rewrite": "This is a game-changer that will delight our users and move the needle for the business — and at the end of the day, that is what matters most.",
+      "dimension": "slop",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "slop.phrases",
+      "message": "Cliche: \"at the end of the day\". Delete.",
+      "line": 47,
+      "evidence": "…s is a game-changer that will delight our users and move the needle for the business — and at the end of the day, that is what matters most.",
+      "rewrite": "Ultimately, this is a game-changer that will delight our users and move the needle for the business — and, that is what matters most.",
+      "term": "at the end of the day",
+      "dimension": "slop",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "slop.phrases",
+      "message": "Cliche: \"In conclusion\". PRDs do not need essay endings.",
+      "line": 47,
+      "evidence": "In conclusion, the Smart Insights Hub is a testament to our commitment to innovation. Additionally, it will streamline workflows. Furthermor…",
+      "rewrite": "the Smart Insights Hub is a testament to our commitment to innovation.",
+      "term": "In conclusion",
+      "dimension": "slop",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "slop.phrases",
+      "message": "Cliche: \"a testament to\". Delete.",
+      "line": 47,
+      "evidence": "In conclusion, the Smart Insights Hub is a testament to our commitment to innovation. Additionally, it will streamline workflows. Furthermor…",
+      "rewrite": "In conclusion, the Smart Insights Hub is our commitment to innovation.",
+      "term": "a testament to",
+      "dimension": "slop",
+      "severity": "warning"
+    }
+  ],
+  "textHash": "f12dcbdc",
+  "roast": {
+    "spice": "hot",
+    "headline": "Your PRD uses 'seamless' 9 times and defines success as 'Users love it'.",
+    "lines": [
+      "Line 15: a 58-word sentence. That's not a requirement, that's a hostage situation.",
+      "Zero non-goals. Scope creep wasn't sneaking in; it got a calendar invite.",
+      "No acceptance criteria. 'Done' will be defined as 'merged on a Friday'.",
+      "No data. No sources. Just confidence, which is not the same thing."
+    ],
+    "closer": "Start over. Burn it down and begin with one real user problem."
+  },
+  "fixes": [
+    {
+      "rank": 1,
+      "ruleId": "metrics.vanity",
+      "dimension": "metrics",
+      "dimensionName": "Measurable success metrics",
+      "title": "Vanity / unmeasurable metrics",
+      "impact": 4.8,
+      "why": "Vanity metric: \"Users love it\" cannot be measured as written.",
+      "fix": "Rewrite each vanity phrase as metric + baseline + target + timeframe.",
+      "example": "\"Users love it\" -> \"CSAT >= 4.5/5 (baseline 3.9) from >= 200 responses within 30 days of GA\".",
+      "occurrences": [
+        {
+          "line": 34,
+          "evidence": "Users love it",
+          "rewrite": "CSAT >= 4.5/5 (baseline 3.9) from >= 200 in-app responses within 30 days of GA"
+        },
+        {
+          "line": 36,
+          "evidence": "Increase engagement",
+          "rewrite": "weekly active users of [feature] rise from [baseline]% to [target]% of active accounts within 60 days of launch"
+        },
+        {
+          "line": 37,
+          "evidence": "Improve the user experience",
+          "rewrite": "task completion time for [task] drops from [baseline] s to [target] s (median, n >= 500 sessions) by [date]"
+        },
+        {
+          "line": 38,
+          "evidence": "Drive adoption across the organization",
+          "rewrite": "[target]% of eligible accounts use [feature] at least once within 30 days (baseline: 0%)"
+        },
+        {
+          "line": 39,
+          "evidence": "Positive feedback from stakeholders",
+          "rewrite": ">= [N]% of survey respondents rate it 4 or 5 out of 5 (n >= [n])"
+        },
+        {
+          "line": 47,
+          "evidence": "…Ultimately, this is a game-changer that will delight our users and move the needle for the business — and at the end of the day, that is wh…",
+          "rewrite": "CSAT >= 4.5/5 (baseline [x]) measured 30 days after launch"
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "ruleId": "metrics.numeric-targets",
+      "dimension": "metrics",
+      "dimensionName": "Measurable success metrics",
+      "title": "Numeric targets",
+      "impact": 3.6,
+      "why": "Metric with no number: not a metric, a wish.",
+      "fix": "Every metric needs a target number. \"Increase activation\" -> \"Activation from 22% to 30%\".",
+      "example": "Activation (first invoice imported within 7 days of signup): 22% -> 30%.",
+      "occurrences": [
+        {
+          "line": 34,
+          "evidence": "Users love it",
+          "rewrite": "[Metric name]: [baseline] -> [target] by [date], measured in [source]."
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "ruleId": "scope.non-goals",
+      "dimension": "scope",
+      "dimensionName": "Scope & non-goals",
+      "title": "Explicit non-goals",
+      "impact": 3.6,
+      "why": "No non-goals. Everything is implicitly in scope.",
+      "fix": "List what you are deliberately NOT doing. It prevents scope creep and answers half the review questions.",
+      "example": "## Non-goals\n- No PDF/OCR import in v1\n- No two-way sync with QuickBooks",
+      "occurrences": []
+    },
+    {
+      "rank": 4,
+      "ruleId": "testability.acceptance-criteria",
+      "dimension": "testability",
+      "dimensionName": "Requirements testability",
+      "title": "Acceptance criteria",
+      "impact": 3.6,
+      "why": "No acceptance criteria and no Given/When/Then scenarios.",
+      "fix": "Write acceptance criteria as Given/When/Then for the main flows.",
+      "example": "Given a CSV with 3 rows missing \"amount\"\nWhen the admin clicks Import\nThen 3 rows are flagged and 0 invoices are created for them",
+      "occurrences": []
+    },
+    {
+      "rank": 5,
+      "ruleId": "testability.measurable",
+      "dimension": "testability",
+      "dimensionName": "Requirements testability",
+      "title": "Measurable requirements",
+      "impact": 3.6,
+      "why": "Requirement has no condition, observable outcome, or number.",
+      "fix": "Rewrite each requirement as condition + observable outcome + number.",
+      "example": "\"Import should be fast\" -> \"When a 5,000-row CSV is uploaded, the preview shall render within 3 s (p95).\"",
+      "occurrences": [
+        {
+          "line": 23,
+          "evidence": "Seamless AI-powered dashboards that surface insights effortlessly",
+          "rewrite": "When [condition], seamless AI-powered dashboards that surface insights effortlessly [measurable threshold, e.g. within 2 s / 100% of items]."
+        },
+        {
+          "line": 24,
+          "evidence": "Robust natural language querying, etc.",
+          "rewrite": "When [condition], robust natural language querying, etc [measurable threshold, e.g. within 2 s / 100% of items]."
+        },
+        {
+          "line": 25,
+          "evidence": "Intuitive, user-friendly, and beautiful visualizations",
+          "rewrite": "When [condition], intuitive, user-friendly, and beautiful visualizations [measurable threshold, e.g. within 2 s / 100% of items]."
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "ruleId": "testability.vague-adjectives",
+      "dimension": "testability",
+      "dimensionName": "Requirements testability",
+      "title": "Vague adjectives in requirements",
+      "impact": 3.6,
+      "why": "Untestable adjective \"effortlessly\" in a requirement.",
+      "fix": "Replace each adjective with the threshold a tester would check.",
+      "example": "\"fast\" -> \"p95 < 300 ms\"; \"intuitive\" -> \"4 of 5 test users finish unaided\".",
+      "occurrences": [
+        {
+          "line": 23,
+          "evidence": "Seamless AI-powered dashboards that surface insights effortlessly",
+          "rewrite": "Seamless AI-powered dashboards that surface insights [N]% of first-time users finish unaided"
+        },
+        {
+          "line": 23,
+          "evidence": "Seamless AI-powered dashboards that surface insights effortlessly",
+          "rewrite": "[in N steps] AI-powered dashboards that surface insights effortlessly"
+        },
+        {
+          "line": 24,
+          "evidence": "Robust natural language querying, etc.",
+          "rewrite": "99.9% monthly availability natural language querying, etc."
+        },
+        {
+          "line": 25,
+          "evidence": "Intuitive, user-friendly, and beautiful visualizations",
+          "rewrite": "[N]% task success in a 5-user usability test, [N]% task success in a 5-user usability test, and beautiful visualizations"
+        },
+        {
+          "line": 25,
+          "evidence": "Intuitive, user-friendly, and beautiful visualizations",
+          "rewrite": "[N]% task success in a 5-user usability test, [N]% task success in a 5-user usability test, and beautiful visualizations"
+        },
+        {
+          "line": 25,
+          "evidence": "Intuitive, user-friendly, and beautiful visualizations",
+          "rewrite": "Intuitive, user-friendly, and [matches design spec X] visualizations"
+        }
+      ]
+    },
+    {
+      "rank": 7,
+      "ruleId": "evidence.data-points",
+      "dimension": "evidence",
+      "dimensionName": "Evidence & sources",
+      "title": "Quantitative data points",
+      "impact": 3.2,
+      "why": "Only 0 quantitative data points in the whole document.",
+      "fix": "Back the problem and the bet with data: volumes, rates, costs, sample sizes.",
+      "example": "412 support tickets in Q3 mention \"export\" (Zendesk tag export-fail).",
+      "occurrences": []
+    },
+    {
+      "rank": 8,
+      "ruleId": "slop.buzzwords",
+      "dimension": "slop",
+      "dimensionName": "AI-slop tells",
+      "title": "Buzzword density",
+      "impact": 2.8,
+      "why": "Buzzword \"seamless\": Name the friction you remove and measure it.",
+      "fix": "Replace each buzzword with the concrete, measurable thing it stands for.",
+      "example": "\"A seamless, robust onboarding\" -> \"Onboarding in 3 steps; resumes after a dropped connection.\"",
+      "occurrences": [
+        {
+          "line": 5,
+          "evidence": "…'s fast-paced digital landscape, teams need a seamless, robust, and intuitive way to unlock the full potential of their data. The Smart Insi…",
+          "rewrite": "In today's fast-paced digital landscape, teams need a [in N steps / under N seconds], robust, and intuitive way to unlock the full potential of their data."
+        },
+        {
+          "line": 5,
+          "evidence": "…ced digital landscape, teams need a seamless, robust, and intuitive way to unlock the full potential of their data. The Smart Insights Hub i…",
+          "rewrite": "In today's fast-paced digital landscape, teams need a seamless, [recovers from X within N s], and intuitive way to unlock the full potential of their data."
+        },
+        {
+          "line": 5,
+          "evidence": "…tionize how users interact with information — empowering them to make data-driven decisions with unprecedented speed, clarity, and confidenc…",
+          "rewrite": "The Smart Insights Hub is a cutting-edge, AI-powered solution that will revolutionize how users interact with information — enabling them to make data-driven decisions with unprecedented speed, clarity, and confidence."
+        },
+        {
+          "line": 5,
+          "evidence": "…need a seamless, robust, and intuitive way to unlock the full potential of their data. The Smart Insights Hub is a cutting-edge, AI-powered…",
+          "rewrite": "In today's fast-paced digital landscape, teams need a seamless, robust, and intuitive way to enable the full potential of their data."
+        },
+        {
+          "line": 5,
+          "evidence": "…al of their data. The Smart Insights Hub is a cutting-edge, AI-powered solution that will revolutionize how users interact with information…",
+          "rewrite": "The Smart Insights Hub is a [name the technique], AI-powered solution that will revolutionize how users interact with information — empowering them to make data-driven decisions with unprecedented speed, clarity, and confidence."
+        },
+        {
+          "line": 5,
+          "evidence": "…a cutting-edge, AI-powered solution that will revolutionize how users interact with information — empowering them to make data-driven decisi…",
+          "rewrite": "The Smart Insights Hub is a cutting-edge, AI-powered solution that will change how users interact with information — empowering them to make data-driven decisions with unprecedented speed, clarity, and confidence."
+        }
+      ]
+    },
+    {
+      "rank": 9,
+      "ruleId": "evidence.sources",
+      "dimension": "evidence",
+      "dimensionName": "Evidence & sources",
+      "title": "Cited sources",
+      "impact": 2.4,
+      "why": "No sources cited: no links, dashboards, or sample sizes.",
+      "fix": "Cite where each number came from: a link, a dashboard name, a survey with n=.",
+      "example": "Source: Looker \"Activation funnel\" dashboard, Aug-Oct 2026.",
+      "occurrences": []
+    },
+    {
+      "rank": 10,
+      "ruleId": "evidence.research",
+      "dimension": "evidence",
+      "dimensionName": "Evidence & sources",
+      "title": "User research",
+      "impact": 2.4,
+      "why": "No user research referenced: no interviews, surveys, tickets, or tests.",
+      "fix": "Reference the research behind the bet, even if it is five customer calls.",
+      "example": "In 9 of 12 churn interviews, admins named \"manual invoice entry\" as a top-3 pain.",
+      "occurrences": []
+    },
+    {
+      "rank": 11,
+      "ruleId": "evidence.unsupported-claims",
+      "dimension": "evidence",
+      "dimensionName": "Evidence & sources",
+      "title": "Unsupported claims",
+      "impact": 2.4,
+      "why": "Unsupported claim: \"Users want\" with no data or source.",
+      "fix": "Replace each claim with the evidence, or move it to Assumptions to validate.",
+      "example": "\"Users want dark mode\" -> \"Dark mode is the #2 request on our feedback board (318 votes).\"",
+      "occurrences": [
+        {
+          "line": 11,
+          "evidence": "…workflows and seamlessly connects every team. Users want smarter tools. Everyone knows that the market demands AI. Studies show that teams t…",
+          "rewrite": "Replace \"Users want\" with the evidence (count, quote, link) or move it to Assumptions."
+        },
+        {
+          "line": 11,
+          "evidence": "…that teams that leverage AI are more productive, and it is clear that our customers are asking for this — obviously, the time to act is now.",
+          "rewrite": "Replace \"customers are asking for\" with the evidence (count, quote, link) or move it to Assumptions."
+        },
+        {
+          "line": 11,
+          "evidence": "…s. Everyone knows that the market demands AI. Studies show that teams that leverage AI are more productive, and it is clear that our custome…",
+          "rewrite": "Replace \"Studies show\" with the evidence (count, quote, link) or move it to Assumptions."
+        },
+        {
+          "line": 11,
+          "evidence": "…that teams that leverage AI are more productive, and it is clear that our customers are asking for this — obviously, the time to act is now.",
+          "rewrite": "Replace \"it is clear that\" with the evidence (count, quote, link) or move it to Assumptions."
+        },
+        {
+          "line": 11,
+          "evidence": "…onnects every team. Users want smarter tools. Everyone knows that the market demands AI. Studies show that teams that leverage AI are more p…",
+          "rewrite": "Replace \"Everyone knows\" with the evidence (count, quote, link) or move it to Assumptions."
+        },
+        {
+          "line": 11,
+          "evidence": "…that teams that leverage AI are more productive, and it is clear that our customers are asking for this — obviously, the time to act is now.",
+          "rewrite": "Replace \"obviously\" with the evidence (count, quote, link) or move it to Assumptions."
+        }
+      ]
+    },
+    {
+      "rank": 12,
+      "ruleId": "metrics.baseline",
+      "dimension": "metrics",
+      "dimensionName": "Measurable success metrics",
+      "title": "Baselines",
+      "impact": 2.4,
+      "why": "No baselines: targets have nothing to be compared to.",
+      "fix": "Give the current value so the target means something.",
+      "example": "Median time-to-first-invoice: 3.2 days today -> under 1 day.",
+      "occurrences": []
+    },
+    {
+      "rank": 13,
+      "ruleId": "metrics.timeframe",
+      "dimension": "metrics",
+      "dimensionName": "Measurable success metrics",
+      "title": "Timeframes",
+      "impact": 2.4,
+      "why": "Metrics have no timeframe: \"eventually\" is not a date.",
+      "fix": "Say when you will measure: \"within 60 days of GA\", \"by end of Q2\".",
+      "example": "... measured 30 and 90 days after GA.",
+      "occurrences": []
+    },
+    {
+      "rank": 14,
+      "ruleId": "testability.nfr",
+      "dimension": "testability",
+      "dimensionName": "Requirements testability",
+      "title": "Non-functional requirements",
+      "impact": 2.4,
+      "why": "No non-functional requirements (performance, availability, accessibility, security).",
+      "fix": "Add numbered non-functional requirements: performance, availability, accessibility, security.",
+      "example": "NFR1: Preview renders within 3 s (p95) for files up to 5,000 rows. NFR2: Meets WCAG 2.2 AA.",
+      "occurrences": []
+    },
+    {
+      "rank": 15,
+      "ruleId": "edge.section",
+      "dimension": "edge",
+      "dimensionName": "Edge cases & unhappy paths",
+      "title": "Edge case section",
+      "impact": 2.4,
+      "why": "No Edge Cases / Error Handling section. Happy path only.",
+      "fix": "Add an \"Edge cases & errors\" section. Engineers will find these cases anyway, later and more expensively.",
+      "example": "## Edge cases\n| Case | Behaviour |\n| File > 10 MB | Reject with \"File too large (max 10 MB)\" |",
+      "occurrences": []
+    },
+    {
+      "rank": 16,
+      "ruleId": "edge.unhappy-paths",
+      "dimension": "edge",
+      "dimensionName": "Edge cases & unhappy paths",
+      "title": "Unhappy-path coverage",
+      "impact": 2.4,
+      "why": "No failure modes considered: no errors, timeouts, permissions, or invalid input.",
+      "fix": "Walk the flow and ask at each step: invalid input? no permission? timeout? duplicate? partial failure?",
+      "example": "If the upload times out after 30 s, show \"Upload interrupted\" with Retry; no partial invoices are created.",
+      "occurrences": []
+    },
+    {
+      "rank": 17,
+      "ruleId": "risks.section",
+      "dimension": "risks",
+      "dimensionName": "Risks, dependencies & assumptions",
+      "title": "Risks section",
+      "impact": 2.4,
+      "why": "No Risks / Assumptions / Dependencies section.",
+      "fix": "Add a \"Risks & assumptions\" section. A PRD with zero risks is a PRD nobody has thought about.",
+      "example": "## Risks\n| Risk | Likelihood | Mitigation |\n| Suppliers use non-standard date formats | High | Detect format per column; manual override |",
+      "occurrences": []
+    },
+    {
+      "rank": 18,
+      "ruleId": "risks.mitigation",
+      "dimension": "risks",
+      "dimensionName": "Risks, dependencies & assumptions",
+      "title": "Mitigations",
+      "impact": 2.4,
+      "why": "No mitigations or fallbacks anywhere.",
+      "fix": "Give every risk a mitigation or an early signal you will watch.",
+      "example": "Mitigation: ship behind a flag; kill switch reverts to manual entry within 5 minutes.",
+      "occurrences": []
+    },
+    {
+      "rank": 19,
+      "ruleId": "rollout.staged",
+      "dimension": "rollout",
+      "dimensionName": "Rollout & measurement plan",
+      "title": "Staged rollout",
+      "impact": 2.1,
+      "why": "Big-bang launch: no flag, beta, or staged ramp.",
+      "fix": "Stage the launch: flag, internal, beta / design partners, % ramp, GA.",
+      "example": "Behind flag import_v2; internal week 1; 10% of accounts week 2; GA after 2 weeks with error rate < 1%.",
+      "occurrences": []
+    },
+    {
+      "rank": 20,
+      "ruleId": "problem.quantified",
+      "dimension": "problem",
+      "dimensionName": "Problem clarity",
+      "title": "Quantifies the cost",
+      "impact": 2,
+      "why": "The problem has no numbers: no cost, frequency, or size of pain.",
+      "fix": "Put a number on the pain: hours lost, tickets per week, revenue at risk, drop-off rate.",
+      "example": "... 31% of trial users abandon setup at the CSV import step (Mixpanel, last 90 days).",
+      "occurrences": []
+    },
+    {
+      "rank": 21,
+      "ruleId": "problem.not-solution",
+      "dimension": "problem",
+      "dimensionName": "Problem clarity",
+      "title": "Problem before solution",
+      "impact": 2,
+      "why": "The problem statement opens with the solution.",
+      "fix": "Lead with the user pain; move \"we will build X\" to the Solution section.",
+      "example": "Problem: \"Admins cannot see who changed a permission\" (not \"We will build an audit log\").",
+      "occurrences": [
+        {
+          "line": 11,
+          "evidence": "We will build an intelligent insights layer that seamlessly integrates with existing workflows and seamlessly connects every team.",
+          "rewrite": "Start with the pain: \"[Role] cannot [job] because [cause], costing [number].\""
+        }
+      ]
+    },
+    {
+      "rank": 22,
+      "ruleId": "questions.section",
+      "dimension": "questions",
+      "dimensionName": "Open questions & decisions",
+      "title": "Open questions section",
+      "impact": 2,
+      "why": "No Open Questions section. Either everything is decided, or nothing is tracked.",
+      "fix": "Add an \"Open questions\" section. Honest unknowns build more trust than false certainty.",
+      "example": "## Open questions\n| Question | Owner | Due |\n| Do we support multi-currency invoices in v1? | @sam | Nov 20 |",
+      "occurrences": []
+    },
+    {
+      "rank": 23,
+      "ruleId": "scope.phasing",
+      "dimension": "scope",
+      "dimensionName": "Scope & non-goals",
+      "title": "Phasing",
+      "impact": 1.8,
+      "why": "No phasing: no MVP, v1/v2, or fast-follow split.",
+      "fix": "Split must-haves from later: v1, v2, fast-follow.",
+      "example": "Phase 2 (fast-follow): saved mapping templates shared across a workspace.",
+      "occurrences": []
+    },
+    {
+      "rank": 24,
+      "ruleId": "persona.jtbd",
+      "dimension": "persona",
+      "dimensionName": "Target user / persona",
+      "title": "Job to be done",
+      "impact": 1.6,
+      "why": "The user's job / goal is never stated.",
+      "fix": "State the job in the user's words: \"When [situation], I want to [motivation], so I can [outcome].\"",
+      "example": "When I close the books at month-end, I want supplier invoices already coded, so I can finish in one day.",
+      "occurrences": []
+    },
+    {
+      "rank": 25,
+      "ruleId": "persona.not-everyone",
+      "dimension": "persona",
+      "dimensionName": "Target user / persona",
+      "title": "Not \"everyone\"",
+      "impact": 1.6,
+      "why": "Target audience is \"Everyone\".",
+      "fix": "Pick a primary segment. \"All users\" means nobody is designing for anyone.",
+      "example": "Primary: new workspace owners in their first 14 days. Secondary: invited members.",
+      "occurrences": [
+        {
+          "line": 11,
+          "evidence": "…onnects every team. Users want smarter tools. Everyone knows that the market demands AI. Studies show that teams that leverage AI are more p…",
+          "rewrite": "Replace \"Everyone\" with a named segment, e.g. \"admins at 50-500 seat accounts\"."
+        },
+        {
+          "line": 15,
+          "evidence": "Our vision is to empower every user to harness the power of AI. By fostering synergy between human intuition and machine intelligence, we wi…",
+          "rewrite": "Replace \"every user\" with a named segment, e.g. \"admins at 50-500 seat accounts\"."
+        },
+        {
+          "line": 19,
+          "evidence": "All users. The Smart Insights Hub is designed for everyone, from beginners to power users, across all industries and company sizes.",
+          "rewrite": "Replace \"All users\" with a named segment, e.g. \"admins at 50-500 seat accounts\"."
+        },
+        {
+          "line": 19,
+          "evidence": "All users. The Smart Insights Hub is designed for everyone, from beginners to power users, across all industries and company sizes.",
+          "rewrite": "Replace \"everyone\" with a named segment, e.g. \"admins at 50-500 seat accounts\"."
+        }
+      ]
+    },
+    {
+      "rank": 26,
+      "ruleId": "edge.empty-loading",
+      "dimension": "edge",
+      "dimensionName": "Edge cases & unhappy paths",
+      "title": "Empty / loading / first-run states",
+      "impact": 1.6,
+      "why": "No empty, loading, or first-run states specified.",
+      "fix": "Specify empty, loading and first-run states for every new screen.",
+      "example": "Empty state: \"No imports yet\" with a sample CSV download link.",
+      "occurrences": []
+    },
+    {
+      "rank": 27,
+      "ruleId": "edge.limits",
+      "dimension": "edge",
+      "dimensionName": "Edge cases & unhappy paths",
+      "title": "Numeric limits",
+      "impact": 1.6,
+      "why": "No numeric limits (max size, max items, rate limits).",
+      "fix": "Put numbers on the boundaries: max file size, max rows, max items, min length.",
+      "example": "Max 5,000 rows and 10 MB per file; at most 3 concurrent imports per workspace.",
+      "occurrences": []
+    },
+    {
+      "rank": 28,
+      "ruleId": "risks.dependencies",
+      "dimension": "risks",
+      "dimensionName": "Risks, dependencies & assumptions",
+      "title": "Dependencies",
+      "impact": 1.6,
+      "why": "No dependencies named: no teams, services, or vendors.",
+      "fix": "List the teams, services and vendors this depends on, with an owner for each.",
+      "example": "Depends on: Payments team exposing the /suppliers API by Oct 15 (owner: @dana).",
+      "occurrences": []
+    },
+    {
+      "rank": 29,
+      "ruleId": "risks.assumptions",
+      "dimension": "risks",
+      "dimensionName": "Risks, dependencies & assumptions",
+      "title": "Assumptions",
+      "impact": 1.6,
+      "why": "No assumptions stated. Every PRD has them; this one hides them.",
+      "fix": "Write down what must be true for this to work, and how you will check it.",
+      "example": "Assumption: 80% of supplier CSVs use one of 6 known layouts (validate with 50 sample files before build).",
+      "occurrences": []
+    },
+    {
+      "rank": 30,
+      "ruleId": "questions.items",
+      "dimension": "questions",
+      "dimensionName": "Open questions & decisions",
+      "title": "Listed questions",
+      "impact": 1.5,
+      "why": "Items in the questions section (list/table rows or lines ending in \"?\"). >= 2 = 3, 1 = 1.5.",
+      "fix": "List each open question as its own item.",
+      "example": "- Should rejected rows be downloadable as a CSV?",
+      "occurrences": []
+    },
+    {
+      "rank": 31,
+      "ruleId": "questions.dangling-tbd",
+      "dimension": "questions",
+      "dimensionName": "Open questions & decisions",
+      "title": "Dangling TBDs",
+      "impact": 1.5,
+      "why": "Untracked \"TBD\".",
+      "fix": "Move each TBD into Open Questions with an owner, or resolve it.",
+      "example": "\"Pricing: TBD\" -> Open question: \"Is import included in the Starter plan? Owner: @lee, by Dec 1.\"",
+      "occurrences": [
+        {
+          "line": 43,
+          "evidence": "Launch: TBD. Pricing: TBD. Data sources: TBD.",
+          "rewrite": "Move to Open Questions: \"[question]? Owner: @name, decide by [date].\""
+        },
+        {
+          "line": 43,
+          "evidence": "Launch: TBD. Pricing: TBD. Data sources: TBD.",
+          "rewrite": "Move to Open Questions: \"[question]? Owner: @name, decide by [date].\""
+        },
+        {
+          "line": 43,
+          "evidence": "Launch: TBD. Pricing: TBD. Data sources: TBD.",
+          "rewrite": "Move to Open Questions: \"[question]? Owner: @name, decide by [date].\""
+        }
+      ]
+    },
+    {
+      "rank": 32,
+      "ruleId": "scope.unbounded",
+      "dimension": "scope",
+      "dimensionName": "Scope & non-goals",
+      "title": "Unbounded scope words",
+      "impact": 1.4,
+      "why": "Open-ended scope: \"etc.\".",
+      "fix": "Finish the list. \"etc.\" hides scope that someone will have to build.",
+      "example": "\"Supports CSV, Excel, etc.\" -> \"Supports CSV and TSV. Excel is a non-goal for v1.\"",
+      "occurrences": [
+        {
+          "line": 24,
+          "evidence": "Robust natural language querying, etc.",
+          "rewrite": "Replace \"etc.\" with the complete list, and move the rest to Non-goals."
+        },
+        {
+          "line": 28,
+          "evidence": "Holistic reporting across various data sources and more",
+          "rewrite": "Replace \"various\" with the complete list, and move the rest to Non-goals."
+        },
+        {
+          "line": 28,
+          "evidence": "Holistic reporting across various data sources and more",
+          "rewrite": "Replace \"and more\" with the complete list, and move the rest to Non-goals."
+        }
+      ]
+    },
+    {
+      "rank": 33,
+      "ruleId": "rollout.measurement",
+      "dimension": "rollout",
+      "dimensionName": "Rollout & measurement plan",
+      "title": "Post-launch measurement",
+      "impact": 1.4,
+      "why": "No instrumentation or post-launch readout plan.",
+      "fix": "Say which events you will instrument, where the dashboard lives, and when the readout happens.",
+      "example": "Events: import_started, import_completed, import_failed. Readout 30 days after GA.",
+      "occurrences": []
+    },
+    {
+      "rank": 34,
+      "ruleId": "rollout.dates-owners",
+      "dimension": "rollout",
+      "dimensionName": "Rollout & measurement plan",
+      "title": "Dates & owners",
+      "impact": 1.4,
+      "why": "No dates or owners on the plan.",
+      "fix": "Attach dates and a named owner (DRI) to each milestone.",
+      "example": "Beta: 2027-01-12 (DRI: @priya). GA: 2027-02-02.",
+      "occurrences": []
+    },
+    {
+      "rank": 35,
+      "ruleId": "slop.phrases",
+      "dimension": "slop",
+      "dimensionName": "AI-slop tells",
+      "title": "Cliche phrases",
+      "impact": 1.4,
+      "why": "Cliche: \"In today's fast-paced\". Delete the throat-clearing opener.",
+      "fix": "Delete throat-clearing phrases; start with the point.",
+      "example": "\"In today's fast-paced world, teams need...\" -> \"Teams lose 2 hours a week to...\"",
+      "occurrences": [
+        {
+          "line": 5,
+          "evidence": "In today's fast-paced digital landscape, teams need a seamless, robust, and intuitive way to unlock the full potential of their data. The Sm…",
+          "rewrite": "digital landscape, teams need a seamless, robust, and intuitive way to unlock the full potential of their data."
+        },
+        {
+          "line": 5,
+          "evidence": "…need a seamless, robust, and intuitive way to unlock the full potential of their data. The Smart Insights Hub is a cutting-edge, AI-powered…",
+          "rewrite": "In today's fast-paced digital landscape, teams need a seamless, robust, and intuitive way to [state the outcome] of their data."
+        },
+        {
+          "line": 7,
+          "evidence": "…ts seamlessly across the entire user journey. It's important to note that this initiative represents a paradigm shift in how we think about…",
+          "rewrite": "that this initiative represents a paradigm shift in how we think about analytics — not just a feature, but a holistic ecosystem."
+        },
+        {
+          "line": 15,
+          "evidence": "…our comprehensive platform strategy and, arguably, a key differentiator in the ever-evolving competitive landscape that we operate in today.",
+          "rewrite": "By fostering synergy between human intuition and machine intelligence, we will elevate the user experience to the next level and create a truly delightful, frictionless, and transformative experience that users love — one that will potentially become a cornerstone of our comprehensive platform strategy and, arguably, a key differentiator in the competitive landscape that we operate in today."
+        },
+        {
+          "line": 15,
+          "evidence": "…lligence, we will elevate the user experience to the next level and create a truly delightful, frictionless, and transformative experience t…",
+          "rewrite": "By fostering synergy between human intuition and machine intelligence, we will elevate the user experience [state the target] and create a truly delightful, frictionless, and transformative experience that users love — one that will potentially become a cornerstone of our comprehensive platform strategy and, arguably, a key differentiator in the ever-evolving competitive landscape that we operate in today."
+        },
+        {
+          "line": 47,
+          "evidence": "…s is a game-changer that will delight our users and move the needle for the business — and at the end of the day, that is what matters most.",
+          "rewrite": "Ultimately, this is a game-changer that will delight our users and move the needle for the business — and, that is what matters most."
+        }
+      ]
+    },
+    {
+      "rank": 36,
+      "ruleId": "persona.specific",
+      "dimension": "persona",
+      "dimensionName": "Target user / persona",
+      "title": "Specific segment",
+      "impact": 1.2,
+      "why": "A role is named but never qualified (size, plan, context, count).",
+      "fix": "Qualify the role: company size, plan, frequency, context, or count of accounts.",
+      "example": "Ops managers at multi-location restaurants (3+ sites) who build weekly staff rotas.",
+      "occurrences": [
+        {
+          "line": 19,
+          "evidence": "All users. The Smart Insights Hub is designed for everyone, from beginners to power users, across all industries and company sizes."
+        }
+      ]
+    },
+    {
+      "rank": 37,
+      "ruleId": "metrics.guardrail",
+      "dimension": "metrics",
+      "dimensionName": "Measurable success metrics",
+      "title": "Guardrail metric",
+      "impact": 1.2,
+      "why": "No guardrail metric.",
+      "fix": "Add a guardrail so the team cannot win the metric by breaking something else.",
+      "example": "Guardrail: support tickets tagged \"import\" must not increase above 30/week.",
+      "occurrences": []
+    },
+    {
+      "rank": 38,
+      "ruleId": "testability.ids",
+      "dimension": "testability",
+      "dimensionName": "Requirements testability",
+      "title": "Requirement IDs",
+      "impact": 1.2,
+      "why": "Requirements have no IDs to reference in tickets and tests.",
+      "fix": "Number requirements so tickets, tests and reviews can refer to them.",
+      "example": "R3, FR-12, US-4",
+      "occurrences": []
+    },
+    {
+      "rank": 39,
+      "ruleId": "testability.weak-modals",
+      "dimension": "testability",
+      "dimensionName": "Requirements testability",
+      "title": "Weak modal verbs",
+      "impact": 1.2,
+      "why": "Weak modal \"should\" makes the obligation ambiguous.",
+      "fix": "Use \"shall\"/\"must\" for requirements; move \"may/could\" items to Open Questions or Later.",
+      "example": "\"The user could filter by date\" -> \"The list shall support filtering by created date.\"",
+      "occurrences": [
+        {
+          "line": 29,
+          "evidence": "The system should be fast and easy to use",
+          "rewrite": "The system shall be fast and easy to use"
+        },
+        {
+          "line": 30,
+          "evidence": "Insights should be accurate and appropriate for each user",
+          "rewrite": "Insights shall be accurate and appropriate for each user"
+        }
+      ]
+    },
+    {
+      "rank": 40,
+      "ruleId": "problem.who",
+      "dimension": "problem",
+      "dimensionName": "Problem clarity",
+      "title": "Names who has the problem",
+      "impact": 1,
+      "why": "The problem only mentions generic \"team\". Which users?",
+      "fix": "Name the person who feels the pain, with a qualifier (segment, size, context).",
+      "example": "Support agents handling more than 40 tickets a day ...",
+      "occurrences": [
+        {
+          "line": 11,
+          "evidence": "…sting workflows and seamlessly connects every team. Users want smarter tools. Everyone knows that the market demands AI. Studies show that t…"
+        }
+      ]
+    },
+    {
+      "rank": 41,
+      "ruleId": "questions.owners",
+      "dimension": "questions",
+      "dimensionName": "Open questions & decisions",
+      "title": "Owners or due dates",
+      "impact": 1,
+      "why": "Questions carry an owner or due date (owner, @handle, \"by <date>\", due, decided) = 2.",
+      "fix": "Give each question an owner and a due date, or it will still be open at launch.",
+      "example": "- Multi-currency in v1? Owner: @sam, decide by Nov 20.",
+      "occurrences": []
+    },
+    {
+      "rank": 42,
+      "ruleId": "scope.explicit-cut",
+      "dimension": "scope",
+      "dimensionName": "Scope & non-goals",
+      "title": "Something was cut",
+      "impact": 0.9,
+      "why": "Nothing is shown as cut or deferred.",
+      "fix": "Show the trade-off: name one thing you deliberately cut and why.",
+      "example": "Deferred: Excel (.xlsx) upload, because 92% of uploads in the beta were CSV.",
+      "occurrences": []
+    },
+    {
+      "rank": 43,
+      "ruleId": "slop.em-dash",
+      "dimension": "slop",
+      "dimensionName": "AI-slop tells",
+      "title": "Em-dash density",
+      "impact": 0.7,
+      "why": "Em dash.",
+      "fix": "Use full stops and commas. Heavy em-dash use is a strong generated-text tell.",
+      "example": "\"Fast — and reliable — imports\" -> \"Imports finish in under 3 s.\"",
+      "occurrences": [
+        {
+          "line": 5,
+          "evidence": "…lutionize how users interact with information — empowering them to make data-driven decisions with unprecedented speed, clarity, and confide…",
+          "rewrite": "In today's fast-paced digital landscape, teams need a seamless, robust, and intuitive way to unlock the full potential of their data. The Smart Insights Hub is a cutting-edge, AI-powered solution that will revolutionize how users interact with information. Empowering them to make data-driven decisions with unprecedented speed, clarity, and confidence."
+        },
+        {
+          "line": 7,
+          "evidence": "…ant to note that this initiative represents a paradigm shift in how we think about analytics — not just a feature, but a holistic ecosystem.",
+          "rewrite": "This game-changing feature will leverage state-of-the-art machine learning to deliver actionable insights seamlessly across the entire user journey. It's important to note that this initiative represents a paradigm shift in how we think about analytics. Not just a feature, but a holistic ecosystem."
+        },
+        {
+          "line": 11,
+          "evidence": "…that teams that leverage AI are more productive, and it is clear that our customers are asking for this — obviously, the time to act is now.",
+          "rewrite": "We will build an intelligent insights layer that seamlessly integrates with existing workflows and seamlessly connects every team. Users want smarter tools. Everyone knows that the market demands AI. Studies show that teams that leverage AI are more productive, and it is clear that our customers are asking for this. Obviously, the time to act is now."
+        },
+        {
+          "line": 15,
+          "evidence": "…and transformative experience that users love — one that will potentially become a cornerstone of our comprehensive platform strategy and, a…",
+          "rewrite": "Our vision is to empower every user to harness the power of AI. By fostering synergy between human intuition and machine intelligence, we will elevate the user experience to the next level and create a truly delightful, frictionless, and transformative experience that users love. One that will potentially become a cornerstone of our comprehensive platform strategy and, arguably, a key differentiator in the ever-evolving competitive landscape that we operate in today."
+        },
+        {
+          "line": 47,
+          "evidence": "…s is a game-changer that will delight our users and move the needle for the business — and at the end of the day, that is what matters most.",
+          "rewrite": "In conclusion, the Smart Insights Hub is a testament to our commitment to innovation. Additionally, it will streamline workflows. Furthermore, it will unlock new revenue streams. Moreover, it will foster a culture of curiosity. Ultimately, this is a game-changer that will delight our users and move the needle for the business. And at the end of the day, that is what matters most."
+        }
+      ]
+    },
+    {
+      "rank": 44,
+      "ruleId": "slop.triplets",
+      "dimension": "slop",
+      "dimensionName": "AI-slop tells",
+      "title": "Triplet lists",
+      "impact": 0.7,
+      "why": "Triplet: \"seamless, robust, and intuitive\".",
+      "fix": "Generated prose loves threes. Keep the one item that matters, or make it a real list.",
+      "example": "\"fast, reliable, and scalable\" -> \"p95 < 300 ms\"",
+      "occurrences": [
+        {
+          "line": 5,
+          "evidence": "…'s fast-paced digital landscape, teams need a seamless, robust, and intuitive way to unlock the full potential of their data. The Smart Insi…",
+          "rewrite": "Keep the one adjective you can measure, and give it a number."
+        },
+        {
+          "line": 5,
+          "evidence": "…onize how users interact with information — empowering them to make data-driven decisions with unprecedented speed, clarity, and confidence.",
+          "rewrite": "Keep the one adjective you can measure, and give it a number."
+        },
+        {
+          "line": 15,
+          "evidence": "…perience to the next level and create a truly delightful, frictionless, and transformative experience that users love — one that will potent…",
+          "rewrite": "Keep the one adjective you can measure, and give it a number."
+        },
+        {
+          "line": 25,
+          "evidence": "Intuitive, user-friendly, and beautiful visualizations",
+          "rewrite": "Keep the one adjective you can measure, and give it a number."
+        },
+        {
+          "line": 26,
+          "evidence": "Smart alerts that are fast, reliable, and scalable, delivered seamlessly",
+          "rewrite": "Keep the one adjective you can measure, and give it a number."
+        }
+      ]
+    },
+    {
+      "rank": 45,
+      "ruleId": "slop.filler-openers",
+      "dimension": "slop",
+      "dimensionName": "AI-slop tells",
+      "title": "Filler openers",
+      "impact": 0.7,
+      "why": "Filler opener \"Additionally\".",
+      "fix": "Delete the connective; the sentence works without it.",
+      "example": "\"Additionally, users can export\" -> \"Users can export\"",
+      "occurrences": [
+        {
+          "line": 47,
+          "evidence": "Additionally, it will streamline workflows.",
+          "rewrite": "It will streamline workflows."
+        },
+        {
+          "line": 47,
+          "evidence": "Furthermore, it will unlock new revenue streams.",
+          "rewrite": "It will unlock new revenue streams."
+        },
+        {
+          "line": 47,
+          "evidence": "Moreover, it will foster a culture of curiosity.",
+          "rewrite": "It will foster a culture of curiosity."
+        },
+        {
+          "line": 47,
+          "evidence": "Ultimately, this is a game-changer that will delight our users and move the needle for the business — and at the end of the day, that is wha…",
+          "rewrite": "This is a game-changer that will delight our users and move the needle for the business — and at the end of the day, that is what matters most."
+        }
+      ]
+    },
+    {
+      "rank": 46,
+      "ruleId": "readability.length",
+      "dimension": "readability",
+      "dimensionName": "Readability & length",
+      "title": "Length",
+      "impact": 0.6,
+      "why": "Only 414 words: too short to specify a feature.",
+      "fix": "Aim for 500-3,500 words. Cut repetition; link out to research instead of pasting it.",
+      "example": "Move the competitive teardown to an appendix link.",
+      "occurrences": []
+    },
+    {
+      "rank": 47,
+      "ruleId": "questions.decision-log",
+      "dimension": "questions",
+      "dimensionName": "Open questions & decisions",
+      "title": "Decisions & alternatives",
+      "impact": 0.5,
+      "why": "No decisions or alternatives recorded.",
+      "fix": "Record the main decision and the alternative you rejected, with one line of why.",
+      "example": "Decision: build a CSV importer, not an email-forwarding parser (rejected: 3x effort, lower accuracy).",
+      "occurrences": []
+    },
+    {
+      "rank": 48,
+      "ruleId": "slop.hedging",
+      "dimension": "slop",
+      "dimensionName": "AI-slop tells",
+      "title": "Hedging",
+      "impact": 0.4,
+      "why": "Hedge: \"potentially\". Commit or remove.",
+      "fix": "Commit, quantify, or move the uncertainty to Open Questions.",
+      "example": "\"This could potentially help reduce churn\" -> \"We expect churn in segment X to fall from 4% to 3% (assumption A2).\"",
+      "occurrences": [
+        {
+          "line": 15,
+          "evidence": "…ve experience that users love — one that will potentially become a cornerstone of our comprehensive platform strategy and, arguably, a key d…",
+          "rewrite": "By fostering synergy between human intuition and machine intelligence, we will elevate the user experience to the next level and create a truly delightful, frictionless, and transformative experience that users love — one that will become a cornerstone of our comprehensive platform strategy and, arguably, a key differentiator in the ever-evolving competitive landscape that we operate in today."
+        },
+        {
+          "line": 15,
+          "evidence": "…e of our comprehensive platform strategy and, arguably, a key differentiator in the ever-evolving competitive landscape that we operate in t…",
+          "rewrite": "By fostering synergy between human intuition and machine intelligence, we will elevate the user experience to the next level and create a truly delightful, frictionless, and transformative experience that users love — one that will potentially become a cornerstone of our comprehensive platform strategy and, a key differentiator in the ever-evolving competitive landscape that we operate in today."
+        }
+      ]
+    },
+    {
+      "rank": 49,
+      "ruleId": "readability.sentence-length",
+      "dimension": "readability",
+      "dimensionName": "Readability & length",
+      "title": "Sentence length",
+      "impact": 0.3,
+      "why": "58-word sentence.",
+      "fix": "Keep sentences under ~20 words. One claim per sentence.",
+      "example": "Split at \"and\", \"which\", or semicolons.",
+      "occurrences": [
+        {
+          "line": 15,
+          "evidence": "By fostering synergy between human intuition and machine intelligence, we will elevate the user experience to the next level and create a tr…",
+          "rewrite": "By fostering synergy between human intuition and machine intelligence, we will elevate the user experience to the next level and create a truly delightful, frictionless. Transformative experience that users love — one that will potentially become a cornerstone of our comprehensive platform strategy and, arguably, a key differentiator in the ever-evolving competitive landscape that we operate in today."
+        }
+      ]
+    }
+  ],
+  "badge": {
+    "label": "PRD score",
+    "message": "18",
+    "color": "red",
+    "url": "https://img.shields.io/badge/PRD%20score-18-red",
+    "markdown": "[![PRD score: 18](https://img.shields.io/badge/PRD%20score-18-red)](https://github.com/yashkkapilesh/prdroast)"
+  }
+}

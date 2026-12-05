@@ -1,0 +1,810 @@
+{
+  "tool": "prdroast",
+  "version": "0.1.0",
+  "mode": "roast",
+  "file": "examples/strong-prd.md",
+  "title": "Bulk CSV Invoice Import",
+  "score": 97,
+  "grade": "A+",
+  "verdict": "Ship it",
+  "stats": {
+    "words": 1228,
+    "sentences": 84,
+    "avgSentenceWords": 14,
+    "headings": 19,
+    "readingMinutes": 5,
+    "lines": 139,
+    "truncated": false
+  },
+  "dimensions": [
+    {
+      "id": "problem",
+      "name": "Problem clarity",
+      "short": "Problem",
+      "weight": 10,
+      "score": 10,
+      "checks": [
+        {
+          "id": "problem.section",
+          "label": "Problem section",
+          "points": 3,
+          "earned": 3,
+          "detail": "\"Problem\" section, 159 words"
+        },
+        {
+          "id": "problem.who",
+          "label": "Names who has the problem",
+          "points": 2,
+          "earned": 2,
+          "detail": "mentions \"admins\""
+        },
+        {
+          "id": "problem.quantified",
+          "label": "Quantifies the cost",
+          "points": 2,
+          "earned": 2,
+          "detail": "line 16 has a number"
+        },
+        {
+          "id": "problem.not-solution",
+          "label": "Problem before solution",
+          "points": 2,
+          "earned": 2
+        },
+        {
+          "id": "problem.current-state",
+          "label": "Describes current state",
+          "points": 1,
+          "earned": 1
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "name": "Evidence & sources",
+      "short": "Evidence",
+      "weight": 8,
+      "score": 10,
+      "checks": [
+        {
+          "id": "evidence.data-points",
+          "label": "Quantitative data points",
+          "points": 4,
+          "earned": 4,
+          "detail": "44 data points",
+          "data": {
+            "count": 44
+          }
+        },
+        {
+          "id": "evidence.sources",
+          "label": "Cited sources",
+          "points": 3,
+          "earned": 3,
+          "detail": "10 lines cite a source"
+        },
+        {
+          "id": "evidence.research",
+          "label": "User research",
+          "points": 3,
+          "earned": 3,
+          "detail": "5 research methods"
+        },
+        {
+          "id": "evidence.unsupported-claims",
+          "label": "Unsupported claims",
+          "points": -3,
+          "earned": 0,
+          "data": {
+            "count": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "persona",
+      "name": "Target user / persona",
+      "short": "Persona",
+      "weight": 8,
+      "score": 10,
+      "checks": [
+        {
+          "id": "persona.section",
+          "label": "User / persona section",
+          "points": 3,
+          "earned": 3,
+          "detail": "\"Target users\""
+        },
+        {
+          "id": "persona.specific",
+          "label": "Specific segment",
+          "points": 3,
+          "earned": 3,
+          "detail": "line 31"
+        },
+        {
+          "id": "persona.jtbd",
+          "label": "Job to be done",
+          "points": 2,
+          "earned": 2
+        },
+        {
+          "id": "persona.not-everyone",
+          "label": "Not \"everyone\"",
+          "points": 2,
+          "earned": 2,
+          "data": {
+            "count": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "metrics",
+      "name": "Measurable success metrics",
+      "short": "Metrics",
+      "weight": 12,
+      "score": 10,
+      "checks": [
+        {
+          "id": "metrics.section",
+          "label": "Success metrics section",
+          "points": 2,
+          "earned": 2,
+          "detail": "\"Goals and success metrics\""
+        },
+        {
+          "id": "metrics.numeric-targets",
+          "label": "Numeric targets",
+          "points": 3,
+          "earned": 3,
+          "detail": "10 numeric metric lines"
+        },
+        {
+          "id": "metrics.baseline",
+          "label": "Baselines",
+          "points": 2,
+          "earned": 2
+        },
+        {
+          "id": "metrics.timeframe",
+          "label": "Timeframes",
+          "points": 2,
+          "earned": 2
+        },
+        {
+          "id": "metrics.guardrail",
+          "label": "Guardrail metric",
+          "points": 1,
+          "earned": 1
+        },
+        {
+          "id": "metrics.vanity",
+          "label": "Vanity / unmeasurable metrics",
+          "points": -4,
+          "earned": 0,
+          "data": {
+            "count": 0,
+            "first": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "name": "Scope & non-goals",
+      "short": "Scope",
+      "weight": 9,
+      "score": 10,
+      "checks": [
+        {
+          "id": "scope.in-scope",
+          "label": "Scope / solution section",
+          "points": 3,
+          "earned": 3,
+          "detail": "\"Scope (v1)\""
+        },
+        {
+          "id": "scope.non-goals",
+          "label": "Explicit non-goals",
+          "points": 4,
+          "earned": 4,
+          "detail": "4 non-goal lines"
+        },
+        {
+          "id": "scope.phasing",
+          "label": "Phasing",
+          "points": 2,
+          "earned": 2
+        },
+        {
+          "id": "scope.explicit-cut",
+          "label": "Something was cut",
+          "points": 1,
+          "earned": 1
+        },
+        {
+          "id": "scope.unbounded",
+          "label": "Unbounded scope words",
+          "points": -2,
+          "earned": 0,
+          "data": {
+            "count": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "testability",
+      "name": "Requirements testability",
+      "short": "Testable",
+      "weight": 12,
+      "score": 8.1,
+      "checks": [
+        {
+          "id": "testability.section",
+          "label": "Requirements section",
+          "points": 1,
+          "earned": 1,
+          "detail": "\"Requirements\""
+        },
+        {
+          "id": "testability.acceptance-criteria",
+          "label": "Acceptance criteria",
+          "points": 3,
+          "earned": 3,
+          "detail": "4 Given/When/Then, 9 AC items"
+        },
+        {
+          "id": "testability.ids",
+          "label": "Requirement IDs",
+          "points": 1,
+          "earned": 1
+        },
+        {
+          "id": "testability.measurable",
+          "label": "Measurable requirements",
+          "points": 3,
+          "earned": 2.1,
+          "detail": "12/17 requirement lines are measurable",
+          "data": {
+            "measurable": 12,
+            "total": 17
+          }
+        },
+        {
+          "id": "testability.nfr",
+          "label": "Non-functional requirements",
+          "points": 2,
+          "earned": 2
+        },
+        {
+          "id": "testability.vague-adjectives",
+          "label": "Vague adjectives in requirements",
+          "points": -3,
+          "earned": -0.5,
+          "data": {
+            "count": 1
+          }
+        },
+        {
+          "id": "testability.weak-modals",
+          "label": "Weak modal verbs",
+          "points": -2,
+          "earned": -0.5,
+          "data": {
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "edge",
+      "name": "Edge cases & unhappy paths",
+      "short": "Edge cases",
+      "weight": 8,
+      "score": 10,
+      "checks": [
+        {
+          "id": "edge.section",
+          "label": "Edge case section",
+          "points": 3,
+          "earned": 3,
+          "detail": "\"Edge cases and errors\""
+        },
+        {
+          "id": "edge.unhappy-paths",
+          "label": "Unhappy-path coverage",
+          "points": 3,
+          "earned": 3,
+          "detail": "covers: error, timeout, offline, retry, invalid, permission, duplicate, partial, rollback, missing-data, server-error",
+          "data": {
+            "found": [
+              "error",
+              "timeout",
+              "offline",
+              "retry",
+              "invalid",
+              "permission",
+              "duplicate",
+              "partial",
+              "rollback",
+              "missing-data",
+              "server-error"
+            ]
+          }
+        },
+        {
+          "id": "edge.empty-loading",
+          "label": "Empty / loading / first-run states",
+          "points": 2,
+          "earned": 2
+        },
+        {
+          "id": "edge.limits",
+          "label": "Numeric limits",
+          "points": 2,
+          "earned": 2,
+          "detail": "6 numeric limits"
+        }
+      ]
+    },
+    {
+      "id": "risks",
+      "name": "Risks, dependencies & assumptions",
+      "short": "Risks",
+      "weight": 8,
+      "score": 10,
+      "checks": [
+        {
+          "id": "risks.section",
+          "label": "Risks section",
+          "points": 3,
+          "earned": 3,
+          "detail": "\"Risks and assumptions\""
+        },
+        {
+          "id": "risks.mitigation",
+          "label": "Mitigations",
+          "points": 3,
+          "earned": 3,
+          "detail": "3 mitigations"
+        },
+        {
+          "id": "risks.dependencies",
+          "label": "Dependencies",
+          "points": 2,
+          "earned": 2
+        },
+        {
+          "id": "risks.assumptions",
+          "label": "Assumptions",
+          "points": 2,
+          "earned": 2
+        }
+      ]
+    },
+    {
+      "id": "rollout",
+      "name": "Rollout & measurement plan",
+      "short": "Rollout",
+      "weight": 7,
+      "score": 10,
+      "checks": [
+        {
+          "id": "rollout.section",
+          "label": "Rollout section",
+          "points": 3,
+          "earned": 3,
+          "detail": "\"Rollout and measurement\""
+        },
+        {
+          "id": "rollout.staged",
+          "label": "Staged rollout",
+          "points": 3,
+          "earned": 3,
+          "detail": "feature flag, beta, pilot / dogfood, GA"
+        },
+        {
+          "id": "rollout.measurement",
+          "label": "Post-launch measurement",
+          "points": 2,
+          "earned": 2
+        },
+        {
+          "id": "rollout.dates-owners",
+          "label": "Dates & owners",
+          "points": 2,
+          "earned": 2
+        }
+      ]
+    },
+    {
+      "id": "questions",
+      "name": "Open questions & decisions",
+      "short": "Questions",
+      "weight": 5,
+      "score": 9,
+      "checks": [
+        {
+          "id": "questions.section",
+          "label": "Open questions section",
+          "points": 4,
+          "earned": 4,
+          "detail": "\"Open questions\""
+        },
+        {
+          "id": "questions.items",
+          "label": "Listed questions",
+          "points": 3,
+          "earned": 3,
+          "detail": "2 questions"
+        },
+        {
+          "id": "questions.owners",
+          "label": "Owners or due dates",
+          "points": 2,
+          "earned": 2
+        },
+        {
+          "id": "questions.decision-log",
+          "label": "Decisions & alternatives",
+          "points": 1,
+          "earned": 1
+        },
+        {
+          "id": "questions.dangling-tbd",
+          "label": "Dangling TBDs",
+          "points": -3,
+          "earned": -1,
+          "data": {
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "readability",
+      "name": "Readability & length",
+      "short": "Readable",
+      "weight": 6,
+      "score": 9.5,
+      "checks": [
+        {
+          "id": "readability.length",
+          "label": "Length",
+          "points": 2,
+          "earned": 2,
+          "detail": "1228 words"
+        },
+        {
+          "id": "readability.sentence-length",
+          "label": "Sentence length",
+          "points": 3,
+          "earned": 2.5,
+          "detail": "avg 14 words/sentence, 1 over 35",
+          "data": {
+            "avg": 14,
+            "long": 1,
+            "longest": {
+              "words": 42,
+              "line": 20
+            }
+          }
+        },
+        {
+          "id": "readability.wall-of-text",
+          "label": "Walls of text",
+          "points": 2,
+          "earned": 2,
+          "data": {
+            "count": 0
+          }
+        },
+        {
+          "id": "readability.structure",
+          "label": "Headings",
+          "points": 2,
+          "earned": 2,
+          "detail": "19 headings"
+        },
+        {
+          "id": "readability.skimmable",
+          "label": "Lists or tables",
+          "points": 1,
+          "earned": 1
+        }
+      ]
+    },
+    {
+      "id": "slop",
+      "name": "AI-slop tells",
+      "short": "Slop-free",
+      "weight": 7,
+      "score": 10,
+      "checks": [
+        {
+          "id": "slop.buzzwords",
+          "label": "Buzzword density",
+          "points": 4,
+          "earned": 4,
+          "detail": "2 buzzwords, 1.6/1k words",
+          "data": {
+            "count": 2,
+            "density": 1.6,
+            "top": [
+              {
+                "term": "end-to-end",
+                "count": 1,
+                "line": 26
+              },
+              {
+                "term": "intuitive",
+                "count": 1,
+                "line": 71
+              }
+            ]
+          }
+        },
+        {
+          "id": "slop.phrases",
+          "label": "Cliche phrases",
+          "points": 2,
+          "earned": 2,
+          "data": {
+            "count": 0
+          }
+        },
+        {
+          "id": "slop.em-dash",
+          "label": "Em-dash density",
+          "points": 1,
+          "earned": 1,
+          "detail": "0 em dashes, 0/1k words",
+          "data": {
+            "count": 0,
+            "density": 0
+          }
+        },
+        {
+          "id": "slop.triplets",
+          "label": "Triplet lists",
+          "points": 1,
+          "earned": 1,
+          "detail": "0 triplets",
+          "data": {
+            "count": 0,
+            "density": 0
+          }
+        },
+        {
+          "id": "slop.hedging",
+          "label": "Hedging",
+          "points": 1,
+          "earned": 1,
+          "detail": "0 hedges",
+          "data": {
+            "count": 0,
+            "density": 0
+          }
+        },
+        {
+          "id": "slop.filler-openers",
+          "label": "Filler openers",
+          "points": 1,
+          "earned": 1,
+          "data": {
+            "count": 0
+          }
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "ruleId": "readability.sentence-length",
+      "message": "42-word sentence.",
+      "line": 20,
+      "evidence": "Bulk import is also the most common missing feature cited when Growth-plan accounts churn, and because those accounts are the ones most like…",
+      "rewrite": "Bulk import is also the most common missing feature cited when Growth-plan accounts churn. Those accounts are the ones most likely to expand to the Scale plan, every churned account costs us both its current revenue and its expected upgrade.",
+      "words": 42,
+      "dimension": "readability",
+      "severity": "note"
+    },
+    {
+      "ruleId": "slop.buzzwords",
+      "message": "Buzzword \"end to end\": Name the first and last step.",
+      "line": 26,
+      "evidence": "Usability test of the prototype with 6 admins: 5 of 6 imported a 200-row file without help; median 7 minutes end to end.",
+      "rewrite": "Usability test of the prototype with 6 admins: 5 of 6 imported a 200-row file without help; median 7 minutes [name the first and last step].",
+      "term": "end-to-end",
+      "dimension": "slop",
+      "severity": "note"
+    },
+    {
+      "ruleId": "questions.dangling-tbd",
+      "message": "Untracked \"TBD\".",
+      "line": 52,
+      "evidence": "Availability on the Starter plan: TBD.",
+      "rewrite": "Move to Open Questions: \"[question]? Owner: @name, decide by [date].\"",
+      "dimension": "questions",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "testability.measurable",
+      "message": "Requirement has no condition, observable outcome, or number.",
+      "line": 69,
+      "evidence": "R5 | The system shall let the admin download rejected rows as a CSV with an added \"error\" column.",
+      "rewrite": "When [condition], | The system shall let the admin download rejected rows as a CSV with an added \"error\" column [measurable threshold, e.g. within 2 s / 100% of items].",
+      "dimension": "testability",
+      "severity": "note"
+    },
+    {
+      "ruleId": "testability.measurable",
+      "message": "Requirement has no condition, observable outcome, or number.",
+      "line": 70,
+      "evidence": "R6 | Saved mapping templates should be available to every admin in the same workspace.",
+      "rewrite": "When [condition], | Saved mapping templates shall be available to every admin in the same workspace [measurable threshold, e.g. within 2 s / 100% of items].",
+      "dimension": "testability",
+      "severity": "note"
+    },
+    {
+      "ruleId": "testability.weak-modals",
+      "message": "Weak modal \"should\" makes the obligation ambiguous.",
+      "line": 70,
+      "evidence": "R6 | Saved mapping templates should be available to every admin in the same workspace.",
+      "rewrite": "R6 | Saved mapping templates shall be available to every admin in the same workspace.",
+      "dimension": "testability",
+      "severity": "note"
+    },
+    {
+      "ruleId": "slop.buzzwords",
+      "message": "Buzzword \"intuitive\": Make it a usability-test threshold.",
+      "line": 71,
+      "evidence": "R7 | The column mapping screen shall be intuitive for first-time admins.",
+      "rewrite": "R7 | The column mapping screen shall be [N% finish unaided] for first-time admins.",
+      "term": "intuitive",
+      "dimension": "slop",
+      "severity": "note"
+    },
+    {
+      "ruleId": "testability.measurable",
+      "message": "Requirement has no condition, observable outcome, or number.",
+      "line": 71,
+      "evidence": "R7 | The column mapping screen shall be intuitive for first-time admins.",
+      "rewrite": "When [condition], | The column mapping screen shall be intuitive for first-time admins [measurable threshold, e.g. within 2 s / 100% of items].",
+      "dimension": "testability",
+      "severity": "note"
+    },
+    {
+      "ruleId": "testability.vague-adjectives",
+      "message": "Untestable adjective \"intuitive\" in a requirement.",
+      "line": 71,
+      "evidence": "R7 | The column mapping screen shall be intuitive for first-time admins.",
+      "rewrite": "R7 | The column mapping screen shall be [N]% task success in a 5-user usability test for first-time admins.",
+      "term": "intuitive",
+      "dimension": "testability",
+      "severity": "note"
+    }
+  ],
+  "textHash": "0a90eec0",
+  "roast": {
+    "spice": "medium",
+    "headline": "Credit where due: real Given/When/Then acceptance criteria. Engineers may actually read this one.",
+    "lines": [
+      "Line 20 is a 42-word sentence. Readers left around word 25.",
+      "Credit where due: real Given/When/Then acceptance criteria. Engineers may actually read this one.",
+      "Metrics with baselines and timeframes. Someone did their homework."
+    ],
+    "closer": "Annoyingly good. Ship it."
+  },
+  "fixes": [
+    {
+      "rank": 1,
+      "ruleId": "testability.measurable",
+      "dimension": "testability",
+      "dimensionName": "Requirements testability",
+      "title": "Measurable requirements",
+      "impact": 1.1,
+      "why": "Requirement has no condition, observable outcome, or number.",
+      "fix": "Rewrite each requirement as condition + observable outcome + number.",
+      "example": "\"Import should be fast\" -> \"When a 5,000-row CSV is uploaded, the preview shall render within 3 s (p95).\"",
+      "occurrences": [
+        {
+          "line": 69,
+          "evidence": "R5 | The system shall let the admin download rejected rows as a CSV with an added \"error\" column.",
+          "rewrite": "When [condition], | The system shall let the admin download rejected rows as a CSV with an added \"error\" column [measurable threshold, e.g. within 2 s / 100% of items]."
+        },
+        {
+          "line": 70,
+          "evidence": "R6 | Saved mapping templates should be available to every admin in the same workspace.",
+          "rewrite": "When [condition], | Saved mapping templates shall be available to every admin in the same workspace [measurable threshold, e.g. within 2 s / 100% of items]."
+        },
+        {
+          "line": 71,
+          "evidence": "R7 | The column mapping screen shall be intuitive for first-time admins.",
+          "rewrite": "When [condition], | The column mapping screen shall be intuitive for first-time admins [measurable threshold, e.g. within 2 s / 100% of items]."
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "ruleId": "testability.vague-adjectives",
+      "dimension": "testability",
+      "dimensionName": "Requirements testability",
+      "title": "Vague adjectives in requirements",
+      "impact": 0.6,
+      "why": "Untestable adjective \"intuitive\" in a requirement.",
+      "fix": "Replace each adjective with the threshold a tester would check.",
+      "example": "\"fast\" -> \"p95 < 300 ms\"; \"intuitive\" -> \"4 of 5 test users finish unaided\".",
+      "occurrences": [
+        {
+          "line": 71,
+          "evidence": "R7 | The column mapping screen shall be intuitive for first-time admins.",
+          "rewrite": "R7 | The column mapping screen shall be [N]% task success in a 5-user usability test for first-time admins."
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "ruleId": "testability.weak-modals",
+      "dimension": "testability",
+      "dimensionName": "Requirements testability",
+      "title": "Weak modal verbs",
+      "impact": 0.6,
+      "why": "Weak modal \"should\" makes the obligation ambiguous.",
+      "fix": "Use \"shall\"/\"must\" for requirements; move \"may/could\" items to Open Questions or Later.",
+      "example": "\"The user could filter by date\" -> \"The list shall support filtering by created date.\"",
+      "occurrences": [
+        {
+          "line": 70,
+          "evidence": "R6 | Saved mapping templates should be available to every admin in the same workspace.",
+          "rewrite": "R6 | Saved mapping templates shall be available to every admin in the same workspace."
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "ruleId": "questions.dangling-tbd",
+      "dimension": "questions",
+      "dimensionName": "Open questions & decisions",
+      "title": "Dangling TBDs",
+      "impact": 0.5,
+      "why": "Untracked \"TBD\".",
+      "fix": "Move each TBD into Open Questions with an owner, or resolve it.",
+      "example": "\"Pricing: TBD\" -> Open question: \"Is import included in the Starter plan? Owner: @lee, by Dec 1.\"",
+      "occurrences": [
+        {
+          "line": 52,
+          "evidence": "Availability on the Starter plan: TBD.",
+          "rewrite": "Move to Open Questions: \"[question]? Owner: @name, decide by [date].\""
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "ruleId": "readability.sentence-length",
+      "dimension": "readability",
+      "dimensionName": "Readability & length",
+      "title": "Sentence length",
+      "impact": 0.3,
+      "why": "42-word sentence.",
+      "fix": "Keep sentences under ~20 words. One claim per sentence.",
+      "example": "Split at \"and\", \"which\", or semicolons.",
+      "occurrences": [
+        {
+          "line": 20,
+          "evidence": "Bulk import is also the most common missing feature cited when Growth-plan accounts churn, and because those accounts are the ones most like…",
+          "rewrite": "Bulk import is also the most common missing feature cited when Growth-plan accounts churn. Those accounts are the ones most likely to expand to the Scale plan, every churned account costs us both its current revenue and its expected upgrade."
+        }
+      ]
+    }
+  ],
+  "badge": {
+    "label": "PRD score",
+    "message": "97",
+    "color": "brightgreen",
+    "url": "https://img.shields.io/badge/PRD%20score-97-brightgreen",
+    "markdown": "[![PRD score: 97](https://img.shields.io/badge/PRD%20score-97-brightgreen)](https://github.com/yashkkapilesh/prdroast)"
+  }
+}

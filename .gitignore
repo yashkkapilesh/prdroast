@@ -1,0 +1,9 @@
+node_modules/
+coverage/
+*.log
+.DS_Store
+.env
+.env.*
+*.tgz
+/roast.svg
+/report.html

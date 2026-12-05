@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Roast my PRD. A deterministic critic for PRDs and specs. Runs entirely in your browser.">
+<title>prdroast: roast my PRD</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 38'%3E%3Cpath d='M14 0C16 8 26 12 26 24C26 32 20 38 13 38C6 38 0 32 0 25C0 18 5 14 7 9C8 14 10 16 12 16C12 10 11 5 14 0Z' fill='%23f97316'/%3E%3C/svg%3E">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg class="flame" viewBox="0 0 26 38" aria-hidden="true"><path d="M14 0C16 8 26 12 26 24C26 32 20 38 13 38C6 38 0 32 0 25C0 18 5 14 7 9C8 14 10 16 12 16C12 10 11 5 14 0Z"/></svg>
+    <div>
+      <h1>prdroast</h1>
+      <p class="tag">Roast my PRD. A rigorous, deterministic critic for AI-generated PRDs and specs.</p>
+    </div>
+  </div>
+  <p class="privacy">Runs 100% in your browser. Nothing is uploaded, stored, or sent anywhere.</p>
+</header>
+
+<main>
+  <section class="input panel" aria-label="Your PRD">
+    <div id="drop" class="drop" tabindex="0">
+      <label for="text" class="sr">PRD text</label>
+      <textarea id="text" spellcheck="false" placeholder="Paste a PRD or spec here (Markdown or plain text), or drop .md / .txt files. Drop 2 or more files for battle mode."></textarea>
+      <div class="drop-hint" id="dropHint">Drop to roast</div>
+    </div>
+    <div class="controls">
+      <label class="file-btn">Open files<input id="file" type="file" accept=".md,.markdown,.txt,text/markdown,text/plain" multiple></label>
+      <span class="sep"></span>
+      <span class="muted">Examples:</span>
+      <button type="button" data-example="slop">AI slop</button>
+      <button type="button" data-example="mediocre">Mediocre</button>
+      <button type="button" data-example="strong">Strong</button>
+      <button type="button" id="battleExamples">Battle all 3</button>
+      <span class="sep"></span>
+      <label>Mode
+        <select id="mode"><option value="roast">Roast</option><option value="fix">Fix (constructive)</option></select>
+      </label>
+      <label>Spice
+        <select id="spice"><option value="mild">Mild</option><option value="medium" selected>Medium</option><option value="hot">Hot</option></select>
+      </label>
+    </div>
+  </section>
+
+  <section id="empty" class="panel empty">
+    <p>Paste a PRD above or load an example. Scoring is instant and deterministic: same text, same score.</p>
+  </section>
+
+  <section id="result" class="result" hidden>
+    <div class="panel card-panel">
+      <img id="card" alt="Roast card" width="1200" height="630">
+      <div class="actions">
+        <button type="button" id="dlSvg">Download SVG</button>
+        <button type="button" id="dlPng">Download PNG</button>
+        <button type="button" id="dlHtml">Download HTML report</button>
+        <button type="button" id="dlJson">Download JSON</button>
+        <button type="button" id="copyBadge">Copy README badge</button>
+        <span id="toast" class="muted" role="status"></span>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="panel" id="roastPanel">
+        <h2 id="roastTitle">Roast</h2>
+        <blockquote id="headline"></blockquote>
+        <ul id="roastLines" class="roast"></ul>
+      </div>
+      <div class="panel">
+        <h2>Scorecard</h2>
+        <table class="dims"><tbody id="dims"></tbody></table>
+      </div>
+    </div>
+    <div class="panel">
+      <h2 id="fixTitle">Top fixes</h2>
+      <ol id="fixes" class="fixes"></ol>
+    </div>
+    <div class="panel">
+      <h2>All findings <span id="findCount" class="muted"></span></h2>
+      <table class="findings"><thead><tr><th>Line</th><th>Finding</th><th>Evidence / rewrite</th></tr></thead><tbody id="findings"></tbody></table>
+    </div>
+  </section>
+
+  <section id="battle" class="result" hidden>
+    <div class="panel card-panel">
+      <img id="battleCard" alt="Battle card" width="1200" height="630">
+      <div class="actions">
+        <button type="button" id="dlBattleSvg">Download SVG</button>
+        <button type="button" id="dlBattlePng">Download PNG</button>
+        <button type="button" id="dlBattleHtml">Download HTML</button>
+        <button type="button" id="exitBattle">Back to single PRD</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Round by round</h2>
+      <p id="battleSummary"></p>
+      <table class="dims"><thead id="battleHead"></thead><tbody id="battleRows"></tbody></table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <a href="https://github.com/yashkkapilesh/prdroast">github.com/yashkkapilesh/prdroast</a> · MIT · The same engine as <code>npx prdroast</code>. Roasts the document, never the person.
+</footer>
+</body>
+</html>

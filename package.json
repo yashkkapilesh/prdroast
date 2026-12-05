@@ -1,0 +1,58 @@
+{
+  "name": "prdroast",
+  "version": "0.1.0",
+  "description": "Roast my PRD. A rigorous, deterministic critic for AI-generated PRDs and specs: 12-dimension rubric, 0-100 score, roast card, fix list, battle mode, GitHub Action.",
+  "type": "module",
+  "bin": {
+    "prdroast": "bin/prdroast.js"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./render": "./src/render/index.js",
+    "./card": "./src/render/card.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "web/",
+    "skill/",
+    "examples/*.md",
+    "action.yml",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "lint": "node scripts/lint.js",
+    "demo": "node bin/prdroast.js demo",
+    "examples": "node scripts/build-examples.js",
+    "web": "node bin/prdroast.js web"
+  },
+  "keywords": [
+    "prd",
+    "product-management",
+    "spec",
+    "linter",
+    "requirements",
+    "ai-slop",
+    "roast",
+    "cli",
+    "github-action",
+    "deterministic"
+  ],
+  "author": "yashkkapilesh",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yashkkapilesh/prdroast.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yashkkapilesh/prdroast/issues"
+  },
+  "homepage": "https://github.com/yashkkapilesh/prdroast#readme"
+}

@@ -1,0 +1,1257 @@
+{
+  "tool": "prdroast",
+  "version": "0.1.0",
+  "mode": "roast",
+  "file": "examples/mediocre-prd.md",
+  "title": "Saved Searches",
+  "score": 52,
+  "grade": "F",
+  "verdict": "Rework",
+  "stats": {
+    "words": 531,
+    "sentences": 41,
+    "avgSentenceWords": 12.5,
+    "headings": 13,
+    "readingMinutes": 2,
+    "lines": 68,
+    "truncated": false
+  },
+  "dimensions": [
+    {
+      "id": "problem",
+      "name": "Problem clarity",
+      "short": "Problem",
+      "weight": 10,
+      "score": 10,
+      "checks": [
+        {
+          "id": "problem.section",
+          "label": "Problem section",
+          "points": 3,
+          "earned": 3,
+          "detail": "\"Background\" section, 114 words"
+        },
+        {
+          "id": "problem.who",
+          "label": "Names who has the problem",
+          "points": 2,
+          "earned": 2,
+          "detail": "mentions \"buyers\""
+        },
+        {
+          "id": "problem.quantified",
+          "label": "Quantifies the cost",
+          "points": 2,
+          "earned": 2,
+          "detail": "line 10 has a number"
+        },
+        {
+          "id": "problem.not-solution",
+          "label": "Problem before solution",
+          "points": 2,
+          "earned": 2
+        },
+        {
+          "id": "problem.current-state",
+          "label": "Describes current state",
+          "points": 1,
+          "earned": 1
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "name": "Evidence & sources",
+      "short": "Evidence",
+      "weight": 8,
+      "score": 1.5,
+      "checks": [
+        {
+          "id": "evidence.data-points",
+          "label": "Quantitative data points",
+          "points": 4,
+          "earned": 1.5,
+          "detail": "2 data points",
+          "data": {
+            "count": 2
+          }
+        },
+        {
+          "id": "evidence.sources",
+          "label": "Cited sources",
+          "points": 3,
+          "earned": 0,
+          "detail": "0 lines cite a source"
+        },
+        {
+          "id": "evidence.research",
+          "label": "User research",
+          "points": 3,
+          "earned": 0,
+          "detail": "0 research methods"
+        },
+        {
+          "id": "evidence.unsupported-claims",
+          "label": "Unsupported claims",
+          "points": -3,
+          "earned": 0,
+          "data": {
+            "count": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "persona",
+      "name": "Target user / persona",
+      "short": "Persona",
+      "weight": 8,
+      "score": 10,
+      "checks": [
+        {
+          "id": "persona.section",
+          "label": "User / persona section",
+          "points": 3,
+          "earned": 3,
+          "detail": "\"Users\""
+        },
+        {
+          "id": "persona.specific",
+          "label": "Specific segment",
+          "points": 3,
+          "earned": 3,
+          "detail": "line 14"
+        },
+        {
+          "id": "persona.jtbd",
+          "label": "Job to be done",
+          "points": 2,
+          "earned": 2
+        },
+        {
+          "id": "persona.not-everyone",
+          "label": "Not \"everyone\"",
+          "points": 2,
+          "earned": 2,
+          "data": {
+            "count": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "metrics",
+      "name": "Measurable success metrics",
+      "short": "Metrics",
+      "weight": 12,
+      "score": 3.5,
+      "checks": [
+        {
+          "id": "metrics.section",
+          "label": "Success metrics section",
+          "points": 2,
+          "earned": 2,
+          "detail": "\"Goals\""
+        },
+        {
+          "id": "metrics.numeric-targets",
+          "label": "Numeric targets",
+          "points": 3,
+          "earned": 1.5,
+          "detail": "1 numeric metric lines"
+        },
+        {
+          "id": "metrics.baseline",
+          "label": "Baselines",
+          "points": 2,
+          "earned": 0
+        },
+        {
+          "id": "metrics.timeframe",
+          "label": "Timeframes",
+          "points": 2,
+          "earned": 0
+        },
+        {
+          "id": "metrics.guardrail",
+          "label": "Guardrail metric",
+          "points": 1,
+          "earned": 0
+        },
+        {
+          "id": "metrics.vanity",
+          "label": "Vanity / unmeasurable metrics",
+          "points": -4,
+          "earned": 0,
+          "data": {
+            "count": 0,
+            "first": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "name": "Scope & non-goals",
+      "short": "Scope",
+      "weight": 9,
+      "score": 3,
+      "checks": [
+        {
+          "id": "scope.in-scope",
+          "label": "Scope / solution section",
+          "points": 3,
+          "earned": 3,
+          "detail": "\"Proposed solution\""
+        },
+        {
+          "id": "scope.non-goals",
+          "label": "Explicit non-goals",
+          "points": 4,
+          "earned": 0
+        },
+        {
+          "id": "scope.phasing",
+          "label": "Phasing",
+          "points": 2,
+          "earned": 0
+        },
+        {
+          "id": "scope.explicit-cut",
+          "label": "Something was cut",
+          "points": 1,
+          "earned": 0
+        },
+        {
+          "id": "scope.unbounded",
+          "label": "Unbounded scope words",
+          "points": -2,
+          "earned": 0,
+          "data": {
+            "count": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "testability",
+      "name": "Requirements testability",
+      "short": "Testable",
+      "weight": 12,
+      "score": 0,
+      "checks": [
+        {
+          "id": "testability.section",
+          "label": "Requirements section",
+          "points": 1,
+          "earned": 1,
+          "detail": "\"Requirements\""
+        },
+        {
+          "id": "testability.acceptance-criteria",
+          "label": "Acceptance criteria",
+          "points": 3,
+          "earned": 0,
+          "detail": "0 Given/When/Then, 0 AC items"
+        },
+        {
+          "id": "testability.ids",
+          "label": "Requirement IDs",
+          "points": 1,
+          "earned": 0
+        },
+        {
+          "id": "testability.measurable",
+          "label": "Measurable requirements",
+          "points": 3,
+          "earned": 0.5,
+          "detail": "1/6 requirement lines are measurable",
+          "data": {
+            "measurable": 1,
+            "total": 6
+          }
+        },
+        {
+          "id": "testability.nfr",
+          "label": "Non-functional requirements",
+          "points": 2,
+          "earned": 1
+        },
+        {
+          "id": "testability.vague-adjectives",
+          "label": "Vague adjectives in requirements",
+          "points": -3,
+          "earned": -1.5,
+          "data": {
+            "count": 3
+          }
+        },
+        {
+          "id": "testability.weak-modals",
+          "label": "Weak modal verbs",
+          "points": -2,
+          "earned": -2,
+          "data": {
+            "count": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "edge",
+      "name": "Edge cases & unhappy paths",
+      "short": "Edge cases",
+      "weight": 8,
+      "score": 1,
+      "checks": [
+        {
+          "id": "edge.section",
+          "label": "Edge case section",
+          "points": 3,
+          "earned": 0
+        },
+        {
+          "id": "edge.unhappy-paths",
+          "label": "Unhappy-path coverage",
+          "points": 3,
+          "earned": 0,
+          "detail": "no failure modes mentioned",
+          "data": {
+            "found": []
+          }
+        },
+        {
+          "id": "edge.empty-loading",
+          "label": "Empty / loading / first-run states",
+          "points": 2,
+          "earned": 0
+        },
+        {
+          "id": "edge.limits",
+          "label": "Numeric limits",
+          "points": 2,
+          "earned": 1
+        }
+      ]
+    },
+    {
+      "id": "risks",
+      "name": "Risks, dependencies & assumptions",
+      "short": "Risks",
+      "weight": 8,
+      "score": 5,
+      "checks": [
+        {
+          "id": "risks.section",
+          "label": "Risks section",
+          "points": 3,
+          "earned": 3,
+          "detail": "\"Risks\""
+        },
+        {
+          "id": "risks.mitigation",
+          "label": "Mitigations",
+          "points": 3,
+          "earned": 0
+        },
+        {
+          "id": "risks.dependencies",
+          "label": "Dependencies",
+          "points": 2,
+          "earned": 2
+        },
+        {
+          "id": "risks.assumptions",
+          "label": "Assumptions",
+          "points": 2,
+          "earned": 0
+        }
+      ]
+    },
+    {
+      "id": "rollout",
+      "name": "Rollout & measurement plan",
+      "short": "Rollout",
+      "weight": 7,
+      "score": 6,
+      "checks": [
+        {
+          "id": "rollout.section",
+          "label": "Rollout section",
+          "points": 3,
+          "earned": 3,
+          "detail": "\"Launch\""
+        },
+        {
+          "id": "rollout.staged",
+          "label": "Staged rollout",
+          "points": 3,
+          "earned": 0,
+          "detail": "big-bang launch"
+        },
+        {
+          "id": "rollout.measurement",
+          "label": "Post-launch measurement",
+          "points": 2,
+          "earned": 2
+        },
+        {
+          "id": "rollout.dates-owners",
+          "label": "Dates & owners",
+          "points": 2,
+          "earned": 1
+        }
+      ]
+    },
+    {
+      "id": "questions",
+      "name": "Open questions & decisions",
+      "short": "Questions",
+      "weight": 5,
+      "score": 7,
+      "checks": [
+        {
+          "id": "questions.section",
+          "label": "Open questions section",
+          "points": 4,
+          "earned": 4,
+          "detail": "\"Open questions\""
+        },
+        {
+          "id": "questions.items",
+          "label": "Listed questions",
+          "points": 3,
+          "earned": 3,
+          "detail": "2 questions"
+        },
+        {
+          "id": "questions.owners",
+          "label": "Owners or due dates",
+          "points": 2,
+          "earned": 0
+        },
+        {
+          "id": "questions.decision-log",
+          "label": "Decisions & alternatives",
+          "points": 1,
+          "earned": 0
+        },
+        {
+          "id": "questions.dangling-tbd",
+          "label": "Dangling TBDs",
+          "points": -3,
+          "earned": 0,
+          "data": {
+            "count": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "readability",
+      "name": "Readability & length",
+      "short": "Readable",
+      "weight": 6,
+      "score": 10,
+      "checks": [
+        {
+          "id": "readability.length",
+          "label": "Length",
+          "points": 2,
+          "earned": 2,
+          "detail": "531 words"
+        },
+        {
+          "id": "readability.sentence-length",
+          "label": "Sentence length",
+          "points": 3,
+          "earned": 3,
+          "detail": "avg 12.5 words/sentence, 0 over 35",
+          "data": {
+            "avg": 12.5,
+            "long": 0,
+            "longest": null
+          }
+        },
+        {
+          "id": "readability.wall-of-text",
+          "label": "Walls of text",
+          "points": 2,
+          "earned": 2,
+          "data": {
+            "count": 0
+          }
+        },
+        {
+          "id": "readability.structure",
+          "label": "Headings",
+          "points": 2,
+          "earned": 2,
+          "detail": "13 headings"
+        },
+        {
+          "id": "readability.skimmable",
+          "label": "Lists or tables",
+          "points": 1,
+          "earned": 1
+        }
+      ]
+    },
+    {
+      "id": "slop",
+      "name": "AI-slop tells",
+      "short": "Slop-free",
+      "weight": 7,
+      "score": 10,
+      "checks": [
+        {
+          "id": "slop.buzzwords",
+          "label": "Buzzword density",
+          "points": 4,
+          "earned": 4,
+          "detail": "0 buzzwords, 0/1k words",
+          "data": {
+            "count": 0,
+            "density": 0,
+            "top": []
+          }
+        },
+        {
+          "id": "slop.phrases",
+          "label": "Cliche phrases",
+          "points": 2,
+          "earned": 2,
+          "data": {
+            "count": 0
+          }
+        },
+        {
+          "id": "slop.em-dash",
+          "label": "Em-dash density",
+          "points": 1,
+          "earned": 1,
+          "detail": "0 em dashes, 0/1k words",
+          "data": {
+            "count": 0,
+            "density": 0
+          }
+        },
+        {
+          "id": "slop.triplets",
+          "label": "Triplet lists",
+          "points": 1,
+          "earned": 1,
+          "detail": "0 triplets",
+          "data": {
+            "count": 0,
+            "density": 0
+          }
+        },
+        {
+          "id": "slop.hedging",
+          "label": "Hedging",
+          "points": 1,
+          "earned": 1,
+          "detail": "0 hedges",
+          "data": {
+            "count": 0,
+            "density": 0
+          }
+        },
+        {
+          "id": "slop.filler-openers",
+          "label": "Filler openers",
+          "points": 1,
+          "earned": 1,
+          "data": {
+            "count": 0
+          }
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "ruleId": "edge.empty-loading",
+      "message": "No empty, loading, or first-run states specified.",
+      "line": null,
+      "evidence": null,
+      "dimension": "edge",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "edge.limits",
+      "message": "Only one numeric limit is stated.",
+      "line": null,
+      "evidence": null,
+      "dimension": "edge",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "edge.section",
+      "message": "No Edge Cases / Error Handling section. Happy path only.",
+      "line": null,
+      "evidence": null,
+      "dimension": "edge",
+      "severity": "error"
+    },
+    {
+      "ruleId": "edge.unhappy-paths",
+      "message": "No failure modes considered: no errors, timeouts, permissions, or invalid input.",
+      "line": null,
+      "evidence": null,
+      "dimension": "edge",
+      "severity": "error"
+    },
+    {
+      "ruleId": "evidence.data-points",
+      "message": "Only 2 quantitative data points in the whole document.",
+      "line": null,
+      "evidence": null,
+      "dimension": "evidence",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "evidence.research",
+      "message": "No user research referenced: no interviews, surveys, tickets, or tests.",
+      "line": null,
+      "evidence": null,
+      "dimension": "evidence",
+      "severity": "error"
+    },
+    {
+      "ruleId": "evidence.sources",
+      "message": "No sources cited: no links, dashboards, or sample sizes.",
+      "line": null,
+      "evidence": null,
+      "dimension": "evidence",
+      "severity": "error"
+    },
+    {
+      "ruleId": "metrics.baseline",
+      "message": "No baselines: targets have nothing to be compared to.",
+      "line": null,
+      "evidence": null,
+      "dimension": "metrics",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "metrics.guardrail",
+      "message": "No guardrail metric.",
+      "line": null,
+      "evidence": null,
+      "dimension": "metrics",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "metrics.timeframe",
+      "message": "Metrics have no timeframe: \"eventually\" is not a date.",
+      "line": null,
+      "evidence": null,
+      "dimension": "metrics",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "questions.decision-log",
+      "message": "No decisions or alternatives recorded.",
+      "line": null,
+      "evidence": null,
+      "dimension": "questions",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "risks.assumptions",
+      "message": "No assumptions stated. Every PRD has them; this one hides them.",
+      "line": null,
+      "evidence": null,
+      "dimension": "risks",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "risks.mitigation",
+      "message": "No mitigations or fallbacks anywhere.",
+      "line": null,
+      "evidence": null,
+      "dimension": "risks",
+      "severity": "error"
+    },
+    {
+      "ruleId": "rollout.dates-owners",
+      "message": "No dates or owners on the plan.",
+      "line": null,
+      "evidence": null,
+      "dimension": "rollout",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "rollout.staged",
+      "message": "Big-bang launch: no flag, beta, or staged ramp.",
+      "line": null,
+      "evidence": null,
+      "dimension": "rollout",
+      "severity": "error"
+    },
+    {
+      "ruleId": "scope.explicit-cut",
+      "message": "Nothing is shown as cut or deferred.",
+      "line": null,
+      "evidence": null,
+      "dimension": "scope",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "scope.non-goals",
+      "message": "No non-goals. Everything is implicitly in scope.",
+      "line": null,
+      "evidence": null,
+      "dimension": "scope",
+      "severity": "error"
+    },
+    {
+      "ruleId": "scope.phasing",
+      "message": "No phasing: no MVP, v1/v2, or fast-follow split.",
+      "line": null,
+      "evidence": null,
+      "dimension": "scope",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "testability.acceptance-criteria",
+      "message": "No acceptance criteria and no Given/When/Then scenarios.",
+      "line": null,
+      "evidence": null,
+      "dimension": "testability",
+      "severity": "error"
+    },
+    {
+      "ruleId": "testability.ids",
+      "message": "Requirements have no IDs to reference in tickets and tests.",
+      "line": null,
+      "evidence": null,
+      "dimension": "testability",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "metrics.numeric-targets",
+      "message": "Metric with no number: not a metric, a wish.",
+      "line": 18,
+      "evidence": "Make it easier for buyers to repeat searches",
+      "rewrite": "[Metric name]: [baseline] -> [target] by [date], measured in [source].",
+      "dimension": "metrics",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "testability.measurable",
+      "message": "Requirement has no condition, observable outcome, or number.",
+      "line": 28,
+      "evidence": "The user should be able to save a search from the results page.",
+      "rewrite": "When [condition], the user shall be able to save a search from the results page [measurable threshold, e.g. within 2 s / 100% of items].",
+      "dimension": "testability",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "testability.weak-modals",
+      "message": "Weak modal \"should\" makes the obligation ambiguous.",
+      "line": 28,
+      "evidence": "The user should be able to save a search from the results page.",
+      "rewrite": "The user shall be able to save a search from the results page.",
+      "dimension": "testability",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "testability.measurable",
+      "message": "Requirement has no condition, observable outcome, or number.",
+      "line": 29,
+      "evidence": "Saved searches should show up in the Saved tab.",
+      "rewrite": "When [condition], saved searches shall show up in the Saved tab [measurable threshold, e.g. within 2 s / 100% of items].",
+      "dimension": "testability",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "testability.weak-modals",
+      "message": "Weak modal \"should\" makes the obligation ambiguous.",
+      "line": 29,
+      "evidence": "Saved searches should show up in the Saved tab.",
+      "rewrite": "Saved searches shall show up in the Saved tab.",
+      "dimension": "testability",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "testability.measurable",
+      "message": "Requirement has no condition, observable outcome, or number.",
+      "line": 30,
+      "evidence": "The user can rename and delete saved searches.",
+      "rewrite": "When [condition], the user shall rename and delete saved searches [measurable threshold, e.g. within 2 s / 100% of items].",
+      "dimension": "testability",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "testability.vague-adjectives",
+      "message": "Untestable adjective \"in a timely manner\" in a requirement.",
+      "line": 31,
+      "evidence": "Users can enable email alerts for a saved search. Alerts should be sent in a timely manner.",
+      "rewrite": "Alerts should be sent p95 < [N] ms.",
+      "term": "in a timely manner",
+      "dimension": "testability",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "testability.weak-modals",
+      "message": "Weak modal \"should\" makes the obligation ambiguous.",
+      "line": 31,
+      "evidence": "Users can enable email alerts for a saved search. Alerts should be sent in a timely manner.",
+      "rewrite": "Alerts shall be sent in a timely manner.",
+      "dimension": "testability",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "testability.nfr",
+      "message": "Non-functional requirement without a number: \"load\".",
+      "line": 32,
+      "evidence": "The saved search list should load quickly and be easy to use.",
+      "rewrite": "p95 latency < [N] ms; availability >= 99.9%; WCAG 2.2 AA.",
+      "dimension": "testability",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "testability.vague-adjectives",
+      "message": "Untestable adjective \"quickly\" in a requirement.",
+      "line": 32,
+      "evidence": "The saved search list should load quickly and be easy to use.",
+      "rewrite": "The saved search list should load p95 < [N] ms and be easy to use.",
+      "term": "quickly",
+      "dimension": "testability",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "testability.vague-adjectives",
+      "message": "Untestable adjective \"easy\" in a requirement.",
+      "line": 32,
+      "evidence": "The saved search list should load quickly and be easy to use.",
+      "rewrite": "The saved search list should load quickly and be [N]% of first-time users finish unaided to use.",
+      "term": "easy",
+      "dimension": "testability",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "testability.weak-modals",
+      "message": "Weak modal \"should\" makes the obligation ambiguous.",
+      "line": 32,
+      "evidence": "The saved search list should load quickly and be easy to use.",
+      "rewrite": "The saved search list shall load quickly and be easy to use.",
+      "dimension": "testability",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "questions.owners",
+      "message": "Open questions have no owners or due dates.",
+      "line": 64,
+      "evidence": "Open questions",
+      "dimension": "questions",
+      "severity": "warning"
+    }
+  ],
+  "textHash": "3bc05720",
+  "roast": {
+    "spice": "medium",
+    "headline": "No non-goals. Everything is in scope, which means nothing is.",
+    "lines": [
+      "No non-goals. Everything is in scope, which means nothing is.",
+      "No acceptance criteria. QA will be testing against vibes.",
+      "Zero data, zero sources. The evidence section is a leap of faith.",
+      "Happy path only. Hope nobody's Wi-Fi ever drops."
+    ],
+    "closer": "Rework it. In its current form this is a draft wearing a PRD template."
+  },
+  "fixes": [
+    {
+      "rank": 1,
+      "ruleId": "scope.non-goals",
+      "dimension": "scope",
+      "dimensionName": "Scope & non-goals",
+      "title": "Explicit non-goals",
+      "impact": 3.6,
+      "why": "No non-goals. Everything is implicitly in scope.",
+      "fix": "List what you are deliberately NOT doing. It prevents scope creep and answers half the review questions.",
+      "example": "## Non-goals\n- No PDF/OCR import in v1\n- No two-way sync with QuickBooks",
+      "occurrences": []
+    },
+    {
+      "rank": 2,
+      "ruleId": "testability.acceptance-criteria",
+      "dimension": "testability",
+      "dimensionName": "Requirements testability",
+      "title": "Acceptance criteria",
+      "impact": 3.6,
+      "why": "No acceptance criteria and no Given/When/Then scenarios.",
+      "fix": "Write acceptance criteria as Given/When/Then for the main flows.",
+      "example": "Given a CSV with 3 rows missing \"amount\"\nWhen the admin clicks Import\nThen 3 rows are flagged and 0 invoices are created for them",
+      "occurrences": []
+    },
+    {
+      "rank": 3,
+      "ruleId": "testability.measurable",
+      "dimension": "testability",
+      "dimensionName": "Requirements testability",
+      "title": "Measurable requirements",
+      "impact": 3,
+      "why": "Requirement has no condition, observable outcome, or number.",
+      "fix": "Rewrite each requirement as condition + observable outcome + number.",
+      "example": "\"Import should be fast\" -> \"When a 5,000-row CSV is uploaded, the preview shall render within 3 s (p95).\"",
+      "occurrences": [
+        {
+          "line": 28,
+          "evidence": "The user should be able to save a search from the results page.",
+          "rewrite": "When [condition], the user shall be able to save a search from the results page [measurable threshold, e.g. within 2 s / 100% of items]."
+        },
+        {
+          "line": 29,
+          "evidence": "Saved searches should show up in the Saved tab.",
+          "rewrite": "When [condition], saved searches shall show up in the Saved tab [measurable threshold, e.g. within 2 s / 100% of items]."
+        },
+        {
+          "line": 30,
+          "evidence": "The user can rename and delete saved searches.",
+          "rewrite": "When [condition], the user shall rename and delete saved searches [measurable threshold, e.g. within 2 s / 100% of items]."
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "ruleId": "evidence.sources",
+      "dimension": "evidence",
+      "dimensionName": "Evidence & sources",
+      "title": "Cited sources",
+      "impact": 2.4,
+      "why": "No sources cited: no links, dashboards, or sample sizes.",
+      "fix": "Cite where each number came from: a link, a dashboard name, a survey with n=.",
+      "example": "Source: Looker \"Activation funnel\" dashboard, Aug-Oct 2026.",
+      "occurrences": []
+    },
+    {
+      "rank": 5,
+      "ruleId": "evidence.research",
+      "dimension": "evidence",
+      "dimensionName": "Evidence & sources",
+      "title": "User research",
+      "impact": 2.4,
+      "why": "No user research referenced: no interviews, surveys, tickets, or tests.",
+      "fix": "Reference the research behind the bet, even if it is five customer calls.",
+      "example": "In 9 of 12 churn interviews, admins named \"manual invoice entry\" as a top-3 pain.",
+      "occurrences": []
+    },
+    {
+      "rank": 6,
+      "ruleId": "metrics.baseline",
+      "dimension": "metrics",
+      "dimensionName": "Measurable success metrics",
+      "title": "Baselines",
+      "impact": 2.4,
+      "why": "No baselines: targets have nothing to be compared to.",
+      "fix": "Give the current value so the target means something.",
+      "example": "Median time-to-first-invoice: 3.2 days today -> under 1 day.",
+      "occurrences": []
+    },
+    {
+      "rank": 7,
+      "ruleId": "metrics.timeframe",
+      "dimension": "metrics",
+      "dimensionName": "Measurable success metrics",
+      "title": "Timeframes",
+      "impact": 2.4,
+      "why": "Metrics have no timeframe: \"eventually\" is not a date.",
+      "fix": "Say when you will measure: \"within 60 days of GA\", \"by end of Q2\".",
+      "example": "... measured 30 and 90 days after GA.",
+      "occurrences": []
+    },
+    {
+      "rank": 8,
+      "ruleId": "testability.weak-modals",
+      "dimension": "testability",
+      "dimensionName": "Requirements testability",
+      "title": "Weak modal verbs",
+      "impact": 2.4,
+      "why": "Weak modal \"should\" makes the obligation ambiguous.",
+      "fix": "Use \"shall\"/\"must\" for requirements; move \"may/could\" items to Open Questions or Later.",
+      "example": "\"The user could filter by date\" -> \"The list shall support filtering by created date.\"",
+      "occurrences": [
+        {
+          "line": 28,
+          "evidence": "The user should be able to save a search from the results page.",
+          "rewrite": "The user shall be able to save a search from the results page."
+        },
+        {
+          "line": 29,
+          "evidence": "Saved searches should show up in the Saved tab.",
+          "rewrite": "Saved searches shall show up in the Saved tab."
+        },
+        {
+          "line": 31,
+          "evidence": "Users can enable email alerts for a saved search. Alerts should be sent in a timely manner.",
+          "rewrite": "Alerts shall be sent in a timely manner."
+        },
+        {
+          "line": 32,
+          "evidence": "The saved search list should load quickly and be easy to use.",
+          "rewrite": "The saved search list shall load quickly and be easy to use."
+        }
+      ]
+    },
+    {
+      "rank": 9,
+      "ruleId": "edge.section",
+      "dimension": "edge",
+      "dimensionName": "Edge cases & unhappy paths",
+      "title": "Edge case section",
+      "impact": 2.4,
+      "why": "No Edge Cases / Error Handling section. Happy path only.",
+      "fix": "Add an \"Edge cases & errors\" section. Engineers will find these cases anyway, later and more expensively.",
+      "example": "## Edge cases\n| Case | Behaviour |\n| File > 10 MB | Reject with \"File too large (max 10 MB)\" |",
+      "occurrences": []
+    },
+    {
+      "rank": 10,
+      "ruleId": "edge.unhappy-paths",
+      "dimension": "edge",
+      "dimensionName": "Edge cases & unhappy paths",
+      "title": "Unhappy-path coverage",
+      "impact": 2.4,
+      "why": "No failure modes considered: no errors, timeouts, permissions, or invalid input.",
+      "fix": "Walk the flow and ask at each step: invalid input? no permission? timeout? duplicate? partial failure?",
+      "example": "If the upload times out after 30 s, show \"Upload interrupted\" with Retry; no partial invoices are created.",
+      "occurrences": []
+    },
+    {
+      "rank": 11,
+      "ruleId": "risks.mitigation",
+      "dimension": "risks",
+      "dimensionName": "Risks, dependencies & assumptions",
+      "title": "Mitigations",
+      "impact": 2.4,
+      "why": "No mitigations or fallbacks anywhere.",
+      "fix": "Give every risk a mitigation or an early signal you will watch.",
+      "example": "Mitigation: ship behind a flag; kill switch reverts to manual entry within 5 minutes.",
+      "occurrences": []
+    },
+    {
+      "rank": 12,
+      "ruleId": "rollout.staged",
+      "dimension": "rollout",
+      "dimensionName": "Rollout & measurement plan",
+      "title": "Staged rollout",
+      "impact": 2.1,
+      "why": "Big-bang launch: no flag, beta, or staged ramp.",
+      "fix": "Stage the launch: flag, internal, beta / design partners, % ramp, GA.",
+      "example": "Behind flag import_v2; internal week 1; 10% of accounts week 2; GA after 2 weeks with error rate < 1%.",
+      "occurrences": []
+    },
+    {
+      "rank": 13,
+      "ruleId": "evidence.data-points",
+      "dimension": "evidence",
+      "dimensionName": "Evidence & sources",
+      "title": "Quantitative data points",
+      "impact": 2,
+      "why": "Only 2 quantitative data points in the whole document.",
+      "fix": "Back the problem and the bet with data: volumes, rates, costs, sample sizes.",
+      "example": "412 support tickets in Q3 mention \"export\" (Zendesk tag export-fail).",
+      "occurrences": []
+    },
+    {
+      "rank": 14,
+      "ruleId": "metrics.numeric-targets",
+      "dimension": "metrics",
+      "dimensionName": "Measurable success metrics",
+      "title": "Numeric targets",
+      "impact": 1.8,
+      "why": "Metric with no number: not a metric, a wish.",
+      "fix": "Every metric needs a target number. \"Increase activation\" -> \"Activation from 22% to 30%\".",
+      "example": "Activation (first invoice imported within 7 days of signup): 22% -> 30%.",
+      "occurrences": [
+        {
+          "line": 18,
+          "evidence": "Make it easier for buyers to repeat searches",
+          "rewrite": "[Metric name]: [baseline] -> [target] by [date], measured in [source]."
+        }
+      ]
+    },
+    {
+      "rank": 15,
+      "ruleId": "scope.phasing",
+      "dimension": "scope",
+      "dimensionName": "Scope & non-goals",
+      "title": "Phasing",
+      "impact": 1.8,
+      "why": "No phasing: no MVP, v1/v2, or fast-follow split.",
+      "fix": "Split must-haves from later: v1, v2, fast-follow.",
+      "example": "Phase 2 (fast-follow): saved mapping templates shared across a workspace.",
+      "occurrences": []
+    },
+    {
+      "rank": 16,
+      "ruleId": "testability.vague-adjectives",
+      "dimension": "testability",
+      "dimensionName": "Requirements testability",
+      "title": "Vague adjectives in requirements",
+      "impact": 1.8,
+      "why": "Untestable adjective \"in a timely manner\" in a requirement.",
+      "fix": "Replace each adjective with the threshold a tester would check.",
+      "example": "\"fast\" -> \"p95 < 300 ms\"; \"intuitive\" -> \"4 of 5 test users finish unaided\".",
+      "occurrences": [
+        {
+          "line": 31,
+          "evidence": "Users can enable email alerts for a saved search. Alerts should be sent in a timely manner.",
+          "rewrite": "Alerts should be sent p95 < [N] ms."
+        },
+        {
+          "line": 32,
+          "evidence": "The saved search list should load quickly and be easy to use.",
+          "rewrite": "The saved search list should load p95 < [N] ms and be easy to use."
+        },
+        {
+          "line": 32,
+          "evidence": "The saved search list should load quickly and be easy to use.",
+          "rewrite": "The saved search list should load quickly and be [N]% of first-time users finish unaided to use."
+        }
+      ]
+    },
+    {
+      "rank": 17,
+      "ruleId": "edge.empty-loading",
+      "dimension": "edge",
+      "dimensionName": "Edge cases & unhappy paths",
+      "title": "Empty / loading / first-run states",
+      "impact": 1.6,
+      "why": "No empty, loading, or first-run states specified.",
+      "fix": "Specify empty, loading and first-run states for every new screen.",
+      "example": "Empty state: \"No imports yet\" with a sample CSV download link.",
+      "occurrences": []
+    },
+    {
+      "rank": 18,
+      "ruleId": "risks.assumptions",
+      "dimension": "risks",
+      "dimensionName": "Risks, dependencies & assumptions",
+      "title": "Assumptions",
+      "impact": 1.6,
+      "why": "No assumptions stated. Every PRD has them; this one hides them.",
+      "fix": "Write down what must be true for this to work, and how you will check it.",
+      "example": "Assumption: 80% of supplier CSVs use one of 6 known layouts (validate with 50 sample files before build).",
+      "occurrences": []
+    },
+    {
+      "rank": 19,
+      "ruleId": "metrics.guardrail",
+      "dimension": "metrics",
+      "dimensionName": "Measurable success metrics",
+      "title": "Guardrail metric",
+      "impact": 1.2,
+      "why": "No guardrail metric.",
+      "fix": "Add a guardrail so the team cannot win the metric by breaking something else.",
+      "example": "Guardrail: support tickets tagged \"import\" must not increase above 30/week.",
+      "occurrences": []
+    },
+    {
+      "rank": 20,
+      "ruleId": "testability.ids",
+      "dimension": "testability",
+      "dimensionName": "Requirements testability",
+      "title": "Requirement IDs",
+      "impact": 1.2,
+      "why": "Requirements have no IDs to reference in tickets and tests.",
+      "fix": "Number requirements so tickets, tests and reviews can refer to them.",
+      "example": "R3, FR-12, US-4",
+      "occurrences": []
+    },
+    {
+      "rank": 21,
+      "ruleId": "testability.nfr",
+      "dimension": "testability",
+      "dimensionName": "Requirements testability",
+      "title": "Non-functional requirements",
+      "impact": 1.2,
+      "why": "Non-functional requirement without a number: \"load\".",
+      "fix": "Add numbered non-functional requirements: performance, availability, accessibility, security.",
+      "example": "NFR1: Preview renders within 3 s (p95) for files up to 5,000 rows. NFR2: Meets WCAG 2.2 AA.",
+      "occurrences": [
+        {
+          "line": 32,
+          "evidence": "The saved search list should load quickly and be easy to use.",
+          "rewrite": "p95 latency < [N] ms; availability >= 99.9%; WCAG 2.2 AA."
+        }
+      ]
+    },
+    {
+      "rank": 22,
+      "ruleId": "questions.owners",
+      "dimension": "questions",
+      "dimensionName": "Open questions & decisions",
+      "title": "Owners or due dates",
+      "impact": 1,
+      "why": "Open questions have no owners or due dates.",
+      "fix": "Give each question an owner and a due date, or it will still be open at launch.",
+      "example": "- Multi-currency in v1? Owner: @sam, decide by Nov 20.",
+      "occurrences": [
+        {
+          "line": 64,
+          "evidence": "Open questions"
+        }
+      ]
+    },
+    {
+      "rank": 23,
+      "ruleId": "scope.explicit-cut",
+      "dimension": "scope",
+      "dimensionName": "Scope & non-goals",
+      "title": "Something was cut",
+      "impact": 0.9,
+      "why": "Nothing is shown as cut or deferred.",
+      "fix": "Show the trade-off: name one thing you deliberately cut and why.",
+      "example": "Deferred: Excel (.xlsx) upload, because 92% of uploads in the beta were CSV.",
+      "occurrences": []
+    },
+    {
+      "rank": 24,
+      "ruleId": "edge.limits",
+      "dimension": "edge",
+      "dimensionName": "Edge cases & unhappy paths",
+      "title": "Numeric limits",
+      "impact": 0.8,
+      "why": "Only one numeric limit is stated.",
+      "fix": "Put numbers on the boundaries: max file size, max rows, max items, min length.",
+      "example": "Max 5,000 rows and 10 MB per file; at most 3 concurrent imports per workspace.",
+      "occurrences": []
+    },
+    {
+      "rank": 25,
+      "ruleId": "rollout.dates-owners",
+      "dimension": "rollout",
+      "dimensionName": "Rollout & measurement plan",
+      "title": "Dates & owners",
+      "impact": 0.7,
+      "why": "No dates or owners on the plan.",
+      "fix": "Attach dates and a named owner (DRI) to each milestone.",
+      "example": "Beta: 2027-01-12 (DRI: @priya). GA: 2027-02-02.",
+      "occurrences": []
+    },
+    {
+      "rank": 26,
+      "ruleId": "questions.decision-log",
+      "dimension": "questions",
+      "dimensionName": "Open questions & decisions",
+      "title": "Decisions & alternatives",
+      "impact": 0.5,
+      "why": "No decisions or alternatives recorded.",
+      "fix": "Record the main decision and the alternative you rejected, with one line of why.",
+      "example": "Decision: build a CSV importer, not an email-forwarding parser (rejected: 3x effort, lower accuracy).",
+      "occurrences": []
+    }
+  ],
+  "badge": {
+    "label": "PRD score",
+    "message": "52",
+    "color": "orange",
+    "url": "https://img.shields.io/badge/PRD%20score-52-orange",
+    "markdown": "[![PRD score: 52](https://img.shields.io/badge/PRD%20score-52-orange)](https://github.com/yashkkapilesh/prdroast)"
+  }
+}

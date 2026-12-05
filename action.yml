@@ -1,0 +1,91 @@
+name: 'prdroast: PRD score'
+description: 'Deterministically score PRDs and specs changed in a pull request. Job summary, annotations, badge JSON, SARIF, and a score gate.'
+author: 'yashkkapilesh'
+branding:
+  icon: 'file-text'
+  color: 'orange'
+
+inputs:
+  paths:
+    description: 'Comma- or newline-separated globs that identify PRD files.'
+    required: false
+    default: '**/*prd*.md,**/*spec*.md,**/prds/**/*.md,**/specs/**/*.md,**/rfcs/**/*.md'
+  files:
+    description: 'Explicit comma-separated list of files to score (skips discovery).'
+    required: false
+    default: ''
+  changed-only:
+    description: 'On pull requests, score only files changed against the base branch (needs actions/checkout with fetch-depth: 0).'
+    required: false
+    default: 'true'
+  fail-under:
+    description: 'Fail the job if any scored PRD is below this score (0-100). 0 never fails.'
+    required: false
+    default: '0'
+  spice:
+    description: 'Roast spice in the summary: mild, medium or hot.'
+    required: false
+    default: 'mild'
+  mode:
+    description: 'roast or fix (fix shows the full prioritised fix list).'
+    required: false
+    default: 'fix'
+  badge-json:
+    description: 'Path to write shields.io endpoint JSON for the lowest score (empty to skip).'
+    required: false
+    default: ''
+  sarif:
+    description: 'Path to write a SARIF file for code scanning upload (empty to skip).'
+    required: false
+    default: ''
+  annotations:
+    description: 'Emit inline ::warning annotations for findings.'
+    required: false
+    default: 'true'
+  node-version:
+    description: 'Node.js version to use.'
+    required: false
+    default: '20'
+
+outputs:
+  score:
+    description: 'Lowest score among scored PRDs (empty when none matched).'
+    value: ${{ steps.prdroast.outputs.score }}
+  average:
+    description: 'Average score among scored PRDs.'
+    value: ${{ steps.prdroast.outputs.average }}
+  files:
+    description: 'Number of PRDs scored.'
+    value: ${{ steps.prdroast.outputs.files }}
+  failed:
+    description: 'Number of PRDs under the threshold.'
+    value: ${{ steps.prdroast.outputs.failed }}
+
+runs:
+  using: 'composite'
+  steps:
+    - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+      with:
+        node-version: ${{ inputs.node-version }}
+    - id: prdroast
+      shell: bash
+      env:
+        INPUT_PATHS: ${{ inputs.paths }}
+        INPUT_FILES: ${{ inputs.files }}
+        INPUT_CHANGED_ONLY: ${{ inputs.changed-only }}
+        INPUT_FAIL_UNDER: ${{ inputs.fail-under }}
+        INPUT_SPICE: ${{ inputs.spice }}
+        INPUT_MODE: ${{ inputs.mode }}
+        INPUT_BADGE_JSON: ${{ inputs.badge-json }}
+        INPUT_SARIF: ${{ inputs.sarif }}
+        INPUT_ANNOTATIONS: ${{ inputs.annotations }}
+        BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      run: |
+        set -euo pipefail
+        args=(ci --paths "$INPUT_PATHS" --fail-under "$INPUT_FAIL_UNDER" --spice "$INPUT_SPICE" --mode "$INPUT_MODE")
+        if [ -n "$INPUT_FILES" ]; then args+=(--files "$INPUT_FILES"); fi
+        if [ "$INPUT_CHANGED_ONLY" = "true" ] && [ -n "${BASE_SHA:-}" ]; then args+=(--base "$BASE_SHA"); fi
+        if [ -n "$INPUT_BADGE_JSON" ]; then args+=(--badge-json "$INPUT_BADGE_JSON"); fi
+        if [ -n "$INPUT_SARIF" ]; then args+=(--sarif "$INPUT_SARIF"); fi
+        if [ "$INPUT_ANNOTATIONS" != "true" ]; then args+=(--no-annotations); fi
+        node "$GITHUB_ACTION_PATH/bin/prdroast.js" "${args[@]}"

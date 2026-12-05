@@ -1,0 +1,6 @@
+{
+  "name": "prdroast",
+  "description": "Roast my PRD. A rigorous, deterministic critic for AI-generated PRDs and specs: 12-dimension rubric, 0-100 score with line-level evidence, spicy roast card, constructive fix list with rewrites, battle mode, README badge, GitHub Action, and a no-login web app. Same doc, same score. No API key needed.",
+  "topics": ["product-management", "prd", "requirements", "spec", "linter", "ai-slop", "technical-writing", "github-action", "cli", "deterministic", "product-requirements", "roast"],
+  "homepage": ""
+}

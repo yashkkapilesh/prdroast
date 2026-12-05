@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="PRD score 18 of 100, grade F. Your PRD uses &#39;seamless&#39; 9 times and defines success as &#39;Users love it&#39;.">
+<title>prdroast: AI-Powered Smart Insights Hub scored 18/100 (F)</title>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#1c0f0a"/>
+    <stop offset="0.6" stop-color="#140c0a"/>
+    <stop offset="1" stop-color="#2a0f06"/>
+  </linearGradient>
+  <linearGradient id="flame" x1="0" y1="1" x2="0" y2="0">
+    <stop offset="0" stop-color="#ef4444"/>
+    <stop offset="0.5" stop-color="#f97316"/>
+    <stop offset="1" stop-color="#facc15"/>
+  </linearGradient>
+</defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<rect x="0" y="0" width="1200" height="8" fill="url(#flame)"/>
+<rect x="24" y="32" width="1152" height="566" rx="28" fill="none" stroke="#ef4444" stroke-opacity="0.25" stroke-width="2"/>
+<g font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<g transform="translate(64 62) scale(0.8)"><path d="M14 0C16 8 26 12 26 24C26 32 20 38 13 38C6 38 0 32 0 25C0 18 5 14 7 9C8 14 10 16 12 16C12 10 11 5 14 0Z" fill="url(#flame)"/></g>
+<text x="98" y="88" font-size="22" font-weight="800" letter-spacing="4" fill="#f97316">PRD ROAST</text>
+<text x="98" y="112" font-size="15" fill="#a8968b" letter-spacing="1">spice: mild</text>
+<circle cx="250" cy="300" r="140" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="22"/>
+<circle cx="250" cy="300" r="140" fill="none" stroke="#ef4444" stroke-width="22" stroke-linecap="round" stroke-dasharray="158.3 879.6" transform="rotate(-90 250 300)"/>
+<text x="250" y="330" text-anchor="middle" font-size="112" font-weight="900" fill="#fff7ed">18</text>
+<text x="250" y="372" text-anchor="middle" font-size="22" fill="#a8968b">/ 100</text>
+<rect x="130" y="482" width="240" height="56" rx="28" fill="#ef4444"/>
+<text x="250" y="519" text-anchor="middle" font-size="26" font-weight="800" fill="#1c0f0a">F · Start over</text>
+<text x="540" y="92" font-size="32" font-weight="800" fill="#fff7ed">AI-Powered Smart Insights Hub</text>
+<text x="540" y="160" font-size="30" font-style="italic" fill="#fdba74">“Your PRD uses &#39;seamless&#39; 9 times and</text>
+<text x="540" y="200" font-size="30" font-style="italic" fill="#fdba74">defines success as &#39;Users love it&#39;.”</text>
+<text x="540" y="244" font-size="20" fill="#d6c7bd"><tspan fill="#f97316" font-weight="800">›</tspan> Line 15 has a 58-word sentence. A full stop or two would help.</text>
+<text x="540" y="280" font-size="20" fill="#d6c7bd"><tspan fill="#f97316" font-weight="800">›</tspan> No non-goals listed, so everything is quietly in scope.</text>
+<text x="540" y="316" font-size="20" fill="#d6c7bd"><tspan fill="#f97316" font-weight="800">›</tspan> Verdict: start over, beginning with the problem.</text>
+<text x="540" y="412" font-size="15" fill="#d6c7bd">Problem</text>
+<rect x="640" y="400" width="150" height="14" rx="7" fill="#ffffff" fill-opacity="0.08"/>
+<rect x="640" y="400" width="75" height="14" rx="7" fill="#f97316"/>
+<text x="802" y="412" font-size="15" fill="#f5ede6" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">5.0</text>
+<text x="540" y="443" font-size="15" fill="#d6c7bd">Evidence</text>
+<rect x="640" y="431" width="150" height="14" rx="7" fill="#ffffff" fill-opacity="0.08"/>
+<rect x="640" y="431" width="0" height="14" rx="7" fill="#ef4444"/>
+<text x="802" y="443" font-size="15" fill="#f5ede6" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">0.0</text>
+<text x="540" y="474" font-size="15" fill="#d6c7bd">Persona</text>
+<rect x="640" y="462" width="150" height="14" rx="7" fill="#ffffff" fill-opacity="0.08"/>
+<rect x="640" y="462" width="68" height="14" rx="7" fill="#f97316"/>
+<text x="802" y="474" font-size="15" fill="#f5ede6" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">4.5</text>
+<text x="540" y="505" font-size="15" fill="#d6c7bd">Metrics</text>
+<rect x="640" y="493" width="150" height="14" rx="7" fill="#ffffff" fill-opacity="0.08"/>
+<rect x="640" y="493" width="0" height="14" rx="7" fill="#ef4444"/>
+<text x="802" y="505" font-size="15" fill="#f5ede6" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">0.0</text>
+<text x="540" y="536" font-size="15" fill="#d6c7bd">Scope</text>
+<rect x="640" y="524" width="150" height="14" rx="7" fill="#ffffff" fill-opacity="0.08"/>
+<rect x="640" y="524" width="23" height="14" rx="7" fill="#ef4444"/>
+<text x="802" y="536" font-size="15" fill="#f5ede6" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">1.5</text>
+<text x="540" y="567" font-size="15" fill="#d6c7bd">Testable</text>
+<rect x="640" y="555" width="150" height="14" rx="7" fill="#ffffff" fill-opacity="0.08"/>
+<rect x="640" y="555" width="0" height="14" rx="7" fill="#ef4444"/>
+<text x="802" y="567" font-size="15" fill="#f5ede6" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">0.0</text>
+<text x="850" y="412" font-size="15" fill="#d6c7bd">Edge cases</text>
+<rect x="950" y="400" width="150" height="14" rx="7" fill="#ffffff" fill-opacity="0.08"/>
+<rect x="950" y="400" width="0" height="14" rx="7" fill="#ef4444"/>
+<text x="1112" y="412" font-size="15" fill="#f5ede6" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">0.0</text>
+<text x="850" y="443" font-size="15" fill="#d6c7bd">Risks</text>
+<rect x="950" y="431" width="150" height="14" rx="7" fill="#ffffff" fill-opacity="0.08"/>
+<rect x="950" y="431" width="0" height="14" rx="7" fill="#ef4444"/>
+<text x="1112" y="443" font-size="15" fill="#f5ede6" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">0.0</text>
+<text x="850" y="474" font-size="15" fill="#d6c7bd">Rollout</text>
+<rect x="950" y="462" width="150" height="14" rx="7" fill="#ffffff" fill-opacity="0.08"/>
+<rect x="950" y="462" width="45" height="14" rx="7" fill="#ef4444"/>
+<text x="1112" y="474" font-size="15" fill="#f5ede6" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">3.0</text>
+<text x="850" y="505" font-size="15" fill="#d6c7bd">Questions</text>
+<rect x="950" y="493" width="150" height="14" rx="7" fill="#ffffff" fill-opacity="0.08"/>
+<rect x="950" y="493" width="0" height="14" rx="7" fill="#ef4444"/>
+<text x="1112" y="505" font-size="15" fill="#f5ede6" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">0.0</text>
+<text x="850" y="536" font-size="15" fill="#d6c7bd">Readable</text>
+<rect x="950" y="524" width="150" height="14" rx="7" fill="#ffffff" fill-opacity="0.08"/>
+<rect x="950" y="524" width="128" height="14" rx="7" fill="#84cc16"/>
+<text x="1112" y="536" font-size="15" fill="#f5ede6" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">8.5</text>
+<text x="850" y="567" font-size="15" fill="#d6c7bd">Slop-free</text>
+<rect x="950" y="555" width="150" height="14" rx="7" fill="#ffffff" fill-opacity="0.08"/>
+<rect x="950" y="555" width="8" height="14" rx="7" fill="#ef4444"/>
+<text x="1112" y="567" font-size="15" fill="#f5ede6" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">0.5</text>
+<text x="64" y="588" font-size="15" fill="#7c6a60" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">examples/slop-prd.md</text>
+<text x="1136" y="588" text-anchor="end" font-size="15" fill="#7c6a60">prdroast · deterministic PRD critic · github.com/yashkkapilesh/prdroast</text>
+</g>
+</svg>

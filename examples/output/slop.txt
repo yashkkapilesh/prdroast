@@ -1,0 +1,39 @@
+
+  prdroast · AI-Powered Smart Insights Hub (examples/slop-prd.md)
+
+  PRD score: 18/100   F   Start over   414 words · 2 min read · 146 findings
+
+  ROAST (spice: hot)
+  “Your PRD uses 'seamless' 9 times and defines success as 'Users love it'.”
+   › Line 15: a 58-word sentence. That's not a requirement, that's a hostage situation.
+   › Zero non-goals. Scope creep wasn't sneaking in; it got a calendar invite.
+   › No acceptance criteria. 'Done' will be defined as 'merged on a Friday'.
+   › No data. No sources. Just confidence, which is not the same thing.
+   › Start over. Burn it down and begin with one real user problem.
+
+  SCORECARD (dimension · score/10 · weight)
+   Problem clarity                    █████░░░░░  5.0  ×10
+   Evidence & sources                 ░░░░░░░░░░  0.0  ×8
+   Target user / persona              █████░░░░░  4.5  ×8
+   Measurable success metrics         ░░░░░░░░░░  0.0  ×12
+   Scope & non-goals                  ██░░░░░░░░  1.5  ×9
+   Requirements testability           ░░░░░░░░░░  0.0  ×12
+   Edge cases & unhappy paths         ░░░░░░░░░░  0.0  ×8
+   Risks, dependencies & assumptions  ░░░░░░░░░░  0.0  ×8
+   Rollout & measurement plan         ███░░░░░░░  3.0  ×7
+   Open questions & decisions         ░░░░░░░░░░  0.0  ×5
+   Readability & length               █████████░  8.5  ×6
+   AI-slop tells                      █░░░░░░░░░  0.5  ×7
+
+  TOP FIXES (prioritised by points recoverable; up to +82 available)
+   1. Vanity / unmeasurable metrics +4.8 [metrics.vanity]
+      Vanity metric: "Users love it" cannot be measured as written.
+   2. Numeric targets +3.6 [metrics.numeric-targets]
+      Metric with no number: not a metric, a wish.
+   3. Explicit non-goals +3.6 [scope.non-goals]
+      No non-goals. Everything is implicitly in scope.
+   … 46 more. Run with --mode fix for rewrites.
+
+  Badge: [![PRD score: 18](https://img.shields.io/badge/PRD%20score-18-red)](https://github.com/yashkkapilesh/prdroast)
+  Share: --card roast.svg · Report: --format html -o report.html · Rubric: prdroast rubric
+

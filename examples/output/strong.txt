@@ -1,0 +1,37 @@
+
+  prdroast · Bulk CSV Invoice Import (examples/strong-prd.md)
+
+  PRD score: 97/100   A+   Ship it   1228 words · 5 min read · 9 findings
+
+  ROAST (spice: medium)
+  “Credit where due: real Given/When/Then acceptance criteria. Engineers may actually read this one.”
+   › Line 20 is a 42-word sentence. Readers left around word 25.
+   › Metrics with baselines and timeframes. Someone did their homework.
+   › Annoyingly good. Ship it.
+
+  SCORECARD (dimension · score/10 · weight)
+   Problem clarity                    ██████████ 10.0  ×10
+   Evidence & sources                 ██████████ 10.0  ×8
+   Target user / persona              ██████████ 10.0  ×8
+   Measurable success metrics         ██████████ 10.0  ×12
+   Scope & non-goals                  ██████████ 10.0  ×9
+   Requirements testability           ████████░░  8.1  ×12
+   Edge cases & unhappy paths         ██████████ 10.0  ×8
+   Risks, dependencies & assumptions  ██████████ 10.0  ×8
+   Rollout & measurement plan         ██████████ 10.0  ×7
+   Open questions & decisions         █████████░  9.0  ×5
+   Readability & length               ██████████  9.5  ×6
+   AI-slop tells                      ██████████ 10.0  ×7
+
+  TOP FIXES (prioritised by points recoverable; up to +3 available)
+   1. Measurable requirements +1.1 [testability.measurable]
+      Requirement has no condition, observable outcome, or number.
+   2. Vague adjectives in requirements +0.6 [testability.vague-adjectives]
+      Untestable adjective "intuitive" in a requirement.
+   3. Weak modal verbs +0.6 [testability.weak-modals]
+      Weak modal "should" makes the obligation ambiguous.
+   … 2 more. Run with --mode fix for rewrites.
+
+  Badge: [![PRD score: 97](https://img.shields.io/badge/PRD%20score-97-brightgreen)](https://github.com/yashkkapilesh/prdroast)
+  Share: --card roast.svg · Report: --format html -o report.html · Rubric: prdroast rubric
+
