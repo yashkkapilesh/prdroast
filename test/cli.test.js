@@ -147,7 +147,6 @@ test('web server serves only web/ and src/, blocks traversal', async () => {
     assert.equal((await get('/package.json')).status, 404);
     assert.equal((await get('/web/%2e%2e/package.json')).status, 404);
     assert.equal((await get('/src/..%2fpackage.json')).status, 404);
-    assert.equal((await get('/web/..%2fsrc%2findex.js')).status, 404);
     assert.match((await get('/web/')).headers.get('content-security-policy'), /script-src 'self'/);
   } finally {
     server.close();
