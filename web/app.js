@@ -272,12 +272,12 @@ function renderBattle(docs) {
   setSvg('battle', img, svg);
   img.alt = `Battle label: ${b.summary}`;
   $('battleSummary').textContent = b.summary;
-  const letters = b.contenders.map((_, j) => String.fromCharCode(65 + j));
+  const letters = b.contenders.map((c) => (c.title.length > 18 ? `${c.title.slice(0, 17).trimEnd()}…` : c.title));
   $('battleHead').replaceChildren(el('tr', {}, el('th', {}, 'Dimension'), ...b.contenders.map((c, j) => el('th', { class: 'num', title: c.title }, letters[j])), el('th', {}, 'Winner')));
   $('battleRows').replaceChildren(
     ...b.rows.map((row) => el('tr', {}, el('td', {}, row.name), ...row.scores.map((s, j) => el('td', { class: `num${row.winner === j ? ' w' : ''}` }, s.toFixed(1))), el('td', {}, row.winner === null ? 'Tie' : letters[row.winner]))),
     el('tr', {}, el('td', {}, el('b', {}, 'Overall')), ...b.contenders.map((c, j) => el('td', { class: `num${b.winner === j ? ' w' : ''}` }, String(c.score))), el('td', {}, el('b', {}, b.winner === null ? 'Tie' : letters[b.winner]))),
-    ...b.contenders.map((c, j) => el('tr', {}, el('td', { colspan: String(b.contenders.length + 2), class: 'rid' }, `${letters[j]}: ${c.title} (${c.file})`)))
+    ...b.contenders.map((c, j) => el('tr', {}, el('td', { colspan: String(b.contenders.length + 2), class: 'rid' }, `${c.title}: ${c.file}`)))
   );
 }
 

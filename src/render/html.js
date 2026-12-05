@@ -1,6 +1,6 @@
 // Self-contained HTML report. No scripts, no external resources, strict CSP, embedded fonts.
 // All user-derived text is escaped.
-import { esc } from './escape.js';
+import { esc, truncate } from './escape.js';
 import { renderCard, renderBattleCard, cardHeadline } from './card.js';
 import {
   TOOL, REPO, FAMILY, spiceColors, burnLevel, ingredients, recoverable, chiliMeter, chiliMeterWidth, fontFaceCss, SANS, MONO,
@@ -293,7 +293,7 @@ ${r.commentary ? `<section><h2>LLM commentary</h2><p class="intro">Optional. Wri
  */
 export function renderBattleHtml(b, opts = {}) {
   const spice = opts.spice ?? 'medium';
-  const letters = b.contenders.map((_, j) => String.fromCharCode(65 + j));
+  const letters = b.contenders.map((ct) => esc(truncate(ct.title, 18)));
   const sorted = [...b.contenders].sort((x, y) => y.score - x.score);
   const margin = sorted.length > 1 ? sorted[0].score - sorted[1].score : 0;
   const w = b.winner === null ? null : b.contenders[b.winner];
@@ -311,7 +311,7 @@ export function renderBattleHtml(b, opts = {}) {
 
   const labels = `<div class="labels">${b.contenders
     .map(
-      (ct, j) => `<div class="label">${b.winner === j ? '<span class="win">Winner</span>' : ''}<div class="in"><h3>${letters[j]}. ${esc(ct.title)}</h3>
+      (ct, j) => `<div class="label">${b.winner === j ? '<span class="win">Winner</span>' : ''}<div class="in"><h3>${esc(ct.title)}</h3>
 <div class="sc">${ct.score}<small>/100</small></div><p class="gv">${esc(ct.grade)}, ${esc(ct.verdict.toLowerCase())}</p></div>
 <div class="bandl">${meterSvg(burnLevel(ct.score), 32)}<span>Won ${ct.wins} of ${b.rows.length}</span></div></div>`
     )
@@ -330,8 +330,8 @@ ${rows}
 <tr><td><b>Overall</b></td>${b.contenders.map((ct, j) => `<td class="num${b.winner === j ? ' w' : ''}">${ct.score}</td>`).join('')}<td><b>${b.winner === null ? 'Tie' : letters[b.winner]}</b></td></tr>
 </tbody></table></div></section>
 <section><h2>Contenders</h2>
-<div class="scroll"><table class="data"><thead><tr><th></th><th>Document</th><th>File</th><th class="num">Score</th><th>Grade</th></tr></thead><tbody>
-${b.contenders.map((ct, j) => `<tr><td><b>${letters[j]}</b></td><td>${esc(ct.title)}</td><td class="mono" style="overflow-wrap:anywhere">${esc(ct.file)}</td><td class="num">${ct.score}</td><td>${esc(ct.grade)}</td></tr>`).join('\n')}
+<div class="scroll"><table class="data"><thead><tr><th>Document</th><th>File</th><th class="num">Score</th><th>Grade</th></tr></thead><tbody>
+${b.contenders.map((ct, j) => `<tr><td>${esc(ct.title)}</td><td class="mono" style="overflow-wrap:anywhere">${esc(ct.file)}</td><td class="num">${ct.score}</td><td>${esc(ct.grade)}</td></tr>`).join('\n')}
 </tbody></table></div></section>
 <section><h2>Battle card</h2><div class="card">${inlineCard(renderBattleCard(b, { spice }))}</div></section>
 </main>`;

@@ -178,7 +178,6 @@ export function renderBattleCard(b, opts = {}) {
       const x = M + j * (lw + gap);
       const pad = n >= 4 ? 18 : 24;
       const inner = lw - pad * 2;
-      const letter = String.fromCharCode(65 + j);
       const t = fitText(ct.title, { maxWidth: inner, maxSize: 22, minSize: 18, maxLines: 2, weight: 700 });
       const titleLines = t.lines.map((l, i) => `<text x="${(x + pad).toFixed(1)}" y="${top + 38 + i * Math.round(t.size * 1.2)}" font-size="${t.size}" font-weight="700" fill="${c.ink}">${esc(l)}</text>`).join('');
       const scoreSize = n >= 4 ? 88 : 104;
@@ -194,7 +193,6 @@ export function renderBattleCard(b, opts = {}) {
       const winner = b.winner === j;
       return `<rect x="${x.toFixed(1)}" y="${top}" width="${lw.toFixed(1)}" height="${lhgt}" fill="${c.field}"/>
 ${winner ? `<rect x="${x.toFixed(1)}" y="${top - 34}" width="96" height="34" fill="${INK}"/><text x="${(x + 48).toFixed(1)}" y="${top - 11}" text-anchor="middle" font-size="18" font-weight="800" fill="${PAPER}">Winner</text>` : ''}
-<text x="${(x + lw - pad).toFixed(1)}" y="${top + 38}" text-anchor="end" font-size="18" font-weight="700" fill="${c.soft}">${letter}</text>
 ${titleLines}
 <text x="${(x + pad - 4).toFixed(1)}" y="${top + 82 + scoreSize * 0.74}" font-size="${scoreSize}" font-weight="900" letter-spacing="-0.03em" fill="${c.ink}">${ct.score}</text>
 <text x="${(x + pad - 4 + sw - scoreSize * 0.03 * String(ct.score).length + 6).toFixed(1)}" y="${top + 82 + scoreSize * 0.74}" font-size="24" font-weight="700" fill="${c.soft}">/100</text>

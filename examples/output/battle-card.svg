@@ -7,7 +7,6 @@
 <text x="64" y="168.56" font-size="52" font-weight="800" letter-spacing="-0.01em" fill="#111111">97/100, taking 8 of 12 dimensions.</text>
 <rect x="64.0" y="214" width="341.3" height="320" fill="#C8102E"/>
 
-<text x="381.3" y="252" text-anchor="end" font-size="18" font-weight="700" fill="rgba(255,255,255,0.8)">A</text>
 <text x="88.0" y="252" font-size="22" font-weight="700" fill="#FFFFFF">AI-Powered Smart</text><text x="88.0" y="278" font-size="22" font-weight="700" fill="#FFFFFF">Insights Hub</text>
 <text x="84.0" y="372.96" font-size="104" font-weight="900" letter-spacing="-0.03em" fill="#FFFFFF">18</text>
 <text x="197.2" y="372.96" font-size="24" font-weight="700" fill="rgba(255,255,255,0.8)">/100</text>
@@ -18,7 +17,6 @@
 <text x="381.3" y="515" text-anchor="end" font-size="16" fill="#B3B3B3">won 0 of 12</text>
 <rect x="429.3" y="214" width="341.3" height="320" fill="#C8102E"/>
 
-<text x="746.7" y="252" text-anchor="end" font-size="18" font-weight="700" fill="rgba(255,255,255,0.8)">B</text>
 <text x="453.3" y="252" font-size="22" font-weight="700" fill="#FFFFFF">Saved Searches</text>
 <text x="449.3" y="372.96" font-size="104" font-weight="900" letter-spacing="-0.03em" fill="#FFFFFF">52</text>
 <text x="580.2" y="372.96" font-size="24" font-weight="700" fill="rgba(255,255,255,0.8)">/100</text>
@@ -29,7 +27,6 @@
 <text x="746.7" y="515" text-anchor="end" font-size="16" fill="#B3B3B3">won 1 of 12</text>
 <rect x="794.7" y="214" width="341.3" height="320" fill="#C8102E"/>
 <rect x="794.7" y="180" width="96" height="34" fill="#111111"/><text x="842.7" y="203" text-anchor="middle" font-size="18" font-weight="800" fill="#FFFFFF">Winner</text>
-<text x="1112.0" y="252" text-anchor="end" font-size="18" font-weight="700" fill="rgba(255,255,255,0.8)">C</text>
 <text x="818.7" y="252" font-size="22" font-weight="700" fill="#FFFFFF">Bulk CSV Invoice Import</text>
 <text x="814.7" y="372.96" font-size="104" font-weight="900" letter-spacing="-0.03em" fill="#FFFFFF">97</text>
 <text x="942.6" y="372.96" font-size="24" font-weight="700" fill="rgba(255,255,255,0.8)">/100</text>
