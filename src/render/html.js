@@ -1,3 +1,4 @@
+import { enhanceHtml } from './presentation.js';
 // Self-contained HTML report. No scripts, no external resources, strict CSP, embedded fonts.
 // All user-derived text is escaped.
 import { esc, truncate } from './escape.js';
@@ -203,7 +204,7 @@ function pointsLost(d, totalWeight) {
  * @param {import('../index.js').Report} r
  * @returns {string}
  */
-export function renderHtml(r) {
+function raw_renderHtml(r) {
   const c = spiceColors(r.roast.spice);
   const burn = burnLevel(r.score);
   const totalWeight = r.dimensions.reduce((a, d) => a + d.weight, 0);
@@ -291,7 +292,7 @@ ${r.commentary ? `<section><h2>LLM commentary</h2><p class="intro">Optional. Wri
  * @param {{spice?: string}} [opts]
  * @returns {string}
  */
-export function renderBattleHtml(b, opts = {}) {
+function raw_renderBattleHtml(b, opts = {}) {
   const spice = opts.spice ?? 'medium';
   const letters = b.contenders.map((ct) => esc(truncate(ct.title, 18)));
   const sorted = [...b.contenders].sort((x, y) => y.score - x.score);
@@ -337,3 +338,7 @@ ${b.contenders.map((ct, j) => `<tr><td>${esc(ct.title)}</td><td class="mono" sty
 </main>`;
   return page(`${TOOL} battle: ${b.summary}`, body, spice);
 }
+
+export function renderHtml(...args) { return enhanceHtml(raw_renderHtml(...args)); }
+
+export function renderBattleHtml(...args) { return enhanceHtml(raw_renderBattleHtml(...args)); }
