@@ -232,3 +232,5 @@ footer { border-top: 1px solid var(--rule); margin-top: 56px; }
   .band { transition: none; }
   .btn:active, .chip:active { transform: none; }
 }
+/* A calmer working surface: input and results read as two deliberate panels. */
+.band .wrap{padding-top:28px;padding-bottom:36px}.band h1{font-weight:600;font-size:clamp(40px,5vw,62px);letter-spacing:-.045em}.band .lede{max-width:65ch;line-height:1.65}.work{gap:28px}.work>.input,.work>.preview{border:1px solid var(--rule);padding:26px;background:var(--input)}.work>.input{position:sticky;top:24px}.input-head h2{font-weight:500;font-size:21px}.drop textarea{min-height:420px;line-height:1.7;font-size:16px}.controls{gap:12px}.btn{min-height:44px}.seg{padding-top:8px;padding-bottom:8px}.result{padding-top:38px;border-top:1px solid var(--rule);margin-top:42px}.label-frame{box-shadow:0 8px 30px #0000000a}.scroll{scrollbar-width:thin}button:focus-visible{outline-offset:4px}@media(max-width:800px){.work>.input{position:static}.work>.input,.work>.preview{padding:20px}.drop textarea{min-height:300px}.band .wrap{padding-bottom:28px}}@media(prefers-reduced-motion:reduce){.band{transition:none}}
