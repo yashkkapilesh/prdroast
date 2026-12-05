@@ -306,16 +306,16 @@ The rubric is pluggable. Each dimension is a module of small check objects (`src
 
 Small, local-first, deterministic tools for product people:
 
-- [momtest-lint](https://github.com/yashkkapilesh/momtest-lint): grades the interviewer, not the interview (leading questions in customer-interview transcripts)
-- [contradiction-miner](https://github.com/yashkkapilesh/contradiction-miner): research synthesis that surfaces disagreement instead of averaging it away
-- [pulse](https://github.com/yashkkapilesh/pulse): what the internet said about your product in the last 30 days
-- [churn-autopsy](https://github.com/yashkkapilesh/churn-autopsy): an evidence-backed cause-of-death report for every churned customer
-- [interview-copilot](https://github.com/yashkkapilesh/interview-copilot): a copilot for customer interviews
-- [prdroast](https://github.com/yashkkapilesh/prdroast): this repo
-- [reqlint](https://github.com/yashkkapilesh/reqlint): a linter for requirements
-- [spec-bridge](https://github.com/yashkkapilesh/spec-bridge): compile a PRD into Spec Kit / OpenSpec specs with EARS acceptance criteria
-- [receipts](https://github.com/yashkkapilesh/receipts): an evidence-graded PRD (every claim tagged and linked to its source)
-- [edge-oracle](https://github.com/yashkkapilesh/edge-oracle): finds the edge cases your spec missed
+- [momtest-lint](https://github.com/yashkkapilesh/momtest-lint): grades the interviewer, not the interview: a deterministic Interviewer Score for customer-interview transcripts
+- [contradiction-miner](https://github.com/yashkkapilesh/contradiction-miner): research synthesis that surfaces disagreement (tensions backed by verified quotes) instead of averaging it away
+- [pulse](https://github.com/yashkkapilesh/pulse): what the internet said about your product in the last 30 days, as a weekly digest
+- [churn-autopsy](https://github.com/yashkkapilesh/churn-autopsy): a cause-of-death certificate and coroner's report for every customer you lost
+- [interview-copilot](https://github.com/yashkkapilesh/interview-copilot): a quiet Chrome side-panel co-pilot for live interviews, with a coverage heatmap
+- [prdroast](https://github.com/yashkkapilesh/prdroast): **this repo**
+- [reqlint](https://github.com/yashkkapilesh/reqlint): ESLint for requirements: 25 EARS/INCOSE rules, SARIF, GitHub Action and VS Code extension
+- [spec-bridge](https://github.com/yashkkapilesh/spec-bridge): compiles a PRD into GitHub Spec Kit / OpenSpec specs with EARS criteria and a gap report
+- [receipts](https://github.com/yashkkapilesh/receipts): an evidence-graded PRD: every claim tagged Evidence / Assumption / Opinion and linked to its source
+- [edge-oracle](https://github.com/yashkkapilesh/edge-oracle): the unhappy-path generator: turns a user story into a ranked edge-case matrix and Gherkin
 
 If prdroast saved an engineer from a 4,000-word spec, a star helps other people find it. Thank you!
 
